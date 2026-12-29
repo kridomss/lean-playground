@@ -1,0 +1,32 @@
+# Lean and Lake (shared root cache and any per-project caches)
+.lake/
+**/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+
+# Local TeX build artifacts (keep paper/main.pdf under version control)
+**/paper/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Editors and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

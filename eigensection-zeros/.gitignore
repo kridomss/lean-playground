@@ -1,0 +1,26 @@
+# Lean and Lake
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+
+# Local TeX output. Keep paper/main.pdf under version control.
+/paper/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Editors and local desktop files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

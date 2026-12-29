@@ -1,0 +1,425 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+\newcommand{\CP}{\mathbb{C}\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\pr}{\mathrm{pr}}
+
+\begin{document}
+
+\title[Zero-Set Volumes of Dolbeault Eigensections]{Counterexamples to Eigenvalue Bounds on Zero-Set Volumes of Dolbeault Eigensections}
+
+% Uncomment and fill in author metadata before uploading to Hexagon:
+% \author{Author Name}
+% \address{Affiliation}
+% \email{author@example.edu}
+
+\subjclass[2020]{Primary 58J50; Secondary 32Q15, 53C55, 35P15.}
+\keywords{Dolbeault Laplacian, eigensection, zero set, K\"ahler metric, tensor power, formal verification.}
+
+\begin{abstract}
+Yau's Problem 2019004 asks whether the real codimension-two zero-set volume $\mathcal{H}^{2n-2}(Z(s))$ of a Dolbeault eigensection $\Box_1 s=\lambda s$ ($\lambda>0$) of a Hermitian holomorphic line bundle $L$ admits two-sided bounds of order $\lambda^2$, and how these volumes compare across tensor powers $L^{\otimes m}$. We construct counterexamples to both questions. On the product $M=B\times\CP^1$ of a K\"ahler four-torus $B$ with $\CP^1$ carrying $L=\pr_{\CP^1}^*\mathcal{O}(1)$, for every $m,k\ge 1$ the four-volumes of transverse eigensections of $L^{\otimes m}$ at eigenvalue $\lambda_k=(1+k^2)/2$ fill the closed half-line $[m\Vol(B),\infty)$, with connected zero sets above the endpoint. In particular, $\mathcal{H}^4(Z(s))$ is unbounded at each fixed eigenvalue $\lambda_k$, remains equal to $\Vol(B)$ at the endpoint as $\lambda_k\to\infty$, and realizes every positive volume ratio between distinct tensor powers at the same eigenvalue. For positive curvature, we also construct transverse eigensections of $\mathcal{O}(m)$ on $\CP^1$ with eigenvalue $2k(k+m+1)$ and $2k+m$ simple zeros for all $k\ge m\ge 1$, so that $\#Z(s)/\lambda\to 0$ as $k\to\infty$. The analytical and algebraic parts of both constructions are formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{The estimates and the counterexamples}
+
+Let $L$ be a Hermitian holomorphic line bundle over a closed Hermitian manifold $M$ of complex dimension $n$. On smooth sections of $L^{\otimes m}$, let $\Box_m=\bar{\partial}^*\bar{\partial}$ denote the Dolbeault Laplacian and write $Z(s)=\{p\in M : s(p)=0\}$ for the zero set of $s$. In~\cite[Problem~2019004, p.~72]{Yau19}, Yau asked whether the real codimension-two measure of $Z(s)$ for eigensections of $L$ can be estimated from above and below by the square of the eigenvalue, and whether one can relate the zero-set measures across powers of $L$. For eigensections satisfying $\Box_1 s=\lambda s$ with $\lambda>0$, the proposed two-sided estimate is
+\begin{equation}\label{eq:proposed}
+c\lambda^2 \le \mathcal{H}^{2n-2}(Z(s)) \le C\lambda^2, \quad 0<c\le C<\infty,
+\end{equation}
+with constants $c,C$ depending only on $(M,g)$ and $(L,h)$. Here $\mathcal{H}^{2n-2}$ is normalized to agree with $(2n-2)$-dimensional Riemannian volume on smooth submanifolds, and $s$ is assumed transverse to the zero section, meaning that its real differential in a local holomorphic frame has real rank two at every point of $Z(s)$. (On $(0,0)$-sections over a K\"ahler manifold, the Bochner--Kodaira--Nakano formula~\cite[Theorem~1.4.12]{MM07} shows that the full Hodge Laplacian $\bar{\partial}^*\bar{\partial}+\partial^*\partial$ differs from $2\Box_m$ by the scalar trace of the bundle curvature; when this trace is constant, as in both examples below, the spectrum shifts only by a constant depending on $m$.)
+
+For real-valued Laplace--Beltrami eigenfunctions $-\Delta\varphi=\lambda\varphi$ on a closed $d$-dimensional Riemannian manifold, Yau conjectured~\cite[Problem~74]{Yau82} that $\mathcal{H}^{d-1}(\{\varphi=0\})$ is comparable to $\lambda^{1/2}$: Donnelly and Fefferman~\cite{DF88} proved both bounds for real-analytic metrics, and Logunov~\cite{Log18a,Log18b} proved the lower bound $c\lambda^{1/2}$ and a polynomial upper bound on smooth manifolds. By contrast, for holomorphic sections $s\in H^0(M,L^{\otimes m})$---which span $\ker\Box_m$ at eigenvalue $\lambda=0$---the Poincar\'e--Lelong and Wirtinger formulas~\cite[pp.~31, 388]{GH78} show that $\mathcal{H}^{2n-2}(Z(s))$ depends only on $m$ and the K\"ahler class of $M$ (with asymptotic equidistribution for random and quantum ergodic sections of positive bundles as $m\to\infty$~\cite{SZ99}). Once one passes to complex-valued smooth eigensections of $\Box_m$ with $\lambda>0$, however, non-holomorphic modes enter and neither classical regime controls $\mathcal{H}^{2n-2}(Z(s))$.
+
+In this paper we construct counterexamples showing that neither inequality in \eqref{eq:proposed} holds in general, and that no fixed functional relation links zero-set volumes across tensor powers. The first construction takes place on the product of two elliptic curves with $\CP^1$.
+
+\begin{theorem}\label{thm:torus}
+There exists a product $B$ of two elliptic curves with a smooth K\"ahler metric $g_B$ such that the following holds. Equip $M=B\times\CP^1$ with the product metric $g_B\oplus g_{\CP^1}$ and $L=\pr_{\CP^1}^*\mathcal{O}(1)$ with the pullback of the Fubini--Study metric, where $g_{\CP^1}=|\dd z|^2/(1+|z|^2)^2$ in inhomogeneous coordinates. Then for all integers $m,k\ge 1$,
+\begin{equation}\label{eq:halfline}
+\left\{\mathcal{H}^4(Z(s)) \;\middle|\; \Box_m s=\frac{1+k^2}{2}s,\ s\ \text{transverse}\right\} = [m\Vol(B),\infty).
+\end{equation}
+Every value greater than $m\Vol(B)$ is attained by an eigensection with $Z(s)$ connected, while at $m\Vol(B)$ the zero set consists of $m$ distinct slices $B\times\{p\}$.
+\end{theorem}
+
+For $m=1$ and any fixed $k\ge 1$, \eqref{eq:halfline} gives arbitrarily large zero-set volumes at the single eigenvalue $\lambda_k=(1+k^2)/2$, so the upper bound in \eqref{eq:proposed} fails. At the lower endpoint, letting $k\to\infty$ gives
+\[
+\frac{\Vol(B)}{\lambda_k^2} = \frac{4\Vol(B)}{(1+k^2)^2} \le \frac{4\Vol(B)}{k^4} \longrightarrow 0,
+\]
+and similarly $\Vol(B)/\lambda_k\to 0$. Thus no finite upper bound depending only on the eigenvalue and no lower bound tending to infinity with the eigenvalue can hold; the same follows under the frequency convention $\Box_1 s=\lambda^2 s$.
+
+For any two powers $m,j\ge 1$ at the same eigenvalue $(1+k^2)/2$ in \eqref{eq:halfline}, the ratio of the two zero-set volumes can also take any value $r>0$: if we choose $v_j>\max\{j,m/r\}\Vol(B)$, then $v_j>j\Vol(B)$ and $rv_j>m\Vol(B)$, so Theorem~\ref{thm:torus} provides connected transverse eigensections $s_m$ of $L^{\otimes m}$ and $s_j$ of $L^{\otimes j}$ with $\mathcal{H}^4(Z(s_m))/\mathcal{H}^4(Z(s_j))=r$.
+
+Since the pullback bundle $L=\pr_{\CP^1}^*\mathcal{O}(1)$ in Theorem~\ref{thm:torus} has zero curvature along $B$, one may ask whether positive curvature forces a lower bound in terms of the eigenvalue. A direct example on $\CP^1$ shows that the lower bound still fails for positive line bundles.
+
+\begin{theorem}\label{thm:cp1}
+Equip $\CP^1$ with $g_{\CP^1}=|\dd z|^2/(1+|z|^2)^2$ and $\mathcal{O}(m)$ with its standard positive Hermitian metric. For every pair of integers $k\ge m\ge 1$, there exists a smooth transverse section $s$ of $\mathcal{O}(m)$ such that
+\[
+\Box_m s = 2k(k+m+1)s, \quad \#Z(s) = 2k+m.
+\]
+Of these $2k+m$ zeros, $k+m$ have local index $+1$ and $k$ have local index $-1$.
+\end{theorem}
+
+For fixed $m\ge 1$ and $k\ge m$, the eigenvalue in Theorem~\ref{thm:cp1} is $\lambda_{m,k}=2k(k+m+1)$, whence
+\[
+\frac{\mathcal{H}^0(Z(s))}{\lambda_{m,k}} = \frac{2k+m}{2k(k+m+1)} \le \frac{3k}{2k^2} = \frac{3}{2k} \longrightarrow 0 \quad \text{as } k\to\infty.
+\]
+Hence the lower bound in \eqref{eq:proposed} fails on $\mathcal{O}(m)$ even if $\lambda^2$ is replaced by $\lambda$.
+
+The construction on $B\times\CP^1$ adapts the Liouville metric approach on the two-torus, used by Jakobson--Nadirashvili~\cite{JN99} and Buhovsky--Logunov--Sodin~\cite{BLS20} to construct Laplace eigenfunctions with boundedly many or infinitely many critical points and by B\'erard--Charron--Helffer~\cite[\S\S4.2--4.3]{BCH22} to construct eigenfunctions whose level sets have unboundedly many components. On $B$, we pair an oscillatory Liouville mode with a flat Fourier mode of the same eigenvalue $(1+k^2)/2$ and couple them to two holomorphic sections of $\mathcal{O}(m)$ on $\CP^1$; varying the coupling parameter $t>0$ interpolates between $m$ horizontal slices as $t\to 0^+$ and $4N$ inverse sheets over a fixed Fubini--Study disc for large $t$. On $\CP^1$, we add a small unitary rotation of the spherical-harmonic monomial $Z_1^{k+m}\bar{Z}_0^k/(|Z_0|^2+|Z_1|^2)^k$ within the same eigenspace so that its zeros at $[1:0]$ and $[0:1]$ split into $k+m$ and $k$ simple zeros in two small discs. Under the Hopf fibration $\mathbb{S}^3\to\CP^1$, sections of $\mathcal{O}(m)$ correspond to $S^1$-equivariant complex functions on $\mathbb{S}^3$; in contrast to our sparse deterministic examples, random equivariant spherical harmonics at fixed equivariance degree $m$ have expected zero count on $\CP^1$ growing linearly in the eigenvalue~\cite{JZ21}.
+
+Section~\ref{sec:metric} defines the metric $g_B$ and counts the regular level sets of its amplitude $F$. Section~\ref{sec:eigenspaces} records the local formula for $\Box_m$ and defines the family $s_t$. Sections~\ref{sec:endpoint} and~\ref{sec:volumes} establish the lower bound $m\Vol(B)$, transversality, connectedness, and the volume range $(m\Vol(B),\infty)$ in Theorem~\ref{thm:torus}. Section~\ref{sec:cp1} proves Theorem~\ref{thm:cp1} and concludes with Remark~\ref{rem:lean} on the companion Lean~4 formalization.
+
+\section{The metric and its regular levels}\label{sec:metric}
+
+On $B=(\mathbb{R}/2\pi\mathbb{Z})^4$, take complex coordinates $z_1=x+iy$ and $z_2=u+iv$. Define the metric $g_B$ and the $2\pi$-periodic positive function $F$ by
+\begin{align}
+g_B &= \left(1-\frac{F''(x)}{F(x)}\right)(\dd x^2+\dd y^2)+\dd u^2+\dd v^2, \label{eq:gB}\\
+F(x) &= \begin{cases}
+1-\dfrac{1}{100}\ee^{-\csc^2(x/2)}\sin\bigl(\csc^2(x/2)\bigr), & x\notin 2\pi\mathbb{Z},\\[6pt]
+1, & x\in 2\pi\mathbb{Z}.
+\end{cases} \label{eq:F}
+\end{align}
+For $x\notin 2\pi\mathbb{Z}$, differentiation gives
+\begin{align*}
+(\csc^2(x/2))' &= -\frac{\cos(x/2)}{\sin^3(x/2)},\\
+(\csc^2(x/2))'' &= \frac{1}{2\sin^2(x/2)}+\frac{3\cos^2(x/2)}{2\sin^4(x/2)} = \frac{1+2\cos^2(x/2)}{2\sin^4(x/2)}.
+\end{align*}
+By induction on $r\ge 1$, the $r$th derivative of $F(x)-1$ for $x\notin 2\pi\mathbb{Z}$ is a finite sum of products of $\ee^{-\csc^2(x/2)}$, bounded trigonometric functions of $\csc^2(x/2)$ and $x/2$, and negative powers $\sin^{-l}(x/2)$ with $l\le 3r$. For every integer $j\ge 0$, the inequality $\ee^\tau\ge \tau^j/j!$ at $\tau=\csc^2(x/2)>0$ gives
+\[
+\ee^{\csc^2(x/2)} \ge \frac{1}{j!\sin^{2j}(x/2)}, \quad \ee^{-\csc^2(x/2)}|\sin(x/2)|^{-j} \le j!|\sin(x/2)|^j.
+\]
+For $j>0$ the last bound tends to $0$ as $x\to 2\pi\mathbb{Z}$. Applying the mean value theorem inductively shows that $F$ is smooth on $\mathbb{R}/2\pi\mathbb{Z}$ and all derivatives of $F-1$ vanish on $2\pi\mathbb{Z}$. Also $99/100\le F(x)\le 101/100$ for all $x$.
+
+For $x\notin 2\pi\mathbb{Z}$, the first two derivatives of $F$ are
+\begin{align*}
+100F'(x) &= \ee^{-\csc^2(x/2)}\bigl(\sin(\csc^2(x/2))-\cos(\csc^2(x/2))\bigr)(\csc^2(x/2))',\\
+100F''(x) &= 2\ee^{-\csc^2(x/2)}\cos(\csc^2(x/2))\bigl((\csc^2(x/2))'\bigr)^2\\
+&\quad +\ee^{-\csc^2(x/2)}\bigl(\sin(\csc^2(x/2))-\cos(\csc^2(x/2))\bigr)(\csc^2(x/2))''.
+\end{align*}
+Since $|\sin\theta-\cos\theta|\le 2$ and $(1+2\cos^2(x/2))/2\le 3/2$, the bound $\ee^{-\tau}\tau^j\le j!$ at $\tau=\csc^2(x/2)$ with $j=3,2$ yields
+\begin{align*}
+100|F''(x)| &\le \ee^{-\csc^2(x/2)}\left(\frac{2}{\sin^6(x/2)}+\frac{3}{\sin^4(x/2)}\right) \le 2\cdot 3!+3\cdot 2! = 18,\\
+1-\frac{F''(x)}{F(x)} &\ge 1-\frac{18/100}{99/100} = 1-\frac{2}{11} = \frac{9}{11} > 0.
+\end{align*}
+Hence $g_B$ is a smooth Riemannian metric on $B$. Its fundamental form $\omega_B=(1-F''(x)/F(x))\,\dd x\wedge\dd y+\dd u\wedge\dd v$ satisfies $\dd\omega_B=0$ since $\dd(1-F''(x)/F(x))\wedge\dd x\wedge\dd y=0$, so $(B,g_B)$ is K\"ahler.
+
+\begin{lemma}\label{lem:levels}
+For every integer $N\ge 1$ and every $a\in\mathbb{R}$ satisfying
+\[
+1+\frac{\ee^{-2\pi N}}{200} \le a \le 1+\frac{\ee^{-2\pi N}}{50},
+\]
+the level set $\{x\in\mathbb{R}/2\pi\mathbb{Z} : F(x)=a\}$ consists of $4N$ points, and $F'(x)\neq 0$ at each of them.
+\end{lemma}
+
+\begin{proof}
+Set $\tau=\csc^2(x/2)$. For $x\in(0,\pi)$, the value of $\tau$ decreases from $\infty$ to $1$ with $(\csc^2(x/2))'<0$; for $x\in(\pi,2\pi)$, it increases from $1$ to $\infty$ with $(\csc^2(x/2))'>0$. Since $F(0)=1<a$ and $F(\pi)=1-\ee^{-1}(\sin 1)/100<1<a$, the equation $F(x)=a$ on $[0,2\pi)$ reduces on $(0,\pi)\cup(\pi,2\pi)$ to $h(\tau)=100(a-1)$, where $h(\tau)=-\ee^{-\tau}\sin\tau$.
+
+Because $a>1$, solutions can occur only where $\sin\tau<0$, namely on the intervals $I_j=\bigl((2j-1)\pi,2j\pi\bigr)$ for $j=1,2,\dots$. On each $I_j$, $h$ vanishes at both endpoints and $h'(\tau)=\ee^{-\tau}(\sin\tau-\cos\tau)$ vanishes only at $\tau_j=(2j-1)\pi+\pi/4$, with $h'>0$ on $\bigl((2j-1)\pi,\tau_j\bigr)$ and $h'<0$ on $\bigl(\tau_j,2j\pi\bigr)$.
+
+For $1\le j\le N$, evaluating $h$ at $(2j-\tfrac{1}{2})\pi\in I_j$ gives
+\[
+h(\tau_j) > h\bigl((2j-\tfrac{1}{2})\pi\bigr) = \ee^{-(2j-1/2)\pi} \ge \ee^{\pi/2}\ee^{-2\pi N} > 2\ee^{-2\pi N} \ge 100(a-1),
+\]
+which produces two solutions of $h(\tau)=100(a-1)$ in $I_j$, both with $h'(\tau)\neq 0$. For $j\ge N+1$ and $\tau\in I_j$, we have
+\[
+h(\tau) \le \ee^{-\tau} < \ee^{-(2j-1)\pi} \le \ee^{-\pi}\ee^{-2\pi N} < \tfrac{1}{2}\ee^{-2\pi N} \le 100(a-1),
+\]
+so no solution lies in $I_j$. Taking preimages under $\tau=\csc^2(x/2)$ on $(0,\pi)$ and on $(\pi,2\pi)$ gives $2\cdot 2N=4N$ points modulo $2\pi$, each with $F'(x)\neq 0$.
+\end{proof}
+
+\section{The eigenspaces}\label{sec:eigenspaces}
+
+In a local holomorphic coordinate $z=x+iy$ with conformal metric $g=g_{xx}(\dd x^2+\dd y^2)$, let $h>0$ be the squared norm of a local holomorphic frame $e$. With $\partial_z=\tfrac{1}{2}(\partial_x-i\partial_y)$ and $\partial_{\bar{z}}=\tfrac{1}{2}(\partial_x+i\partial_y)$, we have $|\dd\bar{z}|_g^2=g^{xx}+g^{yy}=2/g_{xx}$ and $\dd V_g=g_{xx}\,\dd x\,\dd y$. For a smooth section $s\,e$ and a compactly supported test section $\phi\,e$, integration by parts gives
+\begin{align*}
+\int (\Box_m s)\bar{\phi}\,h\,\dd V_g &= \int s_{\bar{z}}\overline{\phi_{\bar{z}}}\,h\,\frac{2}{g_{xx}}\,g_{xx}\,\dd x\,\dd y\\
+&= 2\int h s_{\bar{z}}\,\partial_z\bar{\phi}\,\dd x\,\dd y = -2\int \partial_z(h s_{\bar{z}})\,\bar{\phi}\,\dd x\,\dd y.
+\end{align*}
+Thus in the frame $e$,
+\begin{equation}\label{eq:boxlocal}
+\Box_m s = -\frac{2}{g_{xx}h}\,\partial_z(h s_{\bar{z}}).
+\end{equation}
+For the trivial bundle with $h=1$, this reduces to
+\[
+\Box_0 s = -\frac{2}{g_{xx}}\,\partial_z\partial_{\bar{z}}s = -\frac{(\partial_x-i\partial_y)(\partial_x+i\partial_y)s}{2g_{xx}} = -\frac{s_{xx}+s_{yy}}{2g_{xx}}.
+\]
+On a product of Hermitian manifolds carrying a pullback holomorphic line bundle from one factor, $(0,1)$-forms from distinct factors are pointwise orthogonal, and the volume density and frame norm from the remaining factors are constant under differentiation along each factor. Hence the Dolbeault Laplacian is the sum of the factor operators.
+
+On $(B,g_B)$, the scalar operator is
+\[
+\Box_B = -\frac{\partial_x^2+\partial_y^2}{2(1-F''(x)/F(x))} - \frac{\partial_u^2+\partial_v^2}{2}.
+\]
+For every integer $k\ge 1$, applying $\Box_B$ to $F(x)\ee^{i(y+kv)}$ and $\ee^{i(u+kv)}$ gives
+\begin{align*}
+\Box_B\bigl(F(x)\ee^{i(y+kv)}\bigr) &= \left(\frac{F(x)-F''(x)}{2(1-F''(x)/F(x))}+\frac{k^2 F(x)}{2}\right)\ee^{i(y+kv)}\\
+&= \frac{1+k^2}{2}F(x)\ee^{i(y+kv)},\\
+\Box_B\bigl(\ee^{i(u+kv)}\bigr) &= -\frac{i^2+(ik)^2}{2}\ee^{i(u+kv)} = \frac{1+k^2}{2}\ee^{i(u+kv)}.
+\end{align*}
+
+Let $[Z_0:Z_1]$ be homogeneous coordinates on $\CP^1$. Because $Z_0^m$ and $Z_1^m$ are holomorphic sections of $\mathcal{O}(m)$, their Dolbeault Laplacians on $\CP^1$ vanish. For each integer $N\ge 1$ and $t>0$, define on $M=B\times\CP^1$ the section of $L^{\otimes m}=\pr_{\CP^1}^*\mathcal{O}(m)$ by
+\begin{equation}\label{eq:st}
+s_t = \ee^{ikv}\left[\ee^{iu}Z_1^m - t\left(F(x)\ee^{iy}-\left(1+\frac{\ee^{-2\pi N}}{100}\right)\ee^{iu}\right)Z_0^m\right],
+\end{equation}
+and put $s_0=\ee^{i(u+kv)}(Z_1^m-Z_0^m)$. By the two mode identities on $B$,
+\[
+\Box_m s_t = \frac{1+k^2}{2}s_t, \quad \Box_m s_0 = \frac{1+k^2}{2}s_0,
+\]
+so $N$ and $t$ vary within the same eigenspace of $\Box_m$.
+
+On $B$, the scalar eigenfunction
+\[
+\ee^{ikv}\left(F(x)\ee^{iy}-\left(1+\frac{\ee^{-2\pi N}}{100}\right)\ee^{iu}\right)
+\]
+vanishes where $y\equiv u\pmod{2\pi}$ and $F(x)=1+\ee^{-2\pi N}/100$. By Lemma~\ref{lem:levels}, this zero set in $B$ consists of $4N$ disjoint two-tori; in the coordinates $(u,v)$ with $y=u$, the induced metric on each torus is $(g_{B,yy}(x)+1)\,\dd u^2+\dd v^2$, of area $(2\pi)^2\sqrt{g_{B,yy}(x)+1}>(2\pi)^2$.
+
+\section{The lower endpoint and transversality}\label{sec:endpoint}
+
+We first verify that $\mathcal{H}^4(Z(s))\ge m\Vol(B)$ for every transverse section $s$ of $L^{\otimes m}$, characterize the equality case, and then check transversality and path-connectedness for $Z(s_t)$.
+
+\medskip
+\noindent\textbf{Projection and multiplicity.} For a smooth map $f:X\to Y$ between closed Riemannian manifolds of equal dimension, critical values have measure zero by Sard's theorem and the area formula equates $\int_X |\Jac(f)|\,\dd V_X$ with $\int_Y \#f^{-1}(y)\,\dd V_Y$. Since the product projection $\pr_B:B\times\CP^1\to B$ does not increase lengths, $|\Jac(\pr_B|_{\Sigma})|\le 1$ on every smooth four-dimensional submanifold $\Sigma\subset M$.
+
+Let $s$ be a transverse section of $L^{\otimes m}$, so $Z(s)$ is a closed smooth four-manifold. For any regular value $b\in B$ of $\pr_B|_{Z(s)}$, the fiber $Z(s)\cap(\{b\}\times\CP^1)$ is compact and discrete, hence finite. At each point $(b,p)$ of this fiber, $\ker\dd(\pr_B|_{Z(s)})=T_{(b,p)}Z(s)\cap T_{(b,p)}(\{b\}\times\CP^1)=\{0\}$; since $\dim_{\mathbb{R}}Z(s)=4$ and $\dim_{\mathbb{R}}\CP^1=2$ in the six-manifold $M$, transversality of $s$ implies that the fiber restriction $s_b=s|_{\{b\}\times\CP^1}$ is transverse to the zero section of $\mathcal{O}(m)$.
+
+On $\{b\}\times\CP^1\cong\CP^1$, the signed zero count of $s_b$ equals $m$. To check this directly, write $s_b=f_0 Z_0^m$ on $U_0=\{[1:z] : z\in\mathbb{C}\}$ and $s_b=f_1 Z_1^m$ on $U_1=\{[w:1] : w\in\mathbb{C}\}$, and choose $r>0$ so that $s_b$ has no zeros on $|z|=r$. On $U_0\cap U_1$ we have $w=1/z$ and $f_0(z)=z^m f_1(1/z)$. Because $z\mapsto 1/z$ is holomorphic on $\mathbb{C}\setminus\{0\}$, it preserves orientation, whereas the circle $|z|=r$ bounds $\{|z|\le r\}$ and $\{|w|\le 1/r\}$ with opposite orientations. Removing small discs around the zeros and integrating $\dd\arg/(2\pi)$, we find that the local indices sum to $\frac{1}{2\pi}\int_{|z|=r}\dd\arg f_0(z)$ on $\{|z|<r\}$ and to $-\frac{1}{2\pi}\int_{|z|=r}\dd\arg f_1(1/z)$ on $\{|w|<1/r\}$. Their sum is
+\[
+\frac{1}{2\pi}\int_{|z|=r}\dd\arg\frac{f_0(z)}{f_1(1/z)} = \frac{1}{2\pi}\int_{|z|=r}\dd\arg z^m = m.
+\]
+Since each transverse zero has index $\pm 1$, every regular fiber has at least $m$ points. Thus
+\begin{equation}\label{eq:lowerbound}
+\begin{aligned}
+\mathcal{H}^4(Z(s)) &\ge \int_{Z(s)} |\Jac(\pr_B|_{Z(s)})|\,\dd V_{Z(s)}\\
+&= \int_B \#\bigl(Z(s)\cap(\{b\}\times\CP^1)\bigr)\,\dd V_B(b) \ge m\Vol(B).
+\end{aligned}
+\end{equation}
+
+If equality holds in \eqref{eq:lowerbound}, then continuity of $|\Jac(\pr_B|_{Z(s)})|\le 1$ implies that $|\Jac(\pr_B|_{Z(s)})|=1$ everywhere on $Z(s)$. Each of the four singular values of $\dd(\pr_B|_{Z(s)})$ lies in $[0,1]$, and their product is $1$, so all four equal $1$. By the orthogonal product splitting $TM=TB\oplus T\CP^1$, every tangent space of $Z(s)$ is horizontal, so the $\CP^1$ coordinate is constant on each connected component of $Z(s)$. By the inverse function theorem and compactness, $\pr_B$ maps each component onto an open and closed subset of $B$, hence onto $B$, and the fiber count in \eqref{eq:lowerbound} shows that $Z(s)$ consists of $m$ distinct slices $B\times\{p\}$. Conversely, $s_0=\ee^{i(u+kv)}(Z_1^m-Z_0^m)$ vanishes on the $m$ slices over $z^m=1$, where $\partial_z(z^m-1)=mz^{m-1}\neq 0$, attaining \eqref{eq:lowerbound} transversely.
+
+\medskip
+\noindent\textbf{Transversality and connectedness of $Z(s_t)$.} Fix $N\ge 1$ and $t>0$. Along $B\times\{[0:1]\}$, the coefficient of $s_t$ in the frame $Z_1^m$ is $\ee^{i(u+kv)}\neq 0$, so $Z(s_t)\subset B\times U_0$. On $B\times U_0$, dividing the $Z_0^m$-coefficient of $s_t$ by $\ee^{i(u+kv)}$ gives the zero equation
+\begin{equation}\label{eq:zeroeq}
+z^m = t\left(F(x)\ee^{i(y-u)} - 1 - \frac{\ee^{-2\pi N}}{100}\right).
+\end{equation}
+For $z\neq 0$, the complex derivative of $z^m$ in $z$ is $mz^{m-1}\neq 0$, with real Jacobian determinant $m^2|z|^{2m-2}>0$. For $z=0$, \eqref{eq:zeroeq} gives $F(x)\ee^{i(y-u)}=1+\ee^{-2\pi N}/100>0$; since $F(x)>0$, it follows that
+\[
+y \equiv u \pmod{2\pi}, \quad F(x) = 1+\frac{\ee^{-2\pi N}}{100}.
+\]
+At any such point, the real Jacobian determinant of $z^m-t(F(x)\ee^{i(y-u)}-1-\ee^{-2\pi N}/100)$ with respect to $(x,y)$ is
+\[
+\det\begin{pmatrix} -tF'(x) & 0 \\ 0 & -tF(x) \end{pmatrix} = t^2 F'(x)F(x) \neq 0
+\]
+by Lemma~\ref{lem:levels}. Since $\ee^{i(u+kv)}\neq 0$, $s_t$ is transverse on $M$.
+
+Let $E=\{(x,y,u,v)\in B : y\equiv u\pmod{2\pi},\ F(x)=1+\ee^{-2\pi N}/100\}$ denote the projection of $Z(s_t)\cap\{z=0\}$ to $B$. Its complement $B\setminus E$ is path connected: from any $(x_0,y_0,u_0,v_0)\in B\setminus E$, one can move $y$ to $u_0+\pi\pmod{2\pi}$ without meeting $E$ (avoiding $y=u_0$ if $y_0\not\equiv u_0$, or using $F(x_0)\neq 1+\ee^{-2\pi N}/100$ if $y_0\equiv u_0$), and then vary $(x,u,v)$ freely while keeping $y=u+\pi$. Choose a basepoint $(b_*,0)\in Z(s_t)$ with $b_*\in E$. From any $(b,z)\in Z(s_t)$ with $b\in B\setminus E$, take a path in $B$ from $b$ to $b_*$ that stays in $B\setminus E$ up to its endpoint; the initial root $z$ lifts to a continuous $m$th root in \eqref{eq:zeroeq} along the path and tends to $0$ at $b_*$. Any point $(b,0)$ with $b\in E$ can first move into $Z(s_t)\setminus\{z=0\}$ by varying $y$ away from $u$ and taking a continuous $m$th root starting from $0$. Hence $Z(s_t)$ is path connected.
+
+\section{Every larger volume}\label{sec:volumes}
+
+To show that $\mathcal{H}^4(Z(s_t))$ attains every value in $(m\Vol(B),\infty)$, we establish a lower bound linear in $N$ for large $t$ and verify via dominated convergence that $\mathcal{H}^4(Z(s_t))$ depends continuously on $t>0$ and tends to $m\Vol(B)$ as $t\to 0^+$.
+
+\medskip
+\noindent\textbf{Unboundedness at a fixed eigenvalue.} Let $E_2=(\mathbb{R}/2\pi\mathbb{Z})^2_{u,v}$ be the second elliptic curve factor of $B$, and let $\Pi:B\times\CP^1\to E_2\times\CP^1$ be the product projection. For fixed $(u,v)\in E_2$ and $|z|\le 1$, \eqref{eq:zeroeq} and $F>0$ rewrite as
+\[
+F(x) = \left|1+\frac{\ee^{-2\pi N}}{100}+\frac{z^m}{t}\right|, \quad \ee^{i(y-u)} = \frac{1+\ee^{-2\pi N}/100+z^m/t}{F(x)}.
+\]
+When $t\ge 200\ee^{2\pi N}$ and $|z|\le 1$, the triangle inequality gives
+\begin{align*}
+\left|\left|1+\frac{\ee^{-2\pi N}}{100}+\frac{z^m}{t}\right| - \left(1+\frac{\ee^{-2\pi N}}{100}\right)\right| &\le \frac{|z|^m}{t} \le \frac{\ee^{-2\pi N}}{200},\\
+1+\frac{\ee^{-2\pi N}}{200} \le \left|1+\frac{\ee^{-2\pi N}}{100}+\frac{z^m}{t}\right| &\le 1+\frac{3\ee^{-2\pi N}}{200} \le 1+\frac{\ee^{-2\pi N}}{50}.
+\end{align*}
+By Lemma~\ref{lem:levels}, there are $4N$ solutions $x\in\mathbb{R}/2\pi\mathbb{Z}$, each with $F'(x)\neq 0$ and a unique $y\in\mathbb{R}/2\pi\mathbb{Z}$. Since multiplication by $\ee^{i(y-u)}$ is a rotation, the differential of $tF(x)\ee^{i(y-u)}$ in $(x,y)$ has determinant $t^2 F'(x)F(x)\neq 0$, so all $4N$ inverse sheets over $E_2\times\{[1:z] : |z|\le 1\}$ are regular.
+
+For $g_{\CP^1}=|\dd z|^2/(1+|z|^2)^2$, we have
+\begin{align*}
+\dd\left(\frac{\bar{z}\,\dd z}{2i(1+|z|^2)}\right) &= \frac{1+|z|^2-z\bar{z}}{2i(1+|z|^2)^2}\,\dd\bar{z}\wedge\dd z = \frac{i\,\dd z\wedge\dd\bar{z}}{2(1+|z|^2)^2} = \dd V_{\CP^1},\\
+\int_{|z|\le 1}\dd V_{\CP^1} &= \int_{|z|=1}\frac{\bar{z}\,\dd z}{4i} = \frac{1}{4}\int_{|z|=1}\dd\arg z = \frac{\pi}{2}.
+\end{align*}
+Since $\Pi$ does not increase lengths, the area formula over $E_2\times\{[1:z] : |z|\le 1\}$ gives
+\begin{equation}\label{eq:unbounded}
+\mathcal{H}^4(Z(s_t)) \ge 4N(2\pi)^2\cdot\frac{\pi}{2} = 8\pi^3 N \quad \forall t\ge 200\ee^{2\pi N}.
+\end{equation}
+Here $(M,g)$, $(L,h)$, $m$, and the eigenvalue $(1+k^2)/2$ do not depend on $N$.
+
+\medskip
+\noindent\textbf{The volume on each sheet.} On $B\setminus E$, equation \eqref{eq:zeroeq} defines $m$ local smooth sheets of equal modulus $|z|>0$, each satisfying
+\begin{align*}
+m z^{m-1}\dd z &= t\ee^{i(y-u)}\bigl(F'(x)\,\dd x + iF(x)(\dd y-\dd u)\bigr),\\
+m^2|z|^{2m-2}|\dd z|^2 &= t^2\bigl((F'(x))^2\dd x^2 + F(x)^2(\dd y-\dd u)^2\bigr).
+\end{align*}
+In $g_B$, the covectors $\dd x$ and $\dd y-\dd u$ are orthogonal with $|\dd x|_{g_B}^2=g_B^{xx}$ and $|\dd y-\dd u|_{g_B}^2=g_B^{yy}+1$, where $g_B^{xx}=g_B^{yy}=(1-F''(x)/F(x))^{-1}$. Completing $e^1=\dd x/\sqrt{g_B^{xx}}$ and $e^2=(\dd y-\dd u)/\sqrt{g_B^{yy}+1}$ to a $g_B$-orthonormal coframe $(e^1,e^2,e^3,e^4)$, we obtain on each local sheet
+\begin{align*}
+g_B + \frac{|\dd z|^2}{(1+|z|^2)^2} &= \left(1+\frac{t^2(F')^2 g_B^{xx}}{m^2|z|^{2m-2}(1+|z|^2)^2}\right)(e^1)^2\\
+&\quad + \left(1+\frac{t^2 F^2(g_B^{yy}+1)}{m^2|z|^{2m-2}(1+|z|^2)^2}\right)(e^2)^2 + (e^3)^2 + (e^4)^2.
+\end{align*}
+Taking the determinant gives the sheet volume density
+\begin{equation}\label{eq:sheetdensity}
+\left(\frac{\dd V_{Z(s_t)}}{\dd V_B}\right)^2 = \left(1+\frac{t^2(F')^2 g_B^{xx}}{m^2|z|^{2m-2}(1+|z|^2)^2}\right)\left(1+\frac{t^2 F^2(g_B^{yy}+1)}{m^2|z|^{2m-2}(1+|z|^2)^2}\right),
+\end{equation}
+which is independent of the choice of sheet. Since $E\subset B$ and $Z(s_t)\cap\{z=0\}$ are two-dimensional submanifolds, their four-volumes vanish, and hence
+\begin{equation}\label{eq:totalvol}
+\mathcal{H}^4(Z(s_t)) = m\int_{B\setminus E} \frac{\dd V_{Z(s_t)}}{\dd V_B}\,\dd V_B.
+\end{equation}
+Put $W_N(x,y-u)=F(x)\ee^{i(y-u)}-1-\ee^{-2\pi N}/100$. By \eqref{eq:zeroeq}, $|z|^2=t^{2/m}|W_N|^{2/m}$ and $|z|^{2m-2}=t^{2-2/m}|W_N|^{2-2/m}$.
+
+\medskip
+\noindent\textbf{An integrable bound.} On $B\setminus E$, the $t$-dependent factor in \eqref{eq:sheetdensity} is
+\[
+\frac{t^2}{|z|^{2m-2}(1+|z|^2)^2} = \frac{t^{2/m}}{|W_N(x,y-u)|^{2-2/m}\bigl(1+t^{2/m}|W_N(x,y-u)|^{2/m}\bigr)^2}.
+\]
+As $t\to 0^+$, the numerator $t^{2/m}$ tends to $0$ while $(1+|z|^2)^{-2}\le 1$. To compare this expression with its value at $t=1$, note that $|W_N|\le 101/100+1+1/100<3$, so $(1+|W_N|^{2/m})^2\le (1+3^{2/m})^2\le (1+9)^2=100$. Dividing by the value at $t=1$ gives, for every $t>0$,
+\[
+t^{2/m}\frac{\bigl(1+|W_N(x,y-u)|^{2/m}\bigr)^2}{(1+|z|^2)^2} \le 100t^{2/m} \le 100(1+t)^2.
+\]
+Since $100(1+t)^2\ge 1$, the same bound holds after multiplying by $(F')^2 g_B^{xx}/m^2$ and $F^2(g_B^{yy}+1)/m^2$ and adding $1$ in each factor of \eqref{eq:sheetdensity}. Taking the product and square root yields
+\[
+1 \le \frac{\dd V_{Z(s_t)}}{\dd V_B} \le 100(1+t)^2\,\frac{\dd V_{Z(s_1)}}{\dd V_B} \quad \text{on } B\setminus E.
+\]
+Because $Z(s_1)$ is a closed smooth four-submanifold of $M$, $\dd V_{Z(s_1)}/\dd V_B$ is integrable on $B\setminus E$ by \eqref{eq:totalvol}. (Equivalently, setting $c_N=1+\ee^{-2\pi N}/100$, one has $|W_N(x,\varphi)|^2=(F(x)-c_N)^2+4F(x)c_N\sin^2(\varphi/2)\ge |F(x)-c_N|\,|\sin(\varphi/2)|$, so $|W_N|^{-(2-2/m)}\le |F(x)-c_N|^{-(1-1/m)}|\sin(\varphi/2)|^{-(1-1/m)}$, which is integrable on $B$ since $1-1/m<1$ and the zeros of $F-c_N$ and $\sin(\varphi/2)$ are simple by Lemma~\ref{lem:levels}.) By dominated convergence on bounded $t$-intervals, $t\mapsto\mathcal{H}^4(Z(s_t))$ is continuous on $(0,\infty)$ and
+\[
+\lim_{t\to 0^+}\mathcal{H}^4(Z(s_t)) = m\int_{B\setminus E} 1\,\dd V_B = m\Vol(B).
+\]
+For any $V>m\Vol(B)$, pick an integer $N\ge 1$ with $8\pi^3 N>V$. Then $\lim_{t\to 0^+}\mathcal{H}^4(Z(s_t))=m\Vol(B)<V$, while $\mathcal{H}^4(Z(s_t))\ge 8\pi^3 N>V$ at $t=200\ee^{2\pi N}$ by \eqref{eq:unbounded}. By the intermediate value theorem, some $t>0$ satisfies $\mathcal{H}^4(Z(s_t))=V$. Together with \eqref{eq:lowerbound}, this completes the proof of Theorem~\ref{thm:torus}.\qed
+
+\section{A positive line bundle on the projective line}\label{sec:cp1}
+
+\noindent\textbf{The section.} On $\CP^1$ with homogeneous coordinates $[Z_0:Z_1]$, the holomorphic frame $Z_0^m$ of $\mathcal{O}(m)$ on $U_0=\{[1:z] : z\in\mathbb{C}\}$ has squared norm $h(z)=(1+|z|^2)^{-m}$ and positive curvature form
+\begin{align*}
+-i\partial\bar{\partial}\log h &= im\,\partial\left(\frac{z}{1+|z|^2}\,\dd\bar{z}\right)\\
+&= im\,\frac{1+|z|^2-z\bar{z}}{(1+|z|^2)^2}\,\dd z\wedge\dd\bar{z} = \frac{im}{(1+|z|^2)^2}\,\dd z\wedge\dd\bar{z}.
+\end{align*}
+For integers $k\ge m\ge 1$, define
+\begin{equation}\label{eq:cp1sec}
+s([Z_0:Z_1]) = \frac{Z_1^{k+m}\bar{Z}_0^k - 6^{-(2k+m)}(Z_0+Z_1)^{k+m}(\bar{Z}_1-\bar{Z}_0)^k}{(|Z_0|^2+|Z_1|^2)^k}.
+\end{equation}
+Scaling $(Z_0,Z_1)$ by any nonzero $\alpha\in\mathbb{C}$ multiplies the expression in \eqref{eq:cp1sec} by $\alpha^{k+m}\bar{\alpha}^k/|\alpha|^{2k}=\alpha^m$, so \eqref{eq:cp1sec} defines a smooth global section of $\mathcal{O}(m)$.
+
+\medskip
+\noindent\textbf{The local calculation.} On $U_0$, we have $g_{xx}=(1+|z|^2)^{-2}$ and $-2/(g_{xx}h)=-2(1+|z|^2)^{m+2}$ in \eqref{eq:boxlocal}. For any polynomial $P(z,\bar{z})$,
+\begin{align*}
+\partial_{\bar{z}}\frac{P}{(1+|z|^2)^k} &= \frac{P_{\bar{z}}}{(1+|z|^2)^k} - \frac{kzP}{(1+|z|^2)^{k+1}},\\
+\partial_z\left(h\,\partial_{\bar{z}}\frac{P}{(1+|z|^2)^k}\right) &= \partial_z\left(\frac{P_{\bar{z}}}{(1+|z|^2)^{k+m}} - \frac{kzP}{(1+|z|^2)^{k+m+1}}\right)\\
+&= \frac{P_{z\bar{z}}}{(1+|z|^2)^{k+m}} - \frac{(k+m)\bar{z}P_{\bar{z}}}{(1+|z|^2)^{k+m+1}}\\
+&\quad - \frac{kP+kzP_z}{(1+|z|^2)^{k+m+1}} + \frac{k(k+m+1)|z|^2 P}{(1+|z|^2)^{k+m+2}}.
+\end{align*}
+By \eqref{eq:boxlocal}, it follows that
+\begin{align*}
+\frac{(1+|z|^2)^k}{2}\,\Box_m\frac{P}{(1+|z|^2)^k}
+&= -(1+|z|^2)^2 P_{z\bar{z}}\\
+&\quad + (1+|z|^2)\bigl((k+m)\bar{z}P_{\bar{z}}+kzP_z\bigr)\\
+&\quad +\bigl(k(1+|z|^2)-k(k+m+1)|z|^2\bigr)P.
+\end{align*}
+Since $k(1+|z|^2)-k(k+m+1)|z|^2-k(k+m+1)=-k(k+m)(1+|z|^2)$, subtracting $k(k+m+1)(1+|z|^2)P$ and dividing by $1+|z|^2$ gives
+\begin{equation}\label{eq:cp1op}
+\begin{aligned}
+&\frac{(1+|z|^2)^{k-1}}{2}\bigl(\Box_m-2k(k+m+1)\bigr)\frac{P}{(1+|z|^2)^k}\\
+&\qquad = -(1+|z|^2)P_{z\bar{z}} + kzP_z + (k+m)\bar{z}P_{\bar{z}} - k(k+m)P.
+\end{aligned}
+\end{equation}
+For $P=z^{k+m}$, the right-hand side of \eqref{eq:cp1op} is $kz(k+m)z^{k+m-1}-k(k+m)z^{k+m}=0$. For $P=(1+z)^{k+m}(\bar{z}-1)^k$, we have $P_z=(k+m)(1+z)^{k+m-1}(\bar{z}-1)^k$, $P_{\bar{z}}=k(1+z)^{k+m}(\bar{z}-1)^{k-1}$, and $P_{z\bar{z}}=k(k+m)(1+z)^{k+m-1}(\bar{z}-1)^{k-1}$, so the right-hand side of \eqref{eq:cp1op} equals $k(k+m)(1+z)^{k+m-1}(\bar{z}-1)^{k-1}$ times
+\[
+-(1+z\bar{z}) + z(\bar{z}-1) + \bar{z}(1+z) - (1+z)(\bar{z}-1) = 0.
+\]
+By linearity, $\Box_m s=2k(k+m+1)s$ on $U_0$, and hence on $\CP^1$ by continuity.
+
+\medskip
+\noindent\textbf{Location of the zeros.} If $[Z_0:Z_1]\in\CP^1$ satisfies $|Z_0|\le 4|Z_1|$ and $|Z_1|\le 4|Z_0|$, then $Z_0$ and $Z_1$ are both nonzero, $|Z_0+Z_1|\le 5|Z_1|$, and $|\bar{Z}_1-\bar{Z}_0|\le 5|Z_0|$, whence
+\begin{align*}
+6^{-(2k+m)}|Z_0+Z_1|^{k+m}|\bar{Z}_1-\bar{Z}_0|^k &\le 6^{-(2k+m)}(5|Z_1|)^{k+m}(5|Z_0|)^k\\
+&= \left(\frac{5}{6}\right)^{2k+m}|Z_1|^{k+m}|Z_0|^k < |Z_1|^{k+m}|Z_0|^k.
+\end{align*}
+All zeros of $s$ therefore lie in the disjoint open discs $D_0=\{[1:z] : |z|<1/4\}$ and $D_1=\{[w:1] : |w|<1/4\}$. On both boundary circles $|z|=1/4$ and $|w|=1/4$, the first term in \eqref{eq:cp1sec} dominates in modulus, so multiplying the second term by $\theta\in[0,1]$ keeps the section nonzero on $\partial D_0$ and $\partial D_1$. Consequently, the boundary winding numbers on $\partial D_0$ and $\partial D_1$ agree with those of $z^{k+m}$ and $\bar{w}^k$, namely $k+m$ and $-k$.
+
+\medskip
+\noindent\textbf{The two zero counts.} For a smooth complex-valued function $P$ of $z=x+iy$, the real Jacobian determinant satisfies
+\begin{align*}
+\det D_{\mathbb{R}}P &= \RePart P_x\ImPart P_y - \ImPart P_x\RePart P_y = \ImPart(\overline{P_x}P_y)\\
+&= \tfrac{1}{4}\bigl(|P_x-iP_y|^2-|P_x+iP_y|^2\bigr) = |P_z|^2-|P_{\bar{z}}|^2.
+\end{align*}
+At any point where $P=0$, we have $\dd\bigl(P/(1+|z|^2)^k\bigr)=(1+|z|^2)^{-k}\dd P$, which multiplies the real Jacobian determinant by $(1+|z|^2)^{-2k}>0$; the same holds in the chart $U_1$.
+
+On $D_0$, the numerator of $s([1:z])$ is $P(z)=z^{k+m}-6^{-(2k+m)}(1+z)^{k+m}(\bar{z}-1)^k$. Since $P(0)\neq 0$, at every zero $z\in D_0$ we have $6^{-(2k+m)}(1+z)^{k+m}(\bar{z}-1)^k=z^{k+m}$, and hence
+\begin{align*}
+P_z(z) &= (k+m)z^{k+m-1} - (k+m)\frac{z^{k+m}}{1+z} = \frac{(k+m)z^{k+m-1}}{1+z},\\
+P_{\bar{z}}(z) &= -\frac{kz^{k+m}}{\bar{z}-1},\\
+\frac{|P_{\bar{z}}(z)|}{|P_z(z)|} &= \frac{k}{k+m}|z|\frac{|1+z|}{|\bar{z}-1|} \le 1\cdot\frac{1}{4}\cdot\frac{5/4}{3/4} = \frac{5}{12} < 1.
+\end{align*}
+Thus every zero in $D_0$ has positive Jacobian and index $+1$.
+
+On $D_1$, the numerator of $s([w:1])$ is $Q(w)=\bar{w}^k-6^{-(2k+m)}(1+w)^{k+m}(1-\bar{w})^k$. Again $Q(0)\neq 0$, and at every zero $w\in D_1$ we have $6^{-(2k+m)}(1+w)^{k+m}(1-\bar{w})^k=\bar{w}^k$; using $k\ge m\ge 1$, we obtain
+\begin{align*}
+Q_w(w) &= -\frac{(k+m)\bar{w}^k}{1+w},\\
+Q_{\bar{w}}(w) &= k\bar{w}^{k-1} + \frac{k\bar{w}^k}{1-\bar{w}} = \frac{k\bar{w}^{k-1}}{1-\bar{w}},\\
+\frac{|Q_w(w)|}{|Q_{\bar{w}}(w)|} &= \frac{k+m}{k}|w|\frac{|1-\bar{w}|}{|1+w|} \le 2\cdot\frac{1}{4}\cdot\frac{5/4}{3/4} = \frac{5}{6} < 1.
+\end{align*}
+Thus every zero in $D_1$ has negative Jacobian and index $-1$. Since $Z(s)$ is compact and discrete, it is finite, and the boundary winding counts give
+\[
+(+1)\,\#(Z(s)\cap D_0) = k+m, \quad (-1)\,\#(Z(s)\cap D_1) = -k.
+\]
+Therefore $\#Z(s)=(k+m)+k=2k+m$, which proves Theorem~\ref{thm:cp1}.\qed
+
+\begin{remark}\label{rem:lean}
+\sloppy
+The coordinate and algebraic calculations in Sections~\ref{sec:metric}--\ref{sec:cp1} have been formalized in Lean~4~\cite{MU21} (v4.37.1) using \texttt{Mathlib}~\cite{Mathlib20} in the companion repository \texttt{YauEigenZero} (modules \texttt{MetricAndLevels}, \texttt{TorusCounterexample}, and \texttt{ProjectiveLineCounterexample}), without \texttt{sorry} and using only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Working with the coordinate operators from \eqref{eq:boxlocal} and the quotients $B=(\mathbb{R}/2\pi\mathbb{Z})^4$ and $\CP^1=(\mathbb{C}^2\setminus\{0\})/\mathbb{C}^\times$, \texttt{MetricAndLevels} verifies differentiability and bounds for $F$, positivity of $1-F''/F$, and Lemma~\ref{lem:levels}; \texttt{TorusCounterexample} verifies the coordinate eigenvalue equations and transversality for $s_t$ and $s_0$, path-connectedness of $Z(s_t)$ on $B\times U_0$, the decomposition of $Z(s_0)$ into $m$ slices of pullback four-volume $m\Vol(B)$, the $4\times 4$ pullback Riemannian Gram determinant formula for the sheet density \eqref{eq:sheetdensity}, the unit-disc area $\pi/2$, the domination bound, integrability, $t\to 0^+$ limit, and lower bound \eqref{eq:unbounded} for the integral in \eqref{eq:totalvol}, and the resulting half-line range $[m\Vol(B),\infty)$ for the family $\{s_0,s_t\}$; and \texttt{ProjectiveLineCounterexample} verifies homogeneity of \eqref{eq:cp1sec}, the eigenvalue equation \eqref{eq:cp1op} on both affine charts $U_0$ and $U_1$, the Jacobian signs, and the zero count $\#Z(s)=2k+m$ on $\CP^1$ via the Banach contraction mapping theorem on the closed discs of radius $1/4$. In the paper, these formalized results are combined with the global complex-manifold and $L^2$-adjoint setup for \eqref{eq:boxlocal}, the $m$-sheeted covering and area-formula identification of $\mathcal{H}^4(Z(s_t))$ with \eqref{eq:totalvol}, and the degree lower bound \eqref{eq:lowerbound} for arbitrary transverse sections outside $\{s_0,s_t\}$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BCH22}
+P.~B\'erard, P.~Charron and B.~Helffer, Non-boundedness of the number of super level domains of eigenfunctions, \emph{J. Anal. Math.} \textbf{146} (2022), no.~1, 127--164.
+
+\bibitem{BLS20}
+L.~Buhovsky, A.~Logunov and M.~Sodin, Eigenfunctions with infinitely many isolated critical points, \emph{Int. Math. Res. Not. IMRN} \textbf{2020} (2020), no.~24, 10100--10113.
+
+\bibitem{DF88}
+H.~Donnelly and C.~Fefferman, Nodal sets of eigenfunctions on Riemannian manifolds, \emph{Invent. Math.} \textbf{93} (1988), no.~1, 161--183.
+
+\bibitem{GH78}
+P.~Griffiths and J.~Harris, \emph{Principles of Algebraic Geometry}, Pure and Applied Mathematics, Wiley-Interscience, New York, 1978.
+
+\bibitem{JN99}
+D.~Jakobson and N.~Nadirashvili, Eigenfunctions with few critical points, \emph{J. Differential Geom.} \textbf{53} (1999), no.~1, 177--182.
+
+\bibitem{JZ21}
+J.~Jung and S.~Zelditch, Topology of the nodal set of random equivariant spherical harmonics on $\mathbb{S}^3$, \emph{Int. Math. Res. Not. IMRN} \textbf{2021} (2021), no.~11, 8521--8549.
+
+\bibitem{Log18a}
+A.~Logunov, Nodal sets of Laplace eigenfunctions: polynomial upper estimates of the Hausdorff measure, \emph{Ann. of Math. (2)} \textbf{187} (2018), no.~1, 221--239.
+
+\bibitem{Log18b}
+A.~Logunov, Nodal sets of Laplace eigenfunctions: proof of Nadirashvili's conjecture and of the lower bound in Yau's conjecture, \emph{Ann. of Math. (2)} \textbf{187} (2018), no.~1, 241--262.
+
+\bibitem{MM07}
+X.~Ma and G.~Marinescu, \emph{Holomorphic Morse Inequalities and Bergman Kernels}, Progress in Mathematics, vol.~254, Birkh\"auser, Basel, 2007.
+
+\bibitem{Mathlib20}
+The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York, 2020, pp.~367--381.
+
+\bibitem{MU21}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, vol.~12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{SZ99}
+B.~Shiffman and S.~Zelditch, Distribution of zeros of random and quantum chaotic sections of positive line bundles, \emph{Comm. Math. Phys.} \textbf{200} (1999), no.~3, 661--683.
+
+\bibitem{Yau82}
+S.-T.~Yau (ed.), Problem section, in \emph{Seminar on Differential Geometry}, Annals of Mathematics Studies, vol.~102, Princeton Univ. Press, Princeton, NJ, 1982, pp.~669--706.
+
+\bibitem{Yau19}
+S.-T.~Yau, Problem 2019004 (Differential Geometry), in \emph{Open Problems}, compiled by K.~Liu and H.~Xu, \emph{Notices Int. Congr. Chin. Math.} \textbf{7} (2019), no.~2, 72--73, p.~72.
+
+\end{thebibliography}
+
+\end{document}

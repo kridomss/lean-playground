@@ -1,0 +1,21 @@
+name = "YauEigenZero"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["YauEigenZero"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.style.longLine = false
+weak.linter.longDeclaration = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "YauEigenZero"

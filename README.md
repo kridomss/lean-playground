@@ -1,0 +1,56 @@
+# lean-playground
+
+A monorepo for Lean 4 formalizations, companion proofs for mathematical papers, and experiments.
+
+All projects share a single root [lakefile.toml](lakefile.toml), [lean-toolchain](lean-toolchain), and [lake-manifest.json](lake-manifest.json) pinned to **Lean `v4.37.1`** and **`Mathlib v4.37.1`**, so `Mathlib` and its precompiled `.olean` cache only need to be fetched once for the entire repository.
+
+## Projects
+
+| Directory | Lake Target | Description | Links |
+| :--- | :--- | :--- | :--- |
+| [`eigensection-zeros/`](eigensection-zeros/) | `YauEigenZero` | Counterexamples to upper, lower, and cross-power zero-set volume estimates for Dolbeault eigensections (Yau's Problem 2019004) on $B \times \mathbb{C}\mathbb{P}^1$ and $\mathcal{O}(m) \to \mathbb{C}\mathbb{P}^1$ (45 audited theorems). | [README](eigensection-zeros/README.md) · [Paper (PDF)](eigensection-zeros/paper/main.pdf) · [Lean guide](eigensection-zeros/lean/README.md) · [Axioms](eigensection-zeros/lean/axioms.txt) |
+| [`real-k-polystability/`](real-k-polystability/) | `RealK` | Selected Lean 4 proofs and SymPy checks for *Real K-Polystability and Constant Scalar Curvature* (46 audited theorems). | [README](real-k-polystability/README.md) · [Paper (PDF)](real-k-polystability/paper/main.pdf) · [Lean guide](real-k-polystability/lean/README.md) · [Axioms](real-k-polystability/lean/axioms.txt) |
+
+## Quick Start (Shared Mathlib Cache)
+
+With [`elan`](https://github.com/leanprover/elan) installed, run from the repository root:
+
+```sh
+# 1. Download the precompiled Mathlib cache once for all projects
+lake exe cache get
+
+# 2. Build all targets (YauEigenZero and RealK)
+lake build
+```
+
+You can also build and audit a single project from the root without creating duplicate `.lake` directories:
+
+```sh
+# Eigensection zeros (Yau's Problem 2019004)
+lake build YauEigenZero
+lake env lean eigensection-zeros/lean/YauEigenZero/VerifyAxioms.lean
+
+# Real K-polystability
+lake build RealK
+lake env lean real-k-polystability/lean/Audit.lean
+```
+
+Each project directory also retains its own standalone `lean/lakefile.toml`, `lean/lean-toolchain`, and `lean/lake-manifest.json` for archival reference if built independently.
+
+## Adding a New Project
+
+To add a new Lean 4 subproject that shares the root `Mathlib` cache:
+
+1. Create `<project-name>/lean/<LibName>.lean` (and optional submodules under `<project-name>/lean/<LibName>/`).
+2. Add a `[[lean_lib]]` entry to the root [lakefile.toml](lakefile.toml) (and append `<LibName>` to `defaultTargets` if desired):
+   ```toml
+   [[lean_lib]]
+   name = "MyProject"
+   srcDir = "my-project/lean"
+   ```
+3. Build from the repository root with `lake build MyProject`.
+
+## Repository Hygiene
+
+* `.lake/` directories and build artifacts (`*.olean`, `*.ilean`, `*.ir`, `*.trace`) are excluded via [.gitignore](.gitignore).
+* Compiled archival PDFs (`*/paper/main.pdf`) are tracked; temporary LaTeX build files (`*.aux`, `*.log`, `*.out`, `paper/build/`) are ignored.
