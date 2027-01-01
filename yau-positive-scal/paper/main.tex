@@ -1,0 +1,457 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.75in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Positive scalar curvature on stratified manifolds and equivariant projective embeddings of Teichmuller space},
+  pdfsubject={Differential geometry and Teichmuller theory},
+  pdfkeywords={positive scalar curvature, foliation, homotopy sphere, Gromoll filtration, Teichmuller space, mapping class group, braid group, projective representation}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+
+\setlength{\parindent}{15pt}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{}\def\@evenfoot{}%
+\def\@oddhead{\normalfont\scriptsize\hfil
+  STRATIFIED POSITIVE SCALAR CURVATURE AND TEICHM\"ULLER SPACE\hfil
+  \llap{\normalfont\small\thepage}}%
+\def\@evenhead{\normalfont\scriptsize\rlap{\normalfont\small\thepage}\hfil
+  STRATIFIED POSITIVE SCALAR CURVATURE AND TEICHM\"ULLER SPACE\hfil}}
+\makeatother
+\pagestyle{paper}
+
+\title{Positive scalar curvature on stratified manifolds\\ and equivariant projective embeddings\\ of Teichm\"uller space}
+%\author{}
+\subjclass[2020]{53C20, 53C12, 57R60, 32G15, 20F36, 20F38}
+\keywords{Positive scalar curvature, foliation, homotopy sphere, Gromoll filtration, Teichm\"uller space, mapping class group, braid group, projective representation}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We establish two results in Riemannian geometry and Teichm\"uller theory. First, in every dimension $n\ge9$ with $n\equiv1,2\pmod8$, we construct a smooth Riemannian metric on a homotopy sphere $\Sigma^n$ with $\alpha(\Sigma^n)\ne0$ and a two-stratum Whitney stratification whose closed stratum is a totally geodesic unit round $S^q$ ($q\ge6$) and whose open stratum is diffeomorphic to $S^p\times\mathbb R^{q+1}$ ($p=2$, and also $p=3$ for $n\ge10$), such that every $S^p$ leaf has induced sectional curvature at least $1/3$ and arbitrarily close to constant. Since $\alpha(\Sigma^n)\ne0$, the manifold $\Sigma^n$ admits no metric of positive scalar curvature, showing that positive scalar curvature on a compact stratum together with a positive scalar curvature foliation of its complement does not imply the existence of a global positive scalar curvature metric without a compatibility condition across the strata. Second, for every $g\ge2$, we prove that there is no continuous injection of Teichm\"uller space $\mathcal T_g$ into $\mathbb P^{3g-3}(\mathbb C)$ that is equivariant with respect to a projective action of the centralizer of a hyperelliptic involution in the mapping class group $\Mod(S_g)$. This is deduced by restricting to the hyperelliptic locus and proving that for every even $n\ge6$, any projective representation of the punctured sphere mapping class group $\Mod(S_{0,n})$ with finite kernel has degree at least $n-1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In this note we discuss two questions from S.-T.~Yau's open problem lists in the \emph{Notices of the ICCM} \cite{Yau2018,Yau2020}, concerning positive scalar curvature on stratified manifolds and equivariant projective embeddings of Teichm\"uller space. The two topics are independent and are treated separately below.
+
+\subsection{Positive scalar curvature on stratified manifolds}
+
+In Problem~2018004, Yau \cite[p.~85]{Yau2018} asked whether a compact Riemannian manifold admitting a finite stratification by submanifolds---where some strata are compact with positive scalar curvature and each remaining stratum admits a foliation by complete submanifolds of positive scalar curvature, possibly of different dimensions---must admit a metric of positive scalar curvature.
+
+Several positive results are known under additional compatibility hypotheses across the strata. Lawson and Yau \cite{LY} established the existence of a positive scalar curvature metric for a smooth effective action of a compact connected nonabelian Lie group, and Lewkowicz \cite[Definition~1.1 and Theorem~A]{Lew} extended this to compatible local actions. For a closed simply connected manifold of dimension at least five, Zhang \cite[Corollary~0.4]{Zhang} proved the existence of a positive scalar curvature metric for a foliation defined by an integrable subbundle of the tangent bundle. In the formulation of \cite[p.~85]{Yau2018}, no extension condition is assumed for the foliations across the compact strata, and the following construction shows that without such a hypothesis the conclusion does not hold in general.
+
+\begin{theorem}\label{thm:psc}
+Let $p\in\{2,3\}$, $q\ge6$, and $n=p+q+1\equiv1,2\pmod8$. There exists a smooth homotopy sphere $\Sigma^n$ with $\alpha(\Sigma^n)\ne0$ having the following property. For every $0<\eta<1$ there exist a smooth Riemannian metric on $\Sigma^n$ and a Whitney stratification with two strata such that:
+\begin{enumerate}
+\item[\textup{(i)}] The closed stratum $K\subset\Sigma^n$ is a totally geodesic unit round $S^q$.
+\item[\textup{(ii)}] The open stratum $\Sigma^n\setminus K$ is diffeomorphic to $S^p\times\mathbb R^{q+1}$, and each leaf $L$ of the product foliation by the $S^p$ factors satisfies, in the induced metric,
+\begin{equation}\label{eq:pinch}
+  \min\sec_L\ge\frac{1}{3},\qquad \min\sec_L\ge(1-\eta)\max\sec_L,
+\end{equation}
+where the extrema are taken over all tangent two-planes of $L$.
+\end{enumerate}
+\end{theorem}
+
+For $p=2$ and $q=6$, the closed stratum $K$ has scalar curvature $30$ and every leaf is compact with scalar curvature at least $2/3$, all induced by a single smooth metric on $\Sigma^9$. On the other hand, any homotopy sphere $\Sigma^n$ with $n\ge3$ is spin since $H^1(\Sigma^n;\mathbb Z/2)=H^2(\Sigma^n;\mathbb Z/2)=0$. For any Riemannian metric on $\Sigma^n$ and any harmonic spinor $\psi$, the Schr\"odinger--Lichnerowicz formula gives
+\[0=\int_{\Sigma^n}|D\psi|^2\,dV=\int_{\Sigma^n}\left(|\nabla\psi|^2+\frac{1}{4}\Scal\,|\psi|^2\right)dV.\]
+A metric of positive scalar curvature would force $\ker D=0$ and hence $\alpha(\Sigma^n)=0$ \cite[\S4.3]{Hitchin}, contradicting the choice of $\Sigma^n$ in Theorem~\ref{thm:psc}. Thus an obstruction already arises in dimension nine when no compatibility condition across the strata is imposed.
+
+To construct $\Sigma^n$ and its metric, we glue $D^{p+1}\times S^q$ to $S^p\times D^{q+1}$ by composing a quaternionic rotation with an exotic disk diffeomorphism supported in a small spherical cap of radius $\delta$, taken from the Gromoll filtration \cite{CSS}. Interpolating between product metrics on a boundary collar keeps $K$ totally geodesic while making the rotation contribute a term close to the unit round metric on each leaf over the cap as $\delta\to0^+$.
+
+\subsection{Equivariant projective embeddings of Teichm\"uller space}
+
+Let $S_g$ be a closed oriented surface of genus $g\ge2$, let $\mathcal T_g$ denote its Teichm\"uller space, and let $\Mod(S_g)$ be its orientation-preserving mapping class group. In Problem~2020003, Yau \cite[pp.~90--91]{Yau2020} asked whether $\mathcal T_g$ admits a holomorphic embedding into a bounded domain in $\mathbb C^{3g-3}$ on which $\Mod(S_g)$ acts discretely by complex linear fractional transformations, compatibly with its action on $\mathcal T_g$.
+
+\begin{theorem}\label{thm:teich}
+Let $\iota$ be a hyperelliptic involution of $S_g$ ($g\ge2$) and let $\Gamma$ be its centralizer in $\Mod(S_g)$. For any homomorphism $\rho:\Gamma\to\PGL_{3g-2}(\mathbb C)$, there is no continuous injection
+\[F:\mathcal T_g\longrightarrow\mathbb P^{3g-3}(\mathbb C)\]
+satisfying $F(\gamma X)=\rho(\gamma)F(X)$ for all $\gamma\in\Gamma$ and $X\in\mathcal T_g$.
+\end{theorem}
+
+Every complex linear fractional automorphism of a domain in $\mathbb C^{3g-3}$ extends uniquely to a projective transformation of $\mathbb P^{3g-3}(\mathbb C)$, and two such transformations agreeing on a nonempty open set coincide. Hence Theorem~\ref{thm:teich} gives a negative answer to the first question in \cite[pp.~90--91]{Yau2020}, even without assuming boundedness, discreteness, or holomorphicity. The second question in \cite[p.~91]{Yau2020}, which allows meromorphic maps and birational transformations, remains open and is not addressed by our argument.
+
+Related lower bounds have been established for complex linear representations of $\Mod(S_g)$. For $g\ge3$, Korkmaz \cite{Korkmaz} proved that every faithful linear representation of $\Mod(S_g)$ has dimension at least $3g-2$; Brevidelli \cite[Theorem~1]{Brevidelli} raised this bound to $4g-3$ for $g\ge7$; and Kim and Wan \cite[Theorem~1.1]{KW} obtained a quadratic bound for linear representations nontrivial on the Torelli group when $g\ge6$. Since the question in \cite{Yau2020} involves actions in $\PGL_{3g-2}(\mathbb C)$, we work directly with projective representations, where lifts of disjoint half twists may commute or anticommute.
+
+Write $\Mod(S_{0,n})$ for the orientation-preserving mapping class group of the sphere with $n$ marked points, allowing permutations of the marked points. By the degree of a projective representation we mean the dimension of the underlying vector space.
+
+\begin{theorem}\label{thm:sphere}
+Let $n\ge6$ be even. If $\rho:\Mod(S_{0,n})\to\PGL_d(\mathbb C)$ has finite kernel, then $d\ge n-1$.
+\end{theorem}
+
+An equivariant injection $F:\mathcal T_g\to\mathbb P^{3g-3}(\mathbb C)$ would map the fixed set $\Fix(\iota)$ onto an open subset of a projective subspace of dimension $2g-1$. Restricting the $\Gamma$-action to that subspace yields a projective representation of $\Mod(S_{0,2g+2})$ of degree $2g$ with finite kernel, contradicting Theorem~\ref{thm:sphere}. For $g=2$ we have $\Fix(\iota)=\mathcal T_2$, and the obstruction comes directly from the six marked points on the quotient sphere.
+
+\medskip
+The remainder of this note is organized as follows. Sections~\ref{sec:psc-topology} and~\ref{sec:psc-metric} prove Theorem~\ref{thm:psc} by constructing the smooth structure and stratification, then defining the ambient metric and estimating leaf curvatures. Sections~\ref{sec:teich-fixed} and~\ref{sec:braid-rep} prove Theorems~\ref{thm:teich} and~\ref{thm:sphere}, reducing the embedding obstruction to projective representations of braid groups. The two parts are independent, and notation is introduced locally in each part.
+
+\section{The smooth structure and the two strata}\label{sec:psc-topology}
+
+In this section we construct the homotopy sphere $\Sigma^n$ and its two-stratum Whitney stratification for Theorem~\ref{thm:psc}; the Riemannian metric and curvature estimates are carried out in Section~\ref{sec:psc-metric}.
+
+\subsection*{A family of disk diffeomorphisms}
+
+Our construction builds on the theorem of Crowley, Schick, and Steimle \cite[Theorem~1.1]{CSS}, which shows that the composite
+\begin{equation}\label{eq:css}
+ \pi_{n-7}\Diff(D^6,\partial)\longrightarrow\pi_0\Diff(D^{n-1},\partial)\longrightarrow\Theta_n\xrightarrow{\ \alpha\ }KO_n(\mathrm{pt})\simeq\mathbb Z/2
+\end{equation}
+is split surjective, where $n\ge9$ satisfies $n\equiv1,2\pmod8$, $\Theta_n$ is the group of oriented homotopy $n$-spheres, and disk diffeomorphisms are taken to be the identity on a boundary collar. The first map assembles a family of diffeomorphisms of $D^6$ into a single diffeomorphism of $D^{n-1}$ fixing the $n-7$ parameter coordinates; the second extends it by the identity to $S^{n-1}$ and glues two $n$-disks along the result.
+
+Choose an order-two element $\Sigma^n\in\Theta_n$ mapping to $1\in\mathbb Z/2$ as in \cite{CSS}. Since $q\ge6$, we have $n-7=p+(q-6)$, and the inclusion $\Gamma^n_{(6)}\subseteq\Gamma^n_{(q)}$ in the Gromoll filtration \cite[\S1]{CSS} yields a representative
+\begin{equation}\label{eq:family}
+ D^p\times D^q\longrightarrow D^p\times D^q,\qquad (x,y)\longmapsto(x,f_x(y)).
+\end{equation}
+Explicitly, of the $n-7$ parameter coordinates in \eqref{eq:css}, we retain $p$ as the parameter $x\in D^p$ and absorb the remaining $q-6$ coordinates into the disk $D^q$ on which $f_x$ acts, fixing those $q-6$ coordinates. Choosing a smooth representative that equals the identity near $\partial D^p$, the map \eqref{eq:family} fixes a collar of every face of $D^p\times D^q$, so the corners can be rounded away from its support. Embedding $D^p$ into $S^p$ and extending by the identity, we obtain a smooth family $\{f_x\}_{x\in S^p}$ of diffeomorphisms of $D^q$ that all fix a common collar of $\partial D^q$.
+
+\subsection*{The gluing map}
+
+Consider the two compact manifolds with boundary
+\[A=D^{p+1}\times S^q,\qquad B=S^p\times D^{q+1}.\]
+Realize $S^p$ as the unit imaginary quaternions when $p=2$ and as the unit quaternions when $p=3$. Since $q\ge6$, we may form the Euclidean space $\mathbb H\oplus\mathbb R^{q-3}$ of dimension $q+1$ and define the orthogonal maps
+\[R_x(v,w)=(xv,w)\quad\forall x\in S^p,\]
+which satisfy $R_x(1,0)=(x,0)$. Let $S^q$ be the unit sphere in $\mathbb H\oplus\mathbb R^{q-3}$, identify $D^q$ with the closed unit disk in $(1,0)^\perp$, and for $0<\delta<1/2$ define the spherical cap
+\begin{equation}\label{eq:cap}
+ j_\delta:D^q\longrightarrow S^q,\qquad j_\delta(y)=\sqrt{1-\delta^2|y|^2}\,(1,0)+\delta y.
+\end{equation}
+We glue $\partial B=S^p\times S^q$ to $\partial A=S^p\times S^q$ by the diffeomorphism
+\begin{equation}\label{eq:glue}
+ \Phi(x,z)=(x,\phi_x(z)),\qquad
+ \phi_x(z)=\begin{cases}
+   R_x j_\delta(f_x(y)) & \text{if } z=j_\delta(y),\ y\in D^q,\\
+   R_x z & \text{if } z\notin j_\delta(D^q).
+ \end{cases}
+\end{equation}
+Because every $f_x$ equals the identity on a common collar of $\partial D^q$, the two formulas agree near the boundary of the cap, so $\Phi$ is smooth. The order of composition in \eqref{eq:glue} is essential: $f_x$ acts before the rotation $R_x$, so the support of the modification in the source remains inside the fixed cap $j_\delta(D^q)$ as $x$ varies.
+
+The rotation gluing $(x,z)\mapsto(x,R_x z)$ alone extends over $B$ by $(x,u)\mapsto(x,R_x u)$ and therefore gives the same smooth manifold as gluing $A$ and $B$ by the identity, namely the standard sphere $S^n=\partial(D^{p+1}\times D^{q+1})$. In \eqref{eq:glue} we precompose this rotation gluing with the map \eqref{eq:family}, which is supported in $D^p\times j_\delta(D^q)\subset\partial B$. Thickening that embedded $(n-1)$-disk into $B$ to an $n$-ball, the manifold $A\cup_\Phi B$ is obtained from $S^n$ by removing this ball and reattaching it by \eqref{eq:family} on its face in $\partial B$ and by the identity on the rest of its boundary. This forms the connected sum with the homotopy sphere represented by \eqref{eq:family} \cite[\S3, (3.4)--(3.5)]{GW}. Since $\Sigma^n$ has order two in $\Theta_n$, reversing orientation does not change its diffeomorphism class. Thus $A\cup_\Phi B$ is diffeomorphic to $\Sigma^n$ and satisfies $\alpha(\Sigma^n)\ne0$ for every $0<\delta<1/2$.
+
+\subsection*{The foliation}
+
+Realize each disk factor $D^{p+1}\subset A$ and $D^{q+1}\subset B$ as a closed unit round hemisphere, and let $r\in[0,\pi/2]$ denote the distance from its equator. Thus $(r,x)\in[0,\pi/2)\times S^p$ gives polar coordinates on $D^{p+1}\setminus\{\mathrm{pole}\}$, and $(r,z)\in[0,\pi/2)\times S^q$ gives polar coordinates on $D^{q+1}\setminus\{\mathrm{pole}\}$, with the boundary corresponding to $r=0$. Set
+\[K=\{\mathrm{pole}\}\times S^q\subset A.\]
+Foliate $B$ by the $S^p$ factors, and foliate $A\setminus K$ by the graphs
+\begin{equation}\label{eq:graphs}
+ x\longmapsto(r,x,\phi_x(z)),\qquad 0\le r<\pi/2,\quad z\in S^q.
+\end{equation}
+On the overlap collar near the common boundary, the map $(r,x,z)\mapsto(r,x,\phi_x(z))$ is a diffeomorphism and coincides with the gluing transition map $\Phi$ at $r=0$. Hence the two product foliations agree smoothly across $\partial B=\partial A$. The leaf space is obtained by attaching the open collar $[0,\pi/2)\times S^q$ along its boundary to the closed disk $D^{q+1}$, so $\Sigma^n\setminus K$ is diffeomorphic to $S^p\times\mathbb R^{q+1}$ with its product foliation. Every leaf is embedded, compact, and hence complete for any induced metric. Because $K$ is a smooth submanifold and $\Sigma^n\setminus K$ is open of full dimension $n$, every limiting tangent space of the open stratum at a point of $K$ is the full ambient tangent space, which automatically contains both $T_pK$ and every limiting secant line. Thus $\{K,\Sigma^n\setminus K\}$ is a Whitney stratification of $\Sigma^n$.
+
+\section{The ambient metric and the leaf curvatures}\label{sec:psc-metric}
+
+Denote by $g_j$ the unit round metric on $S^j$. Choose a smooth cutoff function $\chi:[0,\pi/2]\to[0,1]$ equal to $1$ near $0$ and to $0$ for $r\ge\pi/4$. On the two pieces $A$ and $B$ define
+\begin{align}
+ g|_A&=dr^2+\cos^2r\,g_p+g_q,\label{eq:metricA}\\
+ g|_B&=dr^2+(1-\chi(r))(g_p+\cos^2r\,g_q)+\chi(r)\Phi^*(\cos^2r\,g_p+g_q),\label{eq:metricB}
+\end{align}
+where $\Phi^*$ acts on each level $S^p\times S^q$ at fixed $r$. Near the common boundary $r=0$, the formulas \eqref{eq:metricA} and \eqref{eq:metricB} agree in the signed normal coordinate because $\chi\equiv1$ near $0$ and $\cos^2r$ is an even function of $r$. Near $r=\pi/2$, substituting $s=\pi/2-r$ rewrites $dr^2+\cos^2r\,g_p$ as $ds^2+\sin^2s\,g_p$, which is the smooth round hemisphere metric on $D^{p+1}$; similarly, since $\chi(r)=0$ for $r\ge\pi/4$, the metric \eqref{eq:metricB} reduces to the smooth product of $g_p$ with the round hemisphere metric on $D^{q+1}$. On the intervening collar the tangential part of \eqref{eq:metricB} is a convex combination of positive definite symmetric $(0,2)$-tensors. Thus $g$ is a smooth Riemannian metric on $\Sigma^n$, and \eqref{eq:metricA} makes $K=\{\mathrm{pole}\}\times S^q$ a totally geodesic unit round $S^q$ of scalar curvature $q(q-1)$.
+
+For fixed $z\in S^q$, denote by $(\phi_\cdot(z))^*g_q$ the pullback of $g_q$ along the map $x\mapsto\phi_x(z)$. Restricting \eqref{eq:metricA} and \eqref{eq:metricB} to the leaves \eqref{eq:graphs} and the $S^p$ factors in $B$ gives
+\begin{align}
+ g|_L&=\cos^2r\,g_p+(\phi_\cdot(z))^*g_q && \text{in }A\setminus K,\label{eq:leafA}\\
+ g|_L&=(1-\chi(r))g_p+\chi(r)\bigl(\cos^2r\,g_p+(\phi_\cdot(z))^*g_q\bigr) && \text{in }B.\label{eq:leafB}
+\end{align}
+At the pole $r=\pi/2$ of the disk factor in $B$, the leaf metric is $g_p$.
+
+\subsection*{Leaves outside the cap}
+
+For $z=(v,w)\notin j_\delta(D^q)$ and $X\in T_xS^p$, we have $\phi_x(z)=(xv,w)$, so
+\[|d_x[\phi_x(z)](X)|^2=|(Xv,0)|^2=|v|^2|X|^2.\]
+Substituting this into \eqref{eq:leafA} and \eqref{eq:leafB} yields
+\begin{equation}\label{eq:outside}
+ g|_L=\begin{cases}
+  (\cos^2r+|v|^2)g_p & \text{in }A\setminus K,\\
+  (1-\chi(r)\sin^2r+\chi(r)|v|^2)g_p & \text{in }B.
+ \end{cases}
+\end{equation}
+On $A\setminus K$ we have $r<\pi/2$, so $0<\cos^2r+|v|^2\le2$. On $B$, since $\chi(r)=0$ for $r\ge\pi/4$ and $\sin^2r\le1/2$ for $r\le\pi/4$, we have $1/2\le1-\chi(r)\sin^2r+\chi(r)|v|^2\le2$. Thus every leaf outside the cap is round of radius at most $\sqrt{2}$ and has constant sectional curvature at least $1/2$, including the case $v=0$.
+
+\subsection*{Leaves over the cap}
+
+As $r\to\pi/2$ in \eqref{eq:leafA}, the term $\cos^2r\,g_p$ degenerates, while the rotation in \eqref{eq:glue} contributes a term converging to $g_p$ uniformly in $r$ as $\delta\to0^+$. Indeed, by \eqref{eq:cap} and \eqref{eq:glue}, for $y\in D^q$ and $X\in T_xS^p$,
+\begin{align}
+ \phi_x(j_\delta(y))&=\sqrt{1-\delta^2|f_x(y)|^2}\,(x,0)+\delta R_x f_x(y),\notag\\
+ d_x[\phi_x(j_\delta(y))](X)&=\sqrt{1-\delta^2|f_x(y)|^2}\,(X,0)\notag\\
+ &\quad-\frac{\delta^2\langle f_x(y),d_x[f_x(y)](X)\rangle}{\sqrt{1-\delta^2|f_x(y)|^2}}\,(x,0)+\delta\,d_x[R_x f_x(y)](X).\label{eq:diff}
+\end{align}
+Since $0<\delta<1/2$ and $|f_x(y)|\le1$, the denominator is at least $\sqrt{3}/2$. Differentiating \eqref{eq:diff} up to twice in $x$ involves only derivatives in $x$ of $f_x(y)$ through order three, all of which are uniformly bounded on the fixed compact set $S^p\times D^q$. Hence the differential in \eqref{eq:diff} differs from the inclusion $X\mapsto(X,0)$ by $O(\delta)$ in $C^2(S^p)$ as a bundle map, uniformly in $y\in D^q$. Taking Euclidean inner products gives
+\begin{equation}\label{eq:uniform}
+ \sup_{y\in D^q}\bigl\|(\phi_\cdot(j_\delta(y)))^*g_q-g_p\bigr\|_{C^2(S^p)}=O(\delta).
+\end{equation}
+Notice that only derivatives tangent to the leaves appear in \eqref{eq:uniform}, so shrinking the cap introduces no derivatives of $j_\delta^{-1}$. Substituting \eqref{eq:uniform} into \eqref{eq:leafA} and \eqref{eq:leafB}, we obtain, uniformly over $y\in D^q$ and $r$,
+\begin{align*}
+ \bigl\|g|_L-(1+\cos^2r)g_p\bigr\|_{C^2(S^p)}&=O(\delta) && \text{in }A\setminus K,\\
+ \bigl\|g|_L-(1+\chi(r)\cos^2r)g_p\bigr\|_{C^2(S^p)}&=O(\delta) && \text{in }B.
+\end{align*}
+
+The round coefficients $1+\cos^2r$ and $1+\chi(r)\cos^2r$ are constant on each leaf and lie in $[1,2]$, so the reference metrics form a compact family of positive definite tensors on $S^p$. Since sectional curvature depends continuously on the metric and its first two derivatives and the bundle of tangent two-planes of $S^p$ is compact, choosing $\delta\in(0,1/2)$ sufficiently small ensures that
+\begin{align*}
+ \left|\sec_L-\frac{1}{1+\cos^2r}\right|&<\frac{\eta}{6} && \text{in }A\setminus K,\\
+ \left|\sec_L-\frac{1}{1+\chi(r)\cos^2r}\right|&<\frac{\eta}{6} && \text{in }B
+\end{align*}
+for every leaf over the cap. Since $(1+\cos^2r)^{-1}$ and $(1+\chi(r)\cos^2r)^{-1}$ both lie in $[1/2,1]$, we deduce that
+\[\min\sec_L\ge\frac{1}{2}-\frac{\eta}{6}>\frac{1}{3},\qquad \max\sec_L-\min\sec_L<\frac{\eta}{3}<\eta\max\sec_L.\]
+Together with the round estimate for leaves outside the cap, this establishes \eqref{eq:pinch} on the entire open stratum $\Sigma^n\setminus K$. In particular, every leaf satisfies $\Scal_L\ge p(p-1)/3>0$, completing the proof of Theorem~\ref{thm:psc}.\hfill$\square$
+
+\begin{remark}\label{rem:psc-obstructions}
+Since $q\ge6$, we may choose $z=(0,w)\in S^q$ with $|w|=1$. Because its $(1,0)$-component vanishes while points in $j_\delta(D^q)$ have $(1,0)$-component at least $\sqrt{3}/2$, we have $z\notin j_\delta(D^q)$ and $\phi_x(z)=z$ for all $x\in S^p$. The leaves \eqref{eq:graphs} with this $z$ are therefore the distance spheres in the normal disk $D^{p+1}\times\{z\}$. In normal coordinates at the center of this disk, the limiting tangent plane along a radial direction $x\in S^p$ is $x^\perp\subset\mathbb R^{p+1}$. Distinct nonparallel directions at the same point of $K$ yield different limiting planes, so the leaf tangent bundle does not extend continuously across $K$, as would be required to apply \cite[Corollary~0.4]{Zhang}.
+
+On the open stratum the leaves are the orbits of a smooth effective action, by rotations of $S^2$ for $\mathrm{SO}(3)$ and by left multiplication on $S^3$ for $\mathrm{SU}(2)$. By \cite{LY}, neither action can extend smoothly to all of $\Sigma^n$. Finally, we note that the corresponding question for a single isoparametric foliation \cite[Conjecture~5]{Ge} involves stronger geometric hypotheses and is unaffected by the present construction.
+\end{remark}
+
+\section{The hyperelliptic fixed set}\label{sec:teich-fixed}
+
+We now turn to Problem~2020003 and deduce Theorem~\ref{thm:teich} from Theorem~\ref{thm:sphere}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:teich} assuming Theorem~\ref{thm:sphere}]
+Choose a marked Riemann surface $X\in\mathcal T_g$ on which the hyperelliptic involution $\iota$ acts holomorphically. The quotient map $\pi:X\to\mathbb P^1$ is a double cover with branch divisor $B$ of degree $2g+2$ and ramification divisor $R$ satisfying $2R=\pi^*B$. By Teichm\"uller's theorem, the parametrization at $X$ identifies $\mathcal T_g$ homeomorphically with the open unit ball in the space $H^0(X,K_X^{\otimes2})$ of holomorphic quadratic differentials on $X$ \cite[\S11.7]{FM}. By uniqueness of extremal quasiconformal maps, a conformal automorphism of $X$ acts on the initial differential by pullback under its inverse. Hence the fixed set $\Fix(\iota)\subset\mathcal T_g$ corresponds to the open unit ball in the $\iota$-invariant subspace $H^0(X,K_X^{\otimes2})^\iota$.
+
+The differential of $\pi$ gives the $\iota$-equivariant isomorphism $K_X\simeq\pi^*K_{\mathbb P^1}\otimes\mathcal O_X(R)$. Using $2R=\pi^*B$ and $(\pi_*\mathcal O_X)^\iota=\mathcal O_{\mathbb P^1}$, we obtain
+\begin{align*}
+ K_X^{\otimes2}&\simeq\pi^*\bigl(K_{\mathbb P^1}^{\otimes2}\otimes\mathcal O_{\mathbb P^1}(B)\bigr),\\
+ H^0(X,K_X^{\otimes2})^\iota&\simeq H^0\bigl(\mathbb P^1,K_{\mathbb P^1}^{\otimes2}\otimes\mathcal O_{\mathbb P^1}(B)\bigr)\simeq H^0\bigl(\mathbb P^1,\mathcal O_{\mathbb P^1}(2g-2)\bigr),
+\end{align*}
+since $\deg(K_{\mathbb P^1}^{\otimes2}\otimes\mathcal O_{\mathbb P^1}(B))=-4+(2g+2)=2g-2$. Thus $\dim_{\mathbb C}H^0(X,K_X^{\otimes2})^\iota=2g-1$, so $\Fix(\iota)$ is connected of real dimension $4g-2$.
+
+Suppose for contradiction that a continuous injection $F:\mathcal T_g\to\mathbb P^{3g-3}(\mathbb C)$ and a homomorphism $\rho:\Gamma\to\PGL_{3g-2}(\mathbb C)$ exist satisfying $F(\gamma Y)=\rho(\gamma)F(Y)$ for all $\gamma\in\Gamma$ and $Y\in\mathcal T_g$. Since both $\mathcal T_g$ and $\mathbb P^{3g-3}(\mathbb C)$ are topological manifolds of real dimension $6g-6$, invariance of domain implies that $F$ is a homeomorphism onto an open subset of $\mathbb P^{3g-3}(\mathbb C)$. By injectivity and equivariance,
+\begin{equation}\label{eq:fixed}
+ F(\Fix(\iota))=F(\mathcal T_g)\cap\Fix(\rho(\iota)).
+\end{equation}
+A matrix representative of $\rho(\iota)$ in $\GL_{3g-2}(\mathbb C)$ has scalar square and is therefore diagonalizable. Its projective fixed set $\Fix(\rho(\iota))$ is the disjoint union of the projectivizations of its eigenspaces, including the identity case with a single eigenspace. Since $\Fix(\iota)$ is connected, \eqref{eq:fixed} shows that $F(\Fix(\iota))$ is a nonempty open subset of $\mathbb P(V)$ for one such eigenspace $V\subset\mathbb C^{3g-2}$. Comparing real dimensions gives
+\[2(\dim_{\mathbb C}V-1)=4g-2,\qquad\text{so}\qquad \dim_{\mathbb C}V=2g.\]
+
+Because $\Gamma$ centralizes $\iota$, it preserves $\Fix(\iota)$; hence $\rho(\Gamma)$ preserves $F(\Fix(\iota))$ and its projective span $\mathbb P(V)$. Restriction to $\mathbb P(V)$ defines a homomorphism $\Gamma\to\PGL(V)$ that annihilates $\iota$. Any $\gamma$ in its kernel satisfies $F(\gamma X)=\rho(\gamma)F(X)=F(X)$, so $\gamma X=X$ by injectivity of $F$. Since the stabilizer of $X$ in $\Mod(S_g)$ is finite \cite[Theorem~12.2]{FM}, this kernel is finite.
+
+By the Birman--Hilden theorem \cite{BH,MW}, the centralizer $\Gamma$ is the group of symmetric mapping classes of the double cover $\pi:X\to\mathbb P^1$. Every half twist interchanging two branch points lifts to a Dehn twist, and these half twists generate $\Mod(S_{0,2g+2})$, yielding the short exact sequence \cite[\S4]{MW}
+\[1\longrightarrow\langle\iota\rangle\longrightarrow\Gamma\longrightarrow\Mod(S_{0,2g+2})\longrightarrow1.\]
+Consequently, $\Gamma\to\PGL(V)$ descends to a homomorphism $\Mod(S_{0,2g+2})\to\PGL(V)$ with finite kernel. Applying Theorem~\ref{thm:sphere} with $n=2g+2$ gives $2g\ge2g+1$, a contradiction.
+\end{proof}
+
+\section{Projective representations of the braid group}\label{sec:braid-rep}
+
+Let $B_n$ be the braid group on $n$ strands with standard generators $\sigma_1,\ldots,\sigma_{n-1}$. Formanek \cite{Formanek} classified irreducible complex linear representations of $B_n$ of degree at most $n-1$, and Button \cite[Proposition~4.1]{Button} proved that a faithful complex linear representation of $B_n$ has degree at least $n$ for $n\ge7$. In our setting the representation is projective, and the homomorphism $B_n\to\Mod(S_{0,n})$ already has a nontrivial kernel. We give a direct lower bound using the subgroup generated by the first three strands.
+
+\begin{proposition}\label{prop:braid}
+Let $n\ge6$ be even and let $\rho:B_n\to\PGL_d(\mathbb C)$ be a homomorphism such that $\langle\rho(\sigma_1),\rho(\sigma_2)\rangle$ is not solvable. Then $d\ge n-2$. Moreover, if $d=n-2$, then
+\begin{equation}\label{eq:power}
+ \rho\bigl((\sigma_1\sigma_2)^{3n}\bigr)=1.
+\end{equation}
+\end{proposition}
+
+To analyze $\rho$, choose matrix representatives $A_i\in\GL_d(\mathbb C)$ of $\rho(\sigma_i)$ for $1\le i\le n-1$. Once $A_i$ is fixed, there is a unique nonzero scalar multiple of $A_{i+1}$ for which the braid relation holds exactly, since the two sides of $A_iA_{i+1}A_i=A_{i+1}A_iA_{i+1}$ are homogeneous of degrees one and two in $A_{i+1}$. Inductively rescaling $A_2,\ldots,A_{n-1}$, we obtain lifts satisfying
+\begin{equation}\label{eq:relations}
+ A_iA_{i+1}A_i=A_{i+1}A_iA_{i+1},\qquad A_iA_j=\varepsilon A_jA_i\quad |i-j|\ge2,\qquad \varepsilon\in\{1,-1\}.
+\end{equation}
+Indeed, for $|i-j|\ge2$ the scalar commutator $[A_i,A_j]$ is independent of the choice of lifts. Any ordered pair of disjoint standard arcs in the marked disk can be carried to any other such pair by a braid, so conjugation shows that all ordered pairs---including reversed pairs---give the same scalar $\varepsilon$. Thus $\varepsilon=\varepsilon^{-1}$, forcing $\varepsilon\in\{1,-1\}$. Note that when $\varepsilon=1$, the assignment $\sigma_i\mapsto A_i$ defines a linear representation $B_n\to\GL_d(\mathbb C)$. For either sign, all $A_i$ are conjugate in $\GL_d(\mathbb C)$ (since $A_iA_{i+1}$ conjugates $A_i$ to $A_{i+1}$), and every adjacent pair $\langle A_i,A_{i+1}\rangle$ is nonsolvable because successive pairs are conjugate in $B_n$ and scalar subgroups are abelian.
+
+\subsection*{The rank-one calculation}
+
+\begin{lemma}\label{lem:rank-one}
+Under the hypotheses of Proposition~\ref{prop:braid}, assume that the lifts \eqref{eq:relations} satisfy $\varepsilon=1$ and $\rank(A_i-I)=1$ for every $i$. Then both conclusions of Proposition~\ref{prop:braid} hold.
+\end{lemma}
+
+\begin{proof}
+For $|i-j|\ge2$, we claim that
+\begin{equation}\label{eq:zero}
+ (A_i-I)(A_j-I)=0\qquad\forall\,|i-j|\ge2.
+\end{equation}
+Since $A_i$ and $A_j$ commute, if $(A_i-I)(A_j-I)\ne0$ then the two rank-one operators $A_i-I$ and $A_j-I$ would have the same one-dimensional image and the same kernel, hence would be proportional. By conjugacy of disjoint pairs we may take $i=1$ and $j=4$. Then $A_1-I$ is a scalar multiple of $A_4-I$, so $A_2$ commutes with $A_1$ because it commutes with $A_4$, contradicting the nonsolvability of $\langle A_1,A_2\rangle$.
+
+Write $\lambda=\det A_1$. Since $\rank(A_i-I)=1$ and all $A_i$ are conjugate, the operator $A_i-I$ has trace $\lambda-1$ and satisfies $(A_i-I)^2=(\lambda-1)(A_i-I)$. For $|i-j|=1$, expanding the braid relation gives
+\begin{align*}
+ 0&=A_iA_jA_i-A_jA_iA_j\\
+  &=A_i-A_j+(A_i-I)^2-(A_j-I)^2\\
+  &\quad+(A_i-I)(A_j-I)(A_i-I)-(A_j-I)(A_i-I)(A_j-I)\\
+  &=\bigl(\lambda+\tr((A_i-I)(A_j-I))\bigr)(A_i-A_j),
+\end{align*}
+where the last equality holds because $(A_i-I)(A_j-I)$ maps $\mathbb C^d$ into the line $\im(A_i-I)$ and therefore acts on that line as multiplication by its trace. Since $A_i\ne A_j$, we obtain
+\begin{equation}\label{eq:pair}
+ \tr((A_i-I)(A_j-I))=-\lambda\qquad\forall\,|i-j|=1.
+\end{equation}
+
+Consider the linear operator $M$ on the external direct sum $\bigoplus_{j=1}^{n-1}\im(A_j-I)\simeq\mathbb C^{n-1}$ whose $(i,j)$-block is the restriction $(A_i-I)|_{\im(A_j-I)}:\im(A_j-I)\to\im(A_i-I)$. Because $M$ factors as the summation map $\bigoplus_{j=1}^{n-1}\im(A_j-I)\to\mathbb C^d$ followed by $v\mapsto\bigl((A_i-I)v\bigr)_{i=1}^{n-1}$, we have $\rank M\le d$. In any choice of basis vectors for the lines $\im(A_j-I)$, the matrix of $M$ is tridiagonal by \eqref{eq:zero}, with diagonal entries $\lambda-1$. Moreover, for each $1\le i\le n-2$, the product of the $(i,i+1)$- and $(i+1,i)$-entries equals $\tr((A_i-I)(A_{i+1}-I))=-\lambda$ by \eqref{eq:pair}. Deleting the last row and the first column of $M$ leaves an $(n-2)\times(n-2)$ lower-triangular matrix whose diagonal entries are all nonzero (since $\lambda=\det A_1\ne0$). Hence $d\ge\rank M\ge n-2$.
+
+Assume now that $d=n-2$. Then $\det M=0$. Let $D_k$ denote the leading $k\times k$ principal minor of $M$, with the convention $D_0=1$ and $D_1=\lambda-1$. Expanding along the last row gives $D_k=(\lambda-1)D_{k-1}+\lambda D_{k-2}$ for $k\ge2$. By induction,
+\[D_k=\sum_{\ell=0}^k(-1)^{k-\ell}\lambda^\ell\qquad\forall k\ge0.\]
+At $k=n-1$, the vanishing $D_{n-1}=0$ gives $(1+\lambda)D_{n-1}=\lambda^n-1=0$, since $n$ is even.
+
+Finally, consider the subspace $U=\im(A_1-I)+\im(A_2-I)$, which is invariant under $A_1$ and $A_2$. We have $\dim U=2$ and the action of $\langle A_1,A_2\rangle$ on $U$ is irreducible: otherwise $A_1$ and $A_2$ would be simultaneously triangularizable on $U$ and act trivially on $\mathbb C^d/U$, making $\langle A_1,A_2\rangle$ solvable. Thus $U\cap(\ker(A_1-I)\cap\ker(A_2-I))=0$. Since $\ker(A_1-I)\cap\ker(A_2-I)$ has codimension at most $2$, we have the $\langle A_1,A_2\rangle$-invariant decomposition $\mathbb C^d=U\oplus(\ker(A_1-I)\cap\ker(A_2-I))$. On the plane $U$, \eqref{eq:pair} gives
+\[\tr(A_1A_2|_U)=2+2(\lambda-1)-\lambda=\lambda,\qquad \det(A_1A_2|_U)=\lambda^2.\]
+The Cayley--Hamilton theorem on $U$ yields
+\[(A_1A_2|_U)^2=\lambda(A_1A_2|_U)-\lambda^2 I_U,\qquad (A_1A_2|_U)^3=-\lambda^3 I_U.\]
+Since $n$ is even and $\lambda^n=1$, we have $(-\lambda^3)^n=(\lambda^n)^3=1$, so $(A_1A_2)^{3n}=I$ on both summands. This proves \eqref{eq:power}.
+\end{proof}
+
+\subsection*{Six strands}
+
+In the next two subsections we repeatedly use the elementary fact that a matrix group preserving a finite filtration is solvable if its images on all successive quotients are solvable, since the kernel of the induced action on the quotients is block upper unitriangular.
+
+\begin{proof}[Proof of Proposition~\ref{prop:braid} for $n=6$]
+Assume $d\le4$. Choose lifts $A_1,\ldots,A_5$ satisfying \eqref{eq:relations}. The two subgroups $H_1=\langle A_1,A_2\rangle$ and $H_2=\langle A_4,A_5\rangle$ are both nonsolvable. Consider the element $C=(A_1A_2)^3$. Because $C=(A_1A_2A_1)^2$ and $A_1A_2A_1$ interchanges $A_1$ and $A_2$ by conjugation, $C$ commutes with $A_1$ and $A_2$. It also commutes with $A_4$ and $A_5$, since the six sign factors $\varepsilon$ cancel.
+
+Suppose first that $\varepsilon=-1$. Taking determinants in $A_1A_4=-A_4A_1$ shows that $d$ must be even. If $d=2$, then $A_4$ is similar to $-A_4$ and hence has two distinct opposite eigenvalues; both $A_1$ and $A_2$ interchange the two eigenlines of $A_4$, so $H_1$ lies in the solvable group of monomial $2\times2$ matrices, a contradiction. Thus $d=4$. If $C$ were nonscalar, a nonzero proper eigenspace $W$ of $C$ and the quotient $\mathbb C^4/W$ would be invariant under $H_1$ and $H_2$. Both would have even dimension by the determinant argument, hence dimension $2$, where the preceding eigenline argument again contradicts the nonsolvability of $H_1$. Therefore $C=(A_1A_2)^3$ is scalar, which yields \eqref{eq:power}.
+
+Suppose next that $\varepsilon=1$. Then $H_1$ and $H_2$ commute, and $\sigma_i\mapsto A_i$ is a linear representation of $B_6$. On any joint irreducible composition factor $S$ of dimension $2$ or $3$, at least one of $H_1,H_2$ acts by scalars: indeed, taking a simple $H_1$-submodule $S_0\subseteq S$, its $H_2$-translates are isomorphic simple $H_1$-submodules spanning $S$, so $S$ is a direct sum of copies of $S_0$; primality of $\dim S$ forces either $\dim S_0=1$ (in which case $H_1$ acts by scalars on $S$) or $S_0=S$ (in which case $H_2$ acts by scalars on $S$ by Schur's lemma).
+
+Since both $H_1$ and $H_2$ are nonsolvable, each must act nonsolvably on some joint composition factor of dimension at least $2$. For $d\le3$ there is at most one such factor, impossible by the preceding paragraph. Thus $d=4$. We may assume $C$ is nonscalar, since otherwise \eqref{eq:power} holds. A proper nonzero eigenspace of $C$ shows that the joint action is reducible, so there are exactly two joint composition factors, both of dimension $2$: on one factor $H_1$ acts irreducibly and $H_2$ by scalars, and on the other the roles are reversed.
+
+The central element $C$ acts by distinct scalars on these two factors: if the two scalars agreed, then $C$ minus that scalar times $I$ would vanish on the submodule and induce a nonzero intertwiner from the quotient to the submodule, impossible since the two factors are nonisomorphic. Hence the two eigenspaces of $C$ give a direct-sum decomposition $\mathbb C^4=V_1\oplus V_2$, where $H_1$ acts irreducibly on $V_1$ and by scalars on $V_2$, while $H_2$ acts irreducibly on $V_2$ and by scalars on $V_1$. The half-turn braid in $B_6$ acts via the linear representation $\sigma_i\mapsto A_i$ and conjugates $A_i$ to $A_{6-i}$, thereby interchanging $V_1$ and $V_2$. By the braid relation, $A_4$ and $A_5$ act by the same scalar on $V_1$, and $A_1,A_2$ act by this same scalar on $V_2$. Rescaling all five lifts by the inverse of this scalar, we may assume that $A_1,A_2$ act as $I$ on $V_2$ and $A_4,A_5$ act as $I$ on $V_1$.
+
+In particular, $\im(A_i-I)\subseteq V_1$ for $i=1,2$ and $\im(A_i-I)\subseteq V_2$ for $i=4,5$. Since $H_1$ is nonsolvable, $\rank(A_1-I)\ne0$. If $\rank(A_1-I)=2$, then $\im(A_1-I)=\im(A_2-I)=V_1$. For each $1\le i\le3$, the element $A_iA_{i+1}A_{i+2}$ conjugates $A_i$ to $A_{i+1}$ and $A_{i+1}$ to $A_{i+2}$, so induction along the chain gives $\im(A_4-I)=V_1$, contradicting $\im(A_4-I)\subseteq V_2$. Therefore $\rank(A_i-I)=1$ for every $i$, and Lemma~\ref{lem:rank-one} completes the proof for $n=6$.
+\end{proof}
+
+\subsection*{Induction on the number of strands}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:braid}]
+Let $n\ge8$ be even and assume that Proposition~\ref{prop:braid} holds for $n-2$. It suffices to consider $d\le n-2$. Choose lifts $A_1,\ldots,A_{n-1}$ satisfying \eqref{eq:relations}. The matrices $A_3,\ldots,A_{n-1}$ define a projective representation of $B_{n-2}$ in which $\langle A_3,A_4\rangle$ has nonsolvable projective image.
+
+We first rule out $\varepsilon=-1$. The matrix $A_1^2$ commutes with $A_3,\ldots,A_{n-1}$. It is nonscalar, for otherwise the projective images of $A_1$ and $A_2$ would be involutions satisfying the braid relation and thus generate a quotient of the solvable group $\mathfrak S_3$. Taking a nonzero proper eigenspace of $A_1^2$, the subgroup $\langle A_3,A_4\rangle$ must act nonsolvably on either this eigenspace or its quotient. By the induction hypothesis that factor has dimension at least $n-4$, leaving dimension $m\le2$ for the other factor, on which the anticommutation relations \eqref{eq:relations} with $\varepsilon=-1$ still hold for $A_3,A_4,A_6,A_7$. Taking determinants in $A_3A_6=-A_6A_3$ excludes $m=1$. For $m=2$, the four matrices $A_3,A_4,A_6,A_7$ are traceless because each is similar to its negative. Neither pair $(A_3,A_4)$ nor $(A_6,A_7)$ can be proportional: if two adjacent projective generators agreed, conjugating by the images of $A_iA_{i+1}A_{i+2}$ would force all projective generators among $A_3,\ldots,A_7$ to agree, contradicting $A_3A_6=-A_6A_3$. Thus $\mathrm{span}\{A_3,A_4\}$ and $\mathrm{span}\{A_6,A_7\}$ are two-dimensional subspaces of the three-dimensional space of traceless $2\times2$ matrices. However, anticommutation implies
+\[\tr(A_iA_j)=-\tr(A_jA_i)=-\tr(A_iA_j)=0\qquad\forall i\in\{3,4\},\ j\in\{6,7\},\]
+contradicting the nondegeneracy of the trace pairing. Thus $\varepsilon=1$.
+
+With $\varepsilon=1$, the matrix $A_1$ commutes with $A_3,\ldots,A_{n-1}$. On each generalized eigenspace of $A_1$, the successive quotients embed equivariantly into the ordinary eigenspace via
+\[\ker(A_1-\lambda I)^k\big/\ker(A_1-\lambda I)^{k-1}\xrightarrow{\ (A_1-\lambda I)^{k-1}\ }\ker(A_1-\lambda I).\]
+Hence if $\langle A_3,A_4\rangle$ acted solvably on every eigenspace of $A_1$, it would act solvably on $\mathbb C^d$. Choose an eigenspace of $A_1$ on which $\langle A_3,A_4\rangle$ acts nonsolvably. By the induction hypothesis its dimension is at least $n-4$. Rescaling all lifts $A_1,\ldots,A_{n-1}$ by the inverse of this eigenvalue, we may assume the eigenvalue is $1$. Since $A_1$ is nonscalar,
+\[1\le\rank(A_1-I)=d-\dim\ker(A_1-I)\le d-(n-4)\le2.\]
+If $\rank(A_1-I)=1$, Lemma~\ref{lem:rank-one} yields both conclusions. In particular, this already establishes $d\ge n-2$, because $\rank(A_1-I)=2$ forces $d=n-2$.
+
+It remains to exclude the case $d=n-2$ and $\rank(A_1-I)=2$. Here $\dim\ker(A_1-I)=n-4$. The full representation of $B_n$ on $\mathbb C^{n-2}$ is irreducible: otherwise either a proper invariant subspace or its quotient would carry a nonsolvable action of $\langle A_1,A_2\rangle$ in dimension less than $n-2$, contradicting the bound just proved. Likewise, $\ker(A_1-I)$ is irreducible under $B_{n-2}=\langle A_3,\ldots,A_{n-1}\rangle$ by the induction hypothesis, since it has dimension $n-4$ and $\langle A_3,A_4\rangle$ acts nonsolvably on it. The $B_{n-2}$-invariant intersection $\ker(A_1-I)\cap\im(A_1-I)$ has dimension at most $2<4\le n-4$, so it vanishes. By conjugacy of all $A_i$,
+\begin{equation}\label{eq:split}
+ \ker(A_i-I)\cap\im(A_i-I)=0\qquad\forall\,1\le i\le n-1.
+\end{equation}
+
+On the $B_{n-2}$-invariant plane $\im(A_1-I)$, we claim that all $A_3,\ldots,A_{n-1}$ coincide. If $A_3$ is scalar on this plane, conjugacy in $B_{n-2}$ gives the claim immediately. Otherwise $A_3$ is a nonscalar $2\times2$ matrix on $\im(A_1-I)$, and its centralizer in $\GL_2(\mathbb C)$ is commutative (as seen from its Jordan form). Since $A_5$ and $A_6$ commute with $A_3$, they commute with each other on $\im(A_1-I)$, and the braid relation $A_5A_6A_5=A_6A_5A_6$ then forces $A_5=A_6$ on $\im(A_1-I)$. Conjugating along the chain in $B_{n-2}$ shows that all $A_3,\ldots,A_{n-1}$ agree on $\im(A_1-I)$. In operator form,
+\[(A_j-I)(A_1-I)=(A_k-I)(A_1-I)\qquad\forall j,k\ge3.\]
+The standard arcs of odd index are pairwise disjoint and can be permuted arbitrarily by braids. Conjugating the identity above shows that, for a fixed odd index $i$, the product $(A_i-I)(A_j-I)$ is independent of the odd index $j\ne i$. Since these matrices commute, it is independent of both indices:
+\[(A_i-I)(A_j-I)=(A_1-I)(A_3-I)\qquad\forall\,\text{odd }i,j\text{ with }i\ne j.\]
+For each $1\le k\le n-1$, since $n/2\ge4$, there exist at least two distinct odd indices at distance at least $2$ from $k$. Hence the common product $(A_1-I)(A_3-I)$ commutes with every $A_k$. Because $\rank((A_1-I)(A_3-I))\le2<6\le n-2$ and $\mathbb C^{n-2}$ is irreducible, Schur's lemma forces $(A_1-I)(A_3-I)=0$.
+
+Thus for distinct odd indices $i,j$, the operator $A_i-I$ kills $\im(A_j-I)$, while by \eqref{eq:split} it is injective on $\im(A_i-I)$. Applying $A_i-I$ to any linear relation among the odd-indexed images shows that their sum is direct. Therefore
+\[n-2=d\ge\dim\bigoplus_{\substack{1\le i<n\\ i\text{ odd}}}\im(A_i-I)=2\cdot\frac{n}{2}=n,\]
+a contradiction. This completes the induction and the proof of Proposition~\ref{prop:braid}.
+\end{proof}
+
+\subsection*{Passage to the sphere}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Place the $n$ marked points inside an embedded closed disk in $S^2$ and extend disk braids by the identity to obtain a homomorphism $B_n\to\Mod(S_{0,n})$. Restricting to the subgroup $B_3=\langle\sigma_1,\sigma_2\rangle$ supported in a subdisk containing the first three marked points gives an injection $B_3\hookrightarrow\Mod(S_{0,n})$: the complementary disk contains $n-3\ge3$ marked points, so the subsurface inclusion theorem applies \cite[Theorem~3.18]{FM}.
+
+Because $B_3$ is torsion free \cite[Corollary~7.3]{FM}, any homomorphism $\rho:\Mod(S_{0,n})\to\PGL_d(\mathbb C)$ with finite kernel remains injective on $B_3$. Moreover, $B_3$ is nonsolvable: the assignment
+\[\sigma_1\longmapsto\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad \sigma_2\longmapsto\begin{pmatrix}1&0\\-1&1\end{pmatrix}\]
+defines a surjection $B_3\to\mathrm{SL}_2(\mathbb Z)$ (both sides of the braid relation equal $\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, and the two elementary matrices generate $\mathrm{SL}_2(\mathbb Z)$ by the Euclidean algorithm), and reduction modulo $5$ yields the nonsolvable quotient $\mathrm{PSL}_2(\mathbb F_5)\cong\mathfrak A_5$.
+
+Applying Proposition~\ref{prop:braid} to the composite
+\[B_n\longrightarrow\Mod(S_{0,n})\xrightarrow{\ \rho\ }\PGL_d(\mathbb C)\]
+gives $d\ge n-2$. Equality would force $\rho((\sigma_1\sigma_2)^{3n})=1$, contradicting injectivity on $B_3$ since $(\sigma_1\sigma_2)^{3n}\in B_3$ has nonzero exponent sum $6n$. Hence $d\ge n-1$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BH}
+J.~S.~Birman and H.~M.~Hilden,
+\emph{On the mapping class groups of closed surfaces as covering spaces},
+in \emph{Advances in the Theory of Riemann Surfaces}, Ann. of Math. Stud. \textbf{66}, Princeton University Press, Princeton, NJ, 1971, 81--115.
+
+\bibitem{Brevidelli}
+T.~Brevidelli,
+\emph{Lower bounds for faithful linear representations of subgroups of the mapping class group},
+\href{https://arxiv.org/abs/2510.12591}{arXiv:2510.12591} (2025).
+
+\bibitem{Button}
+J.~O.~Button,
+\emph{Minimal dimension faithful linear representations of common finitely presented groups},
+\href{https://arxiv.org/abs/1610.03712}{arXiv:1610.03712} (2016).
+
+\bibitem{CSS}
+D.~Crowley, T.~Schick and W.~Steimle,
+\href{https://doi.org/10.1112/topo.12081}{\emph{Harmonic spinors and metrics of positive curvature via the Gromoll filtration and Toda brackets}},
+J. Topol. \textbf{11} (2018), no.~4, 1077--1099.
+
+\bibitem{FM}
+B.~Farb and D.~Margalit,
+\href{https://doi.org/10.1515/9781400839049}{\emph{A Primer on Mapping Class Groups}},
+Princeton Math. Ser. \textbf{49}, Princeton University Press, Princeton, NJ, 2012.
+
+\bibitem{Formanek}
+E.~Formanek,
+\href{https://doi.org/10.1112/plms/s3-73.2.279}{\emph{Braid group representations of low degree}},
+Proc. London Math. Soc. (3) \textbf{73} (1996), no.~2, 279--322.
+
+\bibitem{Ge}
+J.~Ge,
+\emph{Problems related to isoparametric theory},
+in \emph{Surveys in Geometric Analysis --- Volume~3, 2019} (G.~Tian, Q.~Han and Z.~L.~Zhang, eds.), Science Press, Beijing, 2020, 71--85;
+\href{https://arxiv.org/abs/1910.12229}{arXiv:1910.12229}.
+
+\bibitem{GW}
+K.~Grove and F.~Wilhelm,
+\href{https://doi.org/10.1515/crll.1997.487.201}{\emph{Metric constraints on exotic spheres via Alexandrov geometry}},
+J. Reine Angew. Math. \textbf{487} (1997), 201--217.
+
+\bibitem{Hitchin}
+N.~Hitchin,
+\href{https://doi.org/10.1016/0001-8708(74)90021-8}{\emph{Harmonic spinors}},
+Adv. Math. \textbf{14} (1974), 1--55.
+
+\bibitem{KW}
+I.~Kim and X.~Wan,
+\emph{Dimensions and rigidity of complex representations of mapping class groups},
+\href{https://arxiv.org/abs/2612.25682}{arXiv:2612.25682} (2026).
+
+\bibitem{Korkmaz}
+M.~Korkmaz,
+\href{https://doi.org/10.1112/topo.12305}{\emph{Low-dimensional linear representations of mapping class groups}},
+J. Topol. \textbf{16} (2023), no.~3, 899--935.
+
+\bibitem{LY}
+H.~B.~Lawson, Jr. and S.-T.~Yau,
+\href{https://doi.org/10.1007/BF02566731}{\emph{Scalar curvature, non-abelian group actions, and the degree of symmetry of exotic spheres}},
+Comment. Math. Helv. \textbf{49} (1974), 232--244.
+
+\bibitem{Lew}
+M.~Lewkowicz,
+\href{https://doi.org/10.4310/jdg/1214444088}{\emph{Positive scalar curvature and local actions of nonabelian Lie groups}},
+J. Differential Geom. \textbf{31} (1990), no.~1, 29--45.
+
+\bibitem{MW}
+D.~Margalit and R.~R.~Winarski,
+\href{https://doi.org/10.1112/blms.12456}{\emph{Braid groups and mapping class groups: The Birman--Hilden theory}},
+Bull. London Math. Soc. \textbf{53} (2021), no.~3, 643--659.
+
+\bibitem{Yau2018}
+S.-T.~Yau,
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/iccm/2018/0006/0002/ICCM-2018-0006-0002-a009.pdf}{\emph{Problem 2018004 (Differential Geometry)}},
+in \emph{Open Problems}, compiled by K.~Liu and H.~Xu, Notices of the ICCM \textbf{6} (2018), no.~2, 83--85, p.~85.
+
+\bibitem{Yau2020}
+S.-T.~Yau,
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/iccm/2020/0008/0001/ICCM-2020-0008-0001-a008.pdf}{\emph{Open problems}},
+Notices of the ICCM \textbf{8} (2020), no.~1, 90--92, Problem~2020003.
+
+\bibitem{Zhang}
+W.~Zhang,
+\href{https://doi.org/10.4007/annals.2017.185.3.9}{\emph{Positive scalar curvature on foliations}},
+Ann. of Math. (2) \textbf{185} (2017), no.~3, 1035--1068.
+
+\end{thebibliography}
+
+\end{document}

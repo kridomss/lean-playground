@@ -1,6 +1,10 @@
 # Stratified spheres and projective representations
 
-Conditional Lean 4 proofs accompanying the work on leafwise positive scalar curvature and equivariant projective embeddings. Run these commands at the **repository root**. This target depends on the [shared library](../shared/README.md).
+*Positive scalar curvature on stratified manifolds and equivariant projective embeddings of Teichmüller space*
+
+[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
+The Lean files verify selected arguments under the hypotheses listed below. Run these commands at the **repository root**. This target depends on the [shared library](../shared/README.md).
 
 ```sh
 lake build YauPositiveScal
