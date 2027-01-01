@@ -1,3 +1,4 @@
+import RealK.MatrixLimits
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -243,38 +244,10 @@ theorem solve_rational {A : M4 ℝ} {b : V4 ℝ} (h : FromRationalRows A b)
   rw [← hmap, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, mul_assoc,
     Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr ha), Matrix.one_mulVec]
 
-private theorem inv_tendsto {ι : Type} [Fintype ι] [DecidableEq ι]
-    {A : ℕ → Matrix ι ι ℝ} {M : Matrix ι ι ℝ}
-    (h : Tendsto A atTop (𝓝 M)) (hd : M.det ≠ 0) :
-    Tendsto (fun n => (A n)⁻¹) atTop (𝓝 M⁻¹) := by
-  have hi : ContinuousAt Inv.inv M := by
-    apply continuousAt_matrix_inv
-    rw [Ring.inverse_eq_inv']
-    exact continuousAt_inv₀ hd
-  exact hi.tendsto.comp h
-
-private theorem mv_tendsto {ι : Type} [Fintype ι]
-    {A : ℕ → Matrix ι ι ℝ} {M : Matrix ι ι ℝ} {b : ℕ → ι → ℝ} {u : ι → ℝ}
-    (hA : Tendsto A atTop (𝓝 M)) (hb : Tendsto b atTop (𝓝 u)) :
-    Tendsto (fun n => (A n).mulVec (b n)) atTop (𝓝 (M.mulVec u)) := by
-  have hm : Continuous (fun z : Matrix ι ι ℝ × (ι → ℝ) => z.1.mulVec z.2) :=
-    continuous_fst.matrix_mulVec continuous_snd
-  exact (hm.continuousAt (x := (M,u))).tendsto.comp (hA.prodMk_nhds hb)
-
-private theorem solve_cont {ι : Type} [Fintype ι] [DecidableEq ι]
-    {A : ℕ → Matrix ι ι ℝ} {M : Matrix ι ι ℝ} {b : ℕ → ι → ℝ} {u w : ι → ℝ}
-    (hA : Tendsto A atTop (𝓝 M)) (hb : Tendsto b atTop (𝓝 u)) (hd : M.det ≠ 0)
-    (hw : M.mulVec w = u) :
-    Tendsto (fun n => (A n)⁻¹.mulVec (b n)) atTop (𝓝 w) := by
-  have ht := mv_tendsto (inv_tendsto hA hd) hb
-  rw [← hw, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hd),
-    Matrix.one_mulVec] at ht
-  exact ht
-
 theorem limit_solution {A : ℕ → M4 ℝ} {b : ℕ → V4 ℝ}
     (hA : Tendsto A atTop (𝓝 fromIntegrals)) (hb : Tendsto b atTop (𝓝 ![6,0,0,0])) :
     Tendsto (fun n => (A n)⁻¹.mulVec (b n)) atTop (𝓝 weights) := by
-  exact solve_cont hA hb (by rw [determinant]; norm_num) ((solve_limit weights).mpr rfl)
+  exact Playground.solve_cont hA hb (by rw [determinant]; norm_num) ((solve_limit weights).mpr rfl)
 
 theorem eventual_positive_rational {A : ℕ → M4 ℝ} {b : ℕ → V4 ℝ}
     (hA : Tendsto A atTop (𝓝 fromIntegrals)) (hb : Tendsto b atTop (𝓝 ![6,0,0,0]))

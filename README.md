@@ -4,6 +4,8 @@ A monorepo for Lean 4 formalizations, companion proofs for mathematical papers, 
 
 All projects share a single root [lakefile.toml](lakefile.toml), [lean-toolchain](lean-toolchain), and [lake-manifest.json](lake-manifest.json) pinned to **Lean `v4.37.1`** and **`Mathlib v4.37.1`**, so `Mathlib` and its precompiled `.olean` cache only need to be fetched once for the entire repository.
 
+The [shared proof library](shared/README.md) collects frequently reused analysis, linear algebra and group action lemmas. Run `lake build Playground` once and import selected modules in future papers.
+
 ## Projects
 
 | Directory | Lake Target | Description | Links |
@@ -20,7 +22,7 @@ With [`elan`](https://github.com/leanprover/elan) installed, run from the reposi
 # 1. Download the precompiled Mathlib cache once for all projects
 lake exe cache get
 
-# 2. Build all targets (YauEigenZero, RealK and YauSpectral)
+# 2. Build the shared library and all papers
 lake build
 ```
 

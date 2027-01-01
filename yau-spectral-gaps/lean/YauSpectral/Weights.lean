@@ -42,10 +42,7 @@ theorem integral_bounds {I J e : ℕ → ℝ} {C : ℝ}
   constructor
   · obtain ⟨B,hb⟩ := lim.bddAbove_range
     exact ⟨C+B,fun j => (h j).1.trans (add_le_add le_rfl (hb (Set.mem_range_self j)))⟩
-  · exact tendsto_of_tendsto_of_tendsto_of_le_of_le'
-      (by simpa using lim.neg : Tendsto (fun j => -e j) atTop (𝓝 0)) lim
-      (Eventually.of_forall fun j => (abs_le.mp (h j).2).1)
-      (Eventually.of_forall fun j => (abs_le.mp (h j).2).2)
+  · exact Playground.tendsto_zero_of_abs_bound lim (Eventually.of_forall fun j => (h j).2)
 
 theorem uniform_of_frequency {M : Type*} {p : Patch M} (z : Patch.Path p)
     (d : M → ℝ) {C : ℝ} (estimate : ∀ j, |d (z.metrics j)| ≤ C * err (z.N j)) :

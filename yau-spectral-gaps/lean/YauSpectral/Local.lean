@@ -1,6 +1,7 @@
 module
 
 public import YauSpectral.Prelude
+public import YauSpectral.Estimates
 
 /-! Local test functions, the moment constraint and Proposition 2.2. -/
 
@@ -51,10 +52,7 @@ theorem local_moment {m M H P E D t mass excess : ℝ}
 
 /-- A linear constraint on the first two modes always has a nonzero solution. -/
 theorem two_modes (a b : ℝ) :
-    ∃ x y : ℝ, 0 < x^2 + y^2 ∧ a*x + b*y = 0 := by
-  by_cases ha : a = 0
-  · exact ⟨1, 0, by norm_num, by simp [ha]⟩
-  exact ⟨b, -a, by nlinarith [sq_pos_of_ne_zero ha, sq_nonneg b], by ring⟩
+    ∃ x y : ℝ, 0 < x^2 + y^2 ∧ a*x + b*y = 0 := Playground.two_modes a b
 
 /-- The inequality follows on the kernel of the moment. In coordinates of
 an orthonormal eigenbasis the excess energy is exactly gap times y². -/
