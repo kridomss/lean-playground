@@ -54,7 +54,16 @@ The first three projects also retain standalone `lean/lakefile.toml`, `lean/lean
 
 ## Adding a New Project
 
-To add a new Lean 4 subproject that shares the root `Mathlib` cache:
+[中文缓存与新论文指南](shared/USAGE.zh-CN.md)
+
+From the repository root, create a new library with Python 3.11 or later. This registers the target in the root Lake file and imports `Playground` in the new source file. Use `--dir my-paper` to choose a directory.
+
+```sh
+python shared/new_paper.py MyNextPaper
+lake build MyNextPaper
+```
+
+For manual setup, follow these steps.
 
 1. Create `<project-name>/lean/<LibName>.lean` (and optional submodules under `<project-name>/lean/<LibName>/`).
 2. Add a `[[lean_lib]]` entry to the root [lakefile.toml](lakefile.toml) (and append `<LibName>` to `defaultTargets` if desired):

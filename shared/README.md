@@ -15,7 +15,7 @@ The first three modules are factored out of the original papers. Their source fi
 
 ## Adding another paper
 
-1. Add a root Lake target as in the [repository instructions](../README.md).
+1. Run `python shared/new_paper.py MyNextPaper` at the root with Python 3.11 or later, or register the target [manually](../README.md#adding-a-new-project). [中文使用说明](USAGE.zh-CN.md)
 2. Import the relevant modules above. Keep generic additions in `shared/lean/Playground/` and expose them from [Playground.lean](lean/Playground.lean). Avoid a dependency from a shared module back to the paper using it.
 3. Add `#print axioms` entries to [Audit.lean](lean/Audit.lean) and to the new target's audit. Run `python shared/check.py` from the repository root to build and compare the checked-in reports. For intentional report changes review the output of `lake env lean shared/lean/Audit.lean` before updating the report.
 4. Reuse the same checkout and run `lake build <target>`. Lake recompiles changed modules and their dependents. Keep `.olean` files and machine-specific paths out of Git. On a fresh checkout use `lake exe cache get` once. Recheck the toolchain and package revisions before sharing dependencies across installations.
