@@ -8,7 +8,7 @@ Run `lake build Playground` at the repository root. Lake stores compiled modules
 | `YauEigenZero.Quadratic` | `hasDerivAt_zero_of_sq_bound`, `continuousAt_zero_of_sq_bound` | A quadratic envelope at a zero |
 | `YauSpectral.Estimates` | `tendsto_zero_of_abs_bound`, `two_modes` | Error estimates on arbitrary filters, one linear constraint on two modes |
 | `Playground.Comparison` | `common_scale`, `common_tolerance`, `pinch` | Choose a uniform perturbation scale, compare extrema with a positive reference |
-| `Playground.Actions` | `fixed_image`, `finite_kernel`, `descend_finite`, `exponent_survives` | Equivariance, finite stabilizers and quotients, detecting infinite order |
+| `Playground.Actions` | `fixed_image`, `finite_kernel`, `descend_finite`, `exponent_survives`, `injective_restriction`, `quotient_action` | Equivariance, finite stabilizers and quotients, detecting infinite order |
 | `Playground.Tridiagonal` | `Chain.rank_bound`, `Chain.resonance` | Tridiagonal pairings of vectors with linear forms over a field |
 
 The first three modules are factored out of the original papers. Their source files stay in the respective standalone Lean trees so those builds remain independent. Each proof has one source. The shared entry point imports only these small modules. Geometry-specific models, operator data and fixed numerical examples remain with each paper.

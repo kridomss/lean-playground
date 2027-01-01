@@ -58,4 +58,28 @@ theorem exponent_survives (ρ : G →* H) (finite : Set.Finite {g | ρ g = 1})
     exact_mod_cast mul_right_cancel₀ hne eq
   exact (Set.infinite_range_of_injective hinj) hp
 
+/-- Finite kernels restrict trivially to torsion-free subgroups. -/
+theorem injective_restriction [IsMulTorsionFree Q] (ρ : G →* H)
+    (finite : Set.Finite {g | ρ g = 1}) (ι : Q →* G) (hi : Function.Injective ι) :
+    Function.Injective (ρ.comp ι) := by
+  apply (injective_iff_map_eq_one _).mpr
+  intro q h
+  have hp : Set.Finite (Set.range (fun k : ℕ => ι (q^k))) := by
+    apply finite.subset
+    rintro _ ⟨k,rfl⟩
+    change ρ (ι (q^k)) = 1
+    change ρ (ι q) = 1 at h
+    rw [map_pow,map_pow,h,one_pow]
+  by_contra bad
+  have hn : ¬ IsOfFinOrder q := fun hf => bad hf.eq_one'
+  exact Set.infinite_range_of_injective (hi.comp (injective_pow_iff_not_isOfFinOrder.mpr hn)) hp
+
+theorem quotient_action (π : G →* Q) (onto : Function.Surjective π)
+    (ρ : G →* H) (kills : π.ker ≤ ρ.ker) (finite : Set.Finite {g | ρ g = 1}) :
+    ∃ σ : Q →* H, (∀ g, σ (π g) = ρ g) ∧ Set.Finite {q | σ q = 1} := by
+  obtain ⟨s,hs⟩ := onto.hasRightInverse
+  let σ := π.liftOfRightInverse s hs ⟨ρ,kills⟩
+  have fac : ∀ g, σ (π g) = ρ g := π.liftOfRightInverse_comp_apply s hs ⟨ρ,kills⟩
+  exact ⟨σ,fac,descend_finite π onto ρ σ fac finite⟩
+
 end Playground

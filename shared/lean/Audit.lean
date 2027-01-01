@@ -21,3 +21,5 @@ import Playground
 #print axioms Playground.finite_kernel
 #print axioms Playground.descend_finite
 #print axioms Playground.exponent_survives
+#print axioms Playground.injective_restriction
+#print axioms Playground.quotient_action
