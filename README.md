@@ -10,6 +10,7 @@ All projects share a single root [lakefile.toml](lakefile.toml), [lean-toolchain
 | :--- | :--- | :--- | :--- |
 | [`eigensection-zeros/`](eigensection-zeros/) | `YauEigenZero` | Counterexamples to upper, lower, and cross-power zero-set volume estimates for Dolbeault eigensections (Yau's Problem 2019004) on $B \times \mathbb{C}\mathbb{P}^1$ and $\mathcal{O}(m) \to \mathbb{C}\mathbb{P}^1$ (45 audited theorems). | [README](eigensection-zeros/README.md) · [Paper (PDF)](eigensection-zeros/paper/main.pdf) · [Lean guide](eigensection-zeros/lean/README.md) · [Axioms](eigensection-zeros/lean/axioms.txt) |
 | [`real-k-polystability/`](real-k-polystability/) | `RealK` | Selected Lean 4 proofs and SymPy checks for *Real K-Polystability and Constant Scalar Curvature* (46 audited theorems). | [README](real-k-polystability/README.md) · [Paper (PDF)](real-k-polystability/paper/main.pdf) · [Lean guide](real-k-polystability/lean/README.md) · [Axioms](real-k-polystability/lean/axioms.txt) |
+| [`yau-spectral-gaps/`](yau-spectral-gaps/) | `YauSpectral` | Conditional proofs of spectral gap growth, eigenvalue insertion and one-sided curvature criteria for scalar curvature potentials, motivated by Yau's Problem 2016007. Geometry and PDE estimates are explicit hypotheses (56 audited theorems). | [README](yau-spectral-gaps/README.md) · [Lean guide](yau-spectral-gaps/lean/README.md) · [Axioms](yau-spectral-gaps/lean/axioms.txt) |
 
 ## Quick Start (Shared Mathlib Cache)
 
@@ -19,7 +20,7 @@ With [`elan`](https://github.com/leanprover/elan) installed, run from the reposi
 # 1. Download the precompiled Mathlib cache once for all projects
 lake exe cache get
 
-# 2. Build all targets (YauEigenZero and RealK)
+# 2. Build all targets (YauEigenZero, RealK and YauSpectral)
 lake build
 ```
 
@@ -33,6 +34,10 @@ lake env lean eigensection-zeros/lean/YauEigenZero/VerifyAxioms.lean
 # Real K-polystability
 lake build RealK
 lake env lean real-k-polystability/lean/Audit.lean
+
+# Spectral gaps for scalar curvature potentials
+lake build YauSpectral
+lake env lean yau-spectral-gaps/lean/Audit.lean
 ```
 
 Each project directory also retains its own standalone `lean/lakefile.toml`, `lean/lean-toolchain`, and `lean/lake-manifest.json` for archival reference if built independently.

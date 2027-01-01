@@ -1,7 +1,7 @@
 name = "lean_playground"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["YauEigenZero", "RealK"]
+defaultTargets = ["YauEigenZero", "RealK", "YauSpectral"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -23,3 +23,7 @@ srcDir = "eigensection-zeros/lean"
 [[lean_lib]]
 name = "RealK"
 srcDir = "real-k-polystability/lean"
+
+[[lean_lib]]
+name = "YauSpectral"
+srcDir = "yau-spectral-gaps/lean"
