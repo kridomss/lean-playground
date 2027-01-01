@@ -1,0 +1,813 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.75in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Simultaneous simplicity and small gaps for the Robin Laplacian},
+ pdfsubject={The boundary condition problem of Shing-Tung Yau, Problem 2019005},
+ pdfkeywords={Robin Laplacian, generic simplicity, spectral gaps, Dirichlet-to-Neumann map}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spec}{Spec}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dV}{\,\mathrm{d}V}
+\newcommand{\dS}{\,\mathrm{d}S}
+\newcommand{\dn}{\partial_\nu}
+\newcommand{\tgrad}{\nabla_{\!\tau}}
+\newcommand{\bd}{\partial\Omega}
+\newcommand{\DtN}{\mathcal D}
+\setlength{\parindent}{15pt}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{}\def\@evenfoot{}%
+\def\@oddhead{\normalfont\scriptsize\hfil
+  SIMULTANEOUS SIMPLICITY AND SMALL GAPS FOR THE ROBIN LAPLACIAN\hfil
+  \llap{\normalfont\small\thepage}}%
+\def\@evenhead{\normalfont\scriptsize\rlap{\normalfont\small\thepage}\hfil
+  SIMULTANEOUS SIMPLICITY AND SMALL GAPS FOR THE ROBIN LAPLACIAN\hfil}}
+\makeatother
+\pagestyle{paper}
+\title{Simultaneous simplicity and small gaps\\ for the Robin Laplacian}
+\subjclass[2020]{35P15, 58J50, 35J25, 35P20}
+\keywords{Robin Laplacian, simple spectrum, domain variation, spectral gaps,
+Dirichlet-to-Neumann map}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the motion of the Robin spectrum as a real constant boundary parameter varies. In dimension \(d\ge2\), a residual set of smooth deformations of a bounded connected Euclidean domain has simple spectrum for every real parameter and for the Dirichlet condition. The same conclusion holds on a compact connected manifold under volume-density-preserving metric perturbations in a prescribed interior open set. If a continuous eigenvalue branch has a finite limit at \(-\infty\), it meets both the \(k\)-th and the \((k+1)\)-st ordered eigenvalues at a common parameter for every sufficiently large \(k\). Even in the absence of such coincidences, the gap between these two eigenvalues can be made smaller than any power of \(1/k\) near each simple Dirichlet level. We locate the gaps by the mass of a Dirichlet eigenfunction in the first \(k\) Robin modes and estimate the width of the transition. We also describe the one-sided limits of individual Dirichlet-to-Neumann eigenvalue branches.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let \(M\) be a compact connected smooth Riemannian manifold of dimension \(d\ge2\) with smooth nonempty boundary. For the outward unit normal \(\nu\) we consider
+\begin{equation}\label{robin}
+ -\Delta u=\lambda u\quad\text{in }M,\qquad
+ \dn u+\alpha u=0\quad\text{on }\partial M,\qquad \alpha\in\RR .
+\end{equation}
+We write \(\lambda_1(\alpha)\le\lambda_2(\alpha)\le\cdots\) and \(\lambda_1^D\le\lambda_2^D\le\cdots\) for the Robin and Dirichlet eigenvalues, repeated with multiplicity. All eigenfunctions are real.
+
+In Problem~2019005, Yau \cite[p.~73]{Yau} asks how eigenvalues and eigenfunctions move as the boundary condition goes from Dirichlet through Neumann and back to Dirichlet. He anticipates that multiple eigenvalues occur along the way. Constant real linear combinations of the two boundary operators, up to a common nonzero factor, form a projective line. Its affine part is exactly \eqref{robin}, with Neumann condition at \(0\). Its remaining point is the Dirichlet condition.
+
+\begin{theorem}\label{simple}
+The Dirichlet spectrum and the spectra of \eqref{robin} for all \(\alpha\in\RR\) are simultaneously simple in each of the following settings.
+\begin{enumerate}
+\item For a residual set of smooth embeddings of the closure of any fixed smooth bounded connected domain in \(\RR^d\) into \(\RR^d\), the assertion holds on the image with the Euclidean metric.
+\item Fix a smooth metric \(g_0\) on \(M\) and a nonempty open set \(U\Subset M^\circ\). The assertion holds for a residual set of smooth metrics \(g\) with \(g=g_0\) on \(M\setminus U\) and \(\dd V_g=\dd V_{g_0}\) on \(M\).
+\end{enumerate}
+Both statements use the \(C^\infty\) topology.
+\end{theorem}
+
+In particular, arbitrarily small smooth perturbations of a ball can give simultaneous simplicity while preserving strict convexity. On any example in Theorem~\ref{simple}, the ordered branches are real analytic and strictly increasing on \(\RR\), with
+\[
+ \lim_{\alpha\to-\infty}\lambda_k(\alpha)=-\infty,\qquad
+ \lambda_k(0)=\lambda_k^N,\qquad
+ \lim_{\alpha\to+\infty}\lambda_k(\alpha)=\lambda_k^D .
+\]
+Here \(\lambda_k^N\) is the \(k\)-th Neumann eigenvalue. The two approaches to the Dirichlet point thus give different limits at fixed index. In particular, the path of boundary conditions in Yau's question can avoid all multiple eigenvalues. The next statement describes what forces multiplicity. It applies to every smooth metric, including those with symmetries.
+
+\begin{theorem}\label{limits}
+Let \(\lambda(\alpha)\) be any continuous choice of an eigenvalue of \eqref{robin} on a half-line.
+\begin{enumerate}
+\item At \(+\infty\) every such choice has a finite Dirichlet limit.
+\item At \(-\infty\) the limit is either \(-\infty\) or a Dirichlet eigenvalue. In the latter case there are parameters \(\alpha_k\to-\infty\), defined for every sufficiently large \(k\), such that
+\begin{equation}\label{truecross}
+ \lambda_k(\alpha_k)=\lambda(\alpha_k)=\lambda_{k+1}(\alpha_k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, a continuous return to a finite Dirichlet eigenvalue from the negative side forces infinitely many multiple eigenvalues. Theorem~\ref{simple} shows that such a return may be impossible. A closed path of boundary conditions need not give a closed path of eigenvalues.
+
+The absence of multiplicities is compatible with very small gaps. Write \(P_k(\alpha)\) for the orthogonal projection in \(L^2(M)\) onto the first \(k\) Robin modes when \(\lambda_k(\alpha)<\lambda_{k+1}(\alpha)\). Let \(\omega_{d-1}\) denote the volume of the Euclidean unit ball in \(\RR^{d-1}\).
+
+\begin{theorem}\label{small}
+Suppose that \eqref{robin} has simple spectrum for all real \(\alpha\). Let \(\mu\) be a simple Dirichlet eigenvalue with normalized eigenfunction \(\phi\). For each sufficiently large \(k\) there exists \(\alpha_k<0\) such that
+\begin{equation}\label{half}
+ \|P_k(\alpha_k)\phi\|_{L^2(M)}^2=\tfrac12 .
+\end{equation}
+For any choice of these negative parameters, as \(k\to\infty\) we have
+\begin{align}
+ \alpha_k&\sim -2\pi
+        \left(\frac{k}{\omega_{d-1}|\partial M|}\right)^{1/(d-1)},
+                                                        \label{location}\\
+ \lambda_k(\alpha_k)&=\mu-\frac{1}{\alpha_k}
+                 \int_{\partial M}|\dn\phi|^2\dS
+                    +O(|\alpha_k|^{-2}),                 \label{leading}\\
+ 0&<\lambda_{k+1}(\alpha_k)-\lambda_k(\alpha_k)
+                       \le C_N k^{-N}\qquad (N=1,2,\ldots).
+                                                        \label{gap}
+\end{align}
+The two eigenvalues have the same expansion in powers of \(\alpha_k^{-1}\) to every order. For \(0<\varepsilon<1/2\), the set
+\begin{equation}\label{window}
+ \left\{\alpha\le0:\ \varepsilon\le\|P_k(\alpha)\phi\|_{L^2(M)}^2
+                                      \le1-\varepsilon\right\}
+\end{equation}
+has diameter at most \(C_{\varepsilon,N}k^{-N}\) for every \(N\).
+\end{theorem}
+
+A countable intersection of generic simplicity statements at fixed parameters would only treat a countable set of parameters. Instead, following the codimension argument for real self-adjoint families \cite{GK,Teytel}, we impose two independent scalar conditions at a coincidence before projecting out the one real parameter. For metrics, trace-free variations in the interior suffice. For Euclidean domains the derivative of the spectral matrix may have rank less than two after its scalar part is removed. In that case we differentiate the boundary densities of the first variation. The variation of the mean curvature supplies a second-order term from which we obtain two independent conditions.
+
+For bounded Lipschitz domains, the alternative at the negative end for analytic eigenvalue curves is stated in \cite[Theorem~1.5 of the preprint]{BKL} and \cite[Theorem~4.15]{GLP}, in connection with \cite[Open Problem~4.11]{BFK}. On smooth compact manifolds we give a direct proof for continuous choices, which can switch analytic branches at a coincidence. We also identify the consecutive indices that must meet when the limit is finite. Section~\ref{dynamics} gives the first variation of eigenfunctions at simple levels and the splitting formula at a multiple level.
+
+Cakoni, Chaulet and Haddar \cite[Section~3]{CCH} obtained expansions locating a Robin eigenvalue near a simple Dirichlet eigenvalue for large negative parameter. In Theorem~\ref{small}, the projection condition places both prescribed consecutive eigenvalues near the same approximate eigenvalue. Corollary~\ref{nonsimple} allows actual coincidences as well. In Section~\ref{inversebranches} we compare the inverse Robin curves with the Dirichlet-to-Neumann description in \cite{GKLP,GLP}. Under simultaneous simplicity every individual branch on the right of a Dirichlet level has a finite right limit. This differs from the right-hand divergence asserted in \cite[Theorem~4.2]{GLP} for the version cited here.
+
+\section{Multiple eigenvalues and local perturbations}\label{families}
+
+We recall the local spectral construction used below. The Robin form and the mass form are
+\begin{equation}\label{forms}
+ q_\alpha(u,v)=\int_M\langle\nabla u,\nabla v\rangle\dV+
+           \alpha\int_{\partial M}uv\dS,\qquad
+ m(u,v)=\int_M uv\dV.
+\end{equation}
+Unsubscripted inner products and the norm \(\|\cdot\|_2\) on \(M\) use the Riemannian volume. The form domain is \(H^1(M)\). For Dirichlet conditions it is \(H^1_0(M)\), and the boundary term is absent. The trace inequality with an arbitrarily small coefficient of \(\|\nabla u\|_2^2\) makes the forms closed and bounded below. The embedding of the form domain in \(L^2(M)\) is compact.
+
+We work either with embeddings as in Theorem~\ref{simple}(1) or with metrics as in Theorem~\ref{simple}(2). Both parameter spaces are second countable Baire spaces. The spaces of smooth maps and smooth symmetric tensors on a compact manifold are separable Fr\'echet spaces. Indeed, smooth embeddings of a compact domain form an open set in the space of smooth maps. The metric conditions define a relatively closed subset of the open cone of smooth positive definite tensors. These spaces are completely metrizable in their relative topologies. For an embedded domain the forms on the reference manifold use the induced metric. A smooth deformation of the embedding changes the coefficients in the two forms smoothly.
+
+\subsection*{The spectral matrix}
+At a multiple eigenvalue \(\lambda\) of multiplicity \(m_0\), take a circle enclosing just this eigenvalue. Locally it encloses a cluster of total multiplicity \(m_0\). Choose a real orthonormal frame \(u_1,\ldots,u_{m_0}\) of the cluster by spectral projection of fixed vectors and Gram--Schmidt orthonormalization in the moving mass form. The symmetric matrix
+\begin{equation}\label{matrix}
+ B_{ij}=q_\alpha(u_i,u_j)
+\end{equation}
+has exactly the eigenvalues of the cluster. Its entries and the frame are continuous in the smooth topology and smooth along every smooth finite-dimensional family. To see this, on the circle the maps \(q_\alpha-zm\) from the complexified form domain to its dual are invertible by coercivity after a shift and the Fredholm alternative. The projection is the integral of \(-(q_\alpha-zm)^{-1}m/(2\pi\mathrm i)\) around the positively oriented circle. Differentiation of the inverse gives the assertions in the form norm \cite[Chapter~VII]{Kato}. Elliptic boundary regularity applied to the projected equations \(-\Delta u_i=\sum_j B_{ij}u_j\) and their derivatives gives the corresponding smooth dependence in each Sobolev norm for smooth data.
+
+At the original point the derivative of \eqref{matrix} in any direction is
+\begin{equation}\label{matrixdiff}
+\begin{aligned}
+ \dot B_{ij}
+ &=\dot q_\alpha(u_i,u_j)+q_\alpha(\dot u_i,u_j)
+                                 +q_\alpha(u_i,\dot u_j)\\
+ &=\dot q_\alpha(u_i,u_j)+\lambda
+                  \bigl(m(\dot u_i,u_j)+m(u_i,\dot u_j)\bigr)\\
+ &=\dot q_\alpha(u_i,u_j)-\lambda\dot m(u_i,u_j).
+\end{aligned}
+\end{equation}
+Here a dot on a form differentiates its coefficients with the arguments held fixed. Every point where all the eigenvalues in the cluster coincide satisfies
+\begin{equation}\label{pair}
+ B_{11}-B_{22}=0,\qquad 2B_{12}=0.
+\end{equation}
+For a larger cluster we will only need necessary conditions of this kind.
+
+\begin{lemma}\label{avoid}
+Consider a subset of the product of either geometric parameter space with a real interval. At an included endpoint we take one-sided derivatives with continuous extensions to the endpoint. Suppose that locally at each point of the subset it is contained in the zero set of two continuous scalar functions. Assume that the functions are \(C^1\) along the real parameter and smooth finite-dimensional geometric variations, with continuous first derivatives, and that their derivative in two geometric directions has rank two. For metrics take these directions to be trace-free and supported in \(U\). Then the projection of the subset to the geometric parameter space is meagre. The assertion also holds without the real parameter.
+\end{lemma}
+
+\begin{proof}
+Both variations can be made through every nearby geometry with continuous dependence on the base point. For embeddings one adds two fixed smooth vector fields along the reference embedding. For metrics use the trace-free parts relative to the current metric of two fixed symmetric tensors supported in \(U\). If \(h\) is their trace-free linear combination, the metric \(g\exp(g^{-1}h)\) has the required density since \(\det\exp(g^{-1}h)=\exp(\tr_g h)=1\). Its derivative at zero is \(h\).
+
+Choose a geometric neighborhood and a compact subinterval whose relative interior in the parameter interval contains the given parameter. Shrink both so that the derivative in the two coefficients remains invertible throughout the product for all sufficiently small coefficients. The projection of the zero set over the closed interval is relatively closed, by compactness. Fix any geometry in the neighborhood and perform the two variations. In the space of their two coefficients and the real parameter the zero set is locally a \(C^1\) curve, by the implicit function theorem at interior parameters. Its projection to the two coefficients has planar measure zero, by a countable cover by \(C^1\) arcs. At either endpoint the zeros in the coefficient plane are isolated and hence countable. Hence arbitrarily small variations avoid the zero set over the entire interval. Without the real parameter the zeros are isolated in the coefficient plane. In both cases the relatively closed projection is nowhere dense in the neighborhood, hence nowhere dense in the full space. A countable subcover proves the assertion.
+\end{proof}
+
+\subsection*{Perturbations in the interior}
+We first prove Theorem~\ref{simple}(2). Let \(u,v\) be any two orthonormal eigenfunctions at the same eigenvalue. For a smooth symmetric tensor \(h\) with support in \(U\) and \(\tr_g h=0\), the volume and boundary forms are fixed. Since \(\dot g^{ab}=-g^{ai}h_{ij}g^{jb}\), formula \eqref{matrixdiff} gives
+\[
+ \dot B_{ij}=-\int_U h(\nabla u_i,\nabla u_j)\dV .
+\]
+If the two derivatives in \eqref{pair} were dependent, a nonzero traceless symmetric two by two matrix would annihilate these variations. Its eigenvalues are opposite. Choosing \(u,v\) in the corresponding orthonormal basis gives
+\[
+ \int_U \langle h,\dd u\otimes\dd u-\dd v\otimes\dd v\rangle_g\dV=0
+ \quad\text{for every such }h .
+\]
+Thus, pointwise in \(U\),
+\begin{equation}\label{rank}
+ \dd u\otimes\dd u-\dd v\otimes\dd v
+       =\frac{|\nabla u|^2-|\nabla v|^2}{d}\,g .
+\end{equation}
+Evaluation on a nonzero vector in the kernel of \(\dd u\) shows that the coefficient on the right is nonpositive. Evaluation in the kernel of \(\dd v\) shows that it is nonnegative. Both kernels contain such vectors because \(d\ge2\). Thus the coefficient vanishes, and \(\dd u(X)^2=\dd v(X)^2\) for every tangent vector \(X\).
+
+The differential \(\dd u\) cannot vanish throughout \(U\). A locally constant eigenfunction of nonzero eigenvalue is locally zero. For eigenvalue zero a locally constant harmonic function is globally constant, by unique continuation \cite{Aronszajn}. A nonzero constant is admissible only for the Neumann zero mode, which is simple on a connected manifold. It follows from \eqref{rank} that on a small connected ball where \(\dd u\ne0\), the two differentials have the same kernel and differ by a sign. The sign is constant because \(\langle\dd u,\dd v\rangle_g/|\dd u|^2\) is continuous and takes values in \(\{-1,1\}\). The same argument applied to \(v-u\) or \(v+u\) contradicts orthonormality. Therefore \eqref{pair} has derivative of rank two.
+
+For each \(k\) and \(m_0\ge2\) consider points at which the cluster of indices \(k,\ldots,k+m_0-1\) is one eigenvalue separated from the rest of the spectrum. Locally every point of this subset satisfies \eqref{pair}. Apply Lemma~\ref{avoid} with the parameter \(\alpha\) and take the countable union over \(k,m_0\). The Dirichlet case follows from the same argument without \(\alpha\). This proves Theorem~\ref{simple}(2).
+
+The calculation also works with \(\alpha\) replaced in the boundary integral by any prescribed smooth one-parameter family of real functions on \(\partial M\). A nonzero constant can be a zero mode only when the boundary function vanishes identically. In particular the metric perturbation argument does not require a change of the metric near the boundary.
+
+\section{Perturbing a Euclidean domain}\label{domains}
+
+Let \(\Omega\subset\RR^d\) be smooth, bounded and connected. Write \(H=\diver_{\bd}\nu\) for the sum of principal curvatures with the outward normal. The second fundamental form is \(\mathrm{II}(X,Y)=\langle D_X\nu,Y\rangle\). We use a boundary velocity \(f\nu\), extended smoothly to a vector field \(V\) on \(\overline\Omega\). One can extend constantly along normal segments and multiply by a fixed collar cutoff, so that
+\begin{equation}\label{lift}
+ \|V\|_{H^1(\Omega)}\le C\|f\|_{H^1(\bd)} .
+\end{equation}
+
+\subsection*{First variation}
+For two eigenfunctions \(u,v\) at a common eigenvalue \(\lambda\), the corresponding entry of \eqref{matrixdiff} is
+\begin{align*}
+ &\int_\Omega\bigl((\nabla u\cdot\nabla v-\lambda uv)\diver V
+              -\nabla u\cdot(DV+DV^{\mathsf T})\nabla v\bigr)\dV
+                +\alpha\int_{\bd}Hfuv\dS .
+\end{align*}
+Indeed, the derivative of the induced metric is \(DV+DV^{\mathsf T}\), and the derivatives of the volume and surface densities are \(\diver V\) and \(Hf\), respectively. In the bulk,
+\begin{align*}
+ &\diver\bigl((\nabla u\cdot\nabla v-\lambda uv)V
+         -(V\cdot\nabla u)\nabla v-(V\cdot\nabla v)\nabla u\bigr)\\
+ &\quad=(\nabla u\cdot\nabla v-\lambda uv)\diver V
+       -\nabla u\cdot(DV+DV^{\mathsf T})\nabla v\\
+ &\qquad\quad-(V\cdot\nabla u)(\Delta v+\lambda v)
+             -(V\cdot\nabla v)(\Delta u+\lambda u).
+\end{align*}
+The last line vanishes. Taking the normal component and using \(\dn u=-\alpha u\), \(\dn v=-\alpha v\) gives
+\begin{equation}\label{hadamard}
+ \dot B_{ij}=\int_{\bd} f
+ \left(\tgrad u_i\cdot\tgrad u_j-
+           (\lambda+\alpha^2-\alpha H)u_i u_j\right)\dS .
+\end{equation}
+This is the polarized Robin variation formula, cf.~\cite{BW}. With Dirichlet conditions the same computation gives \(\dot B_{ij}=-\int_{\bd} f\,\dn u_i\,\dn u_j\dS\).
+
+In the Dirichlet case, dependence of the two derivatives in \eqref{pair} would give \(\dn u\,\dn v=0\) on \(\bd\) for an orthonormal pair. Indeed, a nonzero traceless symmetric two by two matrix can be made off-diagonal in an orthonormal basis. No nonzero eigenfunction can have both its Cauchy data zero on an open boundary patch, by extension by zero and unique continuation. The nonvanishing sets of the two normal derivatives are open and dense, a contradiction.
+
+For the Robin problem the corresponding dependence would give
+\begin{equation}\label{cross}
+ \tgrad u\cdot\tgrad v=(\lambda+\alpha^2-\alpha H)uv
+ \quad\text{on }\bd .
+\end{equation}
+The traces have open dense nonvanishing sets by the same Cauchy uniqueness. At a point of positive maximum of \(|uv|\),
+\[
+ \frac{\tgrad v}{v}=-\frac{\tgrad u}{u},\qquad
+ \lambda+\alpha^2-\alpha H=-\frac{|\tgrad u|^2}{u^2}\le0 .
+\]
+In particular \eqref{cross} is impossible when the coefficient on its right is strictly positive everywhere. This covers every multiple Neumann eigenvalue. It also covers all positive eigenvalues for \(\alpha<-\|H\|_\infty\).
+
+\subsection*{The exceptional first variations}
+We now treat all remaining parameters. Extend the spectral frame over a neighborhood as in Section~\ref{families}. In the boundary expression in \eqref{hadamard}, use the mean \(\tr B/m_0\) of the cluster in place of \(\lambda\), and write the resulting smooth boundary fields as
+\begin{equation}\label{density}
+ G_{ij}=\tgrad u_i\cdot\tgrad u_j-
+                \left(\frac{\tr B}{m_0}+\alpha^2-\alpha H\right)u_i u_j .
+\end{equation}
+The fields are compared on the reference boundary by the given embeddings. They represent the variation densities when the cluster coincides. We will differentiate \eqref{density} itself also in directions that split the cluster.
+
+\begin{lemma}\label{highrank}
+Suppose that the cluster coincides and \(\alpha\ne0\). Choose the frame by projecting an orthonormal basis of the eigenspace at the given domain and then orthonormalizing it in the moving mass form. For a normal velocity \(f\nu\) at the given domain,
+\begin{equation}\label{highest}
+ \big\|\dot G_{12}[f]+\alpha u_1u_2\Delta_{\bd} f
+                         \big\|_{H^{-1/2}(\bd)}
+       \le C\|f\|_{H^1(\bd)} .
+\end{equation}
+In particular \(f\mapsto\dot G_{12}[f]\) has infinite rank on \(C^\infty(\bd)\).
+\end{lemma}
+
+\begin{proof}
+Keep the initial basis fixed on the reference manifold. For each initial vector \(u_i\), the coefficient variations in \eqref{forms} satisfy
+\begin{equation}\label{formbounds}
+ |\dot q_\alpha(u_i,v)|+|\dot m(u_i,v)|
+ \le C\bigl(\|DV\|_{L^2(\Omega)}+\|f\|_{L^2(\bd)}\bigr)
+                                      \|v\|_{H^1(\Omega)}.
+\end{equation}
+This follows from the bulk formula above, boundedness of \(u_i,\nabla u_i\), and the trace inequality. On the contour, \((q_\alpha-zm)^{-1}m u_i=(\lambda-z)^{-1}u_i\). The derivative of this resolvent applied to the fixed initial vector is
+\[
+ (q_\alpha-zm)^{-1}
+   \left(\dot m\,u_i-
+   \frac{(\dot q_\alpha-z\dot m)u_i}{\lambda-z}\right).
+\]
+By \eqref{lift} and \eqref{formbounds} its \(H^1\) norm is at most \(C\|f\|_{H^1(\bd)}\), uniformly on the contour. Integration and differentiation of the finite Gram matrix give
+\begin{equation}\label{framederiv}
+ \|\dot u_i\|_{H^1(\Omega)}
+ +\|\dot u_i|_{\bd}\|_{H^{1/2}(\bd)}
+ +|\tr\dot B|\le C\|f\|_{H^1(\bd)} .
+\end{equation}
+
+For clarity, the derivative of the induced boundary metric is \(2f\,\mathrm{II}\), and \(\dot\nu=-\tgrad f\). Differentiating \(\mathrm{II}_{ab}=\langle\partial_a\nu,\partial_b x\rangle\) gives
+\[
+ \dot{\mathrm{II}}_{ab}
+    =-(\nabla_{\bd}^2f)_{ab}+f\,\mathrm{II}_a{}^l\mathrm{II}_{lb},
+ \qquad
+ \dot H=-\Delta_{\bd}f-|\mathrm{II}|^2 f .
+\]
+Differentiation of the inverse boundary metric contributes \(-2f|\mathrm{II}|^2\) to \(\dot H\). At the given point in the parameter space,
+\begin{align*}
+ \dot G_{12}[f]
+ ={}&-\alpha u_1u_2\Delta_{\bd} f-\alpha|\mathrm{II}|^2 f u_1u_2
+     -2f\,\mathrm{II}(\tgrad u_1,\tgrad u_2)\\
+ &+\tgrad\dot u_1\cdot\tgrad u_2+\tgrad u_1\cdot\tgrad\dot u_2
+      -\frac{\tr\dot B}{m_0}u_1u_2\\
+ &-(\lambda+\alpha^2-\alpha H)(\dot u_1u_2+u_1\dot u_2).
+\end{align*}
+A tangential derivative maps \(H^{1/2}\) to \(H^{-1/2}\), and smooth multipliers are bounded on both spaces. This proves \eqref{highest}.
+
+Choose a boundary coordinate patch on which \(\alpha u_1u_2\) has strict constant sign and let \(\chi\) be a nonzero smooth cutoff in this patch. In local coordinates \(y\), use normal velocities
+\[
+ f_\ell(y)=\ell^{-1}\chi(y)\cos(\ell y^1),\qquad \ell=1,2,\ldots .
+\]
+They are bounded in \(H^1\), tend to zero in \(L^2\), and hence tend to zero in \(H^{1/2}\). Pairing \eqref{highest} with \(f_\ell\) and integrating by parts yields
+\begin{align*}
+ \int_{\bd} f_\ell \dot G_{12}[f_\ell]\dS
+ &=\alpha\int_{\bd}u_1u_2|\tgrad f_\ell|^2\dS
+   +\alpha\int_{\bd} f_\ell\tgrad(u_1u_2)\cdot\tgrad f_\ell\dS+o(1)\\
+ &\longrightarrow\frac{\alpha}{2}
+      \int_{\bd}u_1u_2\chi^2|\tgrad y^1|^2\dS\ne0 .
+\end{align*}
+Indeed, \(\tgrad f_\ell=-\chi\sin(\ell y^1)\tgrad y^1+O(\ell^{-1})\) uniformly on the patch. The mixed term tends to zero by Cauchy--Schwarz, and the oscillatory part of \(\sin^2(\ell y^1)=(1-\cos(2\ell y^1))/2\) integrates to zero in the limit by the Riemann--Lebesgue lemma. On the other hand, \(\dot G_{12}[f_\ell]\) is bounded in \(H^{-1}\) since the principal term maps \(H^1\) to \(H^{-1}\) and the remainder in \eqref{highest} is bounded in \(H^{-1/2}\). In a finite-dimensional range of smooth functions this would imply boundedness in \(L^2\), contrary to the nonzero limit. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{simple}(1)]
+Fix the first index and exact multiplicity \(m_0\ge2\) of a cluster. At each coincidence consider the rank of the linear map from normal velocities to the traceless part of \(\dot B\). This rank is independent of the orthonormal frame. Separate the coincidence set according as the rank is at least two, zero, or one.
+
+If the rank is at least two, choose two linear functionals on the traceless matrices whose compositions with the derivative are independent. Applied to \(B-(\tr B)I/m_0\) they give the two equations in Lemma~\ref{avoid}. The Dirichlet and Neumann cases have already been covered by this rank condition.
+
+At rank zero every off-diagonal field in \eqref{density} is zero because the velocity \(f\) is arbitrary. By Lemma~\ref{highrank}, two pairings of \(G_{12}\) with fixed smooth densities on the reference boundary have independent derivatives. These two pairings vanish at every rank-zero coincidence in this neighborhood.
+
+At rank one choose the initial basis diagonalizing a nonzero traceless matrix in the image, with unequal first two diagonal entries. Thus \(G_{12}=0\) and \(G_{11}-G_{22}\) is not identically zero at the initial point. Fix a smooth test density \(\xi\) on the reference boundary with \(\langle G_{11}-G_{22},\xi\rangle\ne0\). At every nearby rank-one coincidence the two fields are linearly dependent. Indeed, pairing them with arbitrary normal velocities gives a map into \(\RR^2\) of rank at most one by \eqref{hadamard}. A nonzero linear functional annihilating its image gives a pointwise relation between the fields. Hence the boundary field
+\begin{equation}\label{determinant}
+ \langle G_{11}-G_{22},\xi\rangle G_{12}
+       -\langle G_{12},\xi\rangle(G_{11}-G_{22})
+\end{equation}
+vanishes. Its derivative at the initial point is
+\[
+ \langle G_{11}-G_{22},\xi\rangle\dot G_{12}
+       -\langle\dot G_{12},\xi\rangle(G_{11}-G_{22}).
+\]
+The first term has infinite rank and the second has rank at most one. We can again pair with two fixed smooth densities to obtain independent scalar derivatives. Indeed, two independent smooth functions can be separated by their two \(L^2\) pairings with a fixed positive smooth density.
+
+Lemma~\ref{avoid} applies separately to each of the three subsets. There are countably many choices of the first index and multiplicity. The complement of the union of their projected exceptional sets, including the Dirichlet exceptional set, is residual.
+\end{proof}
+
+\section{Motion of the eigenvalues and eigenfunctions}\label{dynamics}
+
+We return to a fixed metric and include smooth bounded Euclidean domains. We first describe the ordered eigenvalues and the derivatives of the normalized eigenfunctions. At a multiple level we choose an orthonormal eigenbasis, without requiring these choices to vary continuously in the parameter.
+
+\begin{proposition}\label{motion}
+Each ordered eigenvalue \(\lambda_k(\alpha)\) is continuous and strictly increasing, with range \((-\infty,\lambda_k^D)\). At a multiple eigenvalue, the slopes of the local real analytic branches are the eigenvalues of
+\begin{equation}\label{slopes}
+ \left(\int_{\partial M}u_i u_j\dS\right)_{i,j=1}^{m_0}
+\end{equation}
+in any \(L^2(M)\)-orthonormal basis of the eigenspace. If the Robin spectrum is simple for all real parameters, there is an analytic normalized eigenfunction \(u_k(\alpha)\) on the real line for each \(k\), and
+\begin{equation}\label{derivatives}
+\begin{aligned}
+ \lambda_k'(\alpha)&=\int_{\partial M}u_k(\alpha)^2\dS>0,\\
+ \int_M u_\ell(\alpha)\,\partial_\alpha u_k(\alpha)\dV
+ &=\frac{\int_{\partial M}u_\ell(\alpha)u_k(\alpha)\dS}
+         {\lambda_k(\alpha)-\lambda_\ell(\alpha)}\qquad (\ell\ne k).
+\end{aligned}
+\end{equation}
+
+At the positive end, if \(\lambda_k^D\) is simple with normalized eigenfunction \(\phi\), choose the sign of \(u_k(\alpha)\) by positive inner product with \(\phi\) for large \(\alpha\). Then
+\begin{equation}\label{pos}
+ u_k(\alpha)\longrightarrow\phi\ \text{in }H^1(M),\qquad
+ \lambda_k(\alpha)=\lambda_k^D-\frac{\int_{\partial M}|\dn\phi|^2\dS}
+                                  {\alpha}+o(\alpha^{-1}).
+\end{equation}
+At the negative end, for every fixed \(k\),
+\begin{equation}\label{neg}
+ \lambda_k(\alpha)=-\alpha^2+O_k(|\alpha|),\qquad
+ \int_K |u_k(\alpha)|^2\dV\longrightarrow0
+ \quad\text{for every compact }K\subset M^\circ .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The forms \eqref{forms} depend analytically on \(\alpha\) with fixed domain. The local spectral matrix and real analytic perturbation theory \cite[Chapter~VII]{Kato} give real analytic branches through each finite parameter, with eigenfunctions analytic in the form norm. Formula \eqref{matrixdiff} in the parameter direction gives \eqref{slopes}. The matrix is positive definite since a linear combination with zero trace also has zero normal derivative and hence vanishes identically. Thus all local branches are strictly increasing. Locally sorting them preserves strict increase, and a finite covering of any compact parameter interval proves the global assertion. In the simple case the normalized eigenfunctions can be continued along \(\RR\) by consistent signs. Differentiating the weak eigenvalue equation at a fixed test function \(v\) gives
+\begin{align*}
+ q_\alpha(\partial_\alpha u_k,v)+\int_{\partial M}u_kv\dS
+ =\lambda_k'(\alpha)\int_Mu_kv\dV+
+                   \lambda_k(\alpha)\int_M(\partial_\alpha u_k)v\dV .
+\end{align*}
+Testing with \(u_k,u_\ell\) gives \eqref{derivatives}, and normalization gives \(\int_Mu_k\partial_\alpha u_k\dV=0\).
+
+For \(\alpha>0\), Dirichlet test spaces give \(\lambda_k(\alpha)\le\lambda_k^D\). For \(1\le i\le k\) we have
+\[
+ \int_M|\nabla u_i|^2\dV+\alpha\int_{\partial M}u_i^2\dS
+           =\lambda_i(\alpha)\le\lambda_k^D .
+\]
+Along any sequence tending to \(+\infty\), take subsequences weakly convergent in \(H^1\) and strongly convergent in \(L^2\). The \(k\) limits are orthonormal and have zero boundary trace. For every linear combination of these limits, weak lower semicontinuity bounds its Dirichlet quotient by \(\lim_{\alpha\to+\infty}\lambda_k(\alpha)\). Dirichlet min--max proves equality with \(\lambda_k^D\). Testing with \(v\in H^1_0(M)\) removes the boundary term. Passing to the limit in the weak equation shows that the \(k\)-th limit is a normalized Dirichlet eigenfunction at \(\lambda_k^D\). Convergence of the gradient norms follows from
+\[
+ \lambda_k^D\le\liminf\|\nabla u_k\|_2^2
+       \le\limsup\|\nabla u_k\|_2^2\le\lambda_k^D .
+\]
+Thus the convergence is strong in \(H^1(M)\) along this subsequence. At a simple level, choosing positive inner product with \(\phi\) gives the same limit \(\phi\) on every convergent subsequence. This proves convergence of the whole family. Green's formula gives
+\begin{equation}\label{green}
+ (\lambda_k(\alpha)-\lambda_k^D)\int_M u_k\phi\dV
+ =\int_{\partial M} u_k\dn\phi\dS
+ =-\alpha^{-1}\int_{\partial M}(\dn u_k)(\dn\phi)\dS .
+\end{equation}
+For a smooth extension \(v\) of \(\dn\phi\) from the boundary,
+\[
+ \int_{\partial M}(\dn u_k)\dn\phi\dS
+  =\int_M(\langle\nabla u_k,\nabla v\rangle-\lambda_k(\alpha)u_kv)\dV
+  \longrightarrow\int_{\partial M}|\dn\phi|^2\dS .
+\]
+This proves \eqref{pos}.
+
+For \(\alpha<0\) take a smooth vector field equal to \(\nu\) on \(\partial M\) and of length at most one. The divergence theorem applied to this field times \(u^2\) gives
+\begin{equation}\label{trace}
+ \int_{\partial M}u^2\dS\le C\|u\|_2^2+2\|u\|_2\|\nabla u\|_2 .
+\end{equation}
+Consequently
+\[
+ q_\alpha(u,u)\ge(\|\nabla u\|_2-|\alpha|\|u\|_2)^2
+                    -(\alpha^2+C|\alpha|)\|u\|_2^2 .
+\]
+In a fixed boundary collar let \(r\) be inward distance and let \(\chi\) be a smooth cutoff equal to one near \(r=0\) and supported in the collar. For \(v\) in a fixed \(k\)-dimensional space of smooth boundary functions, use \(e^{\alpha r}\chi(r)v\) with \(v\) extended constantly along the normal segments. The volume density relative to \(\dd r\,\dd S\) is \(1+O(r)\). Since
+\[
+ \int_0^\infty e^{2\alpha r}\,\dd r=\frac1{2|\alpha|},\qquad
+ \int_0^\infty re^{2\alpha r}\,\dd r=\frac1{4\alpha^2},
+\]
+the squared \(L^2\) norm and the Robin form on these test functions are respectively
+\begin{align*}
+ &\left(\frac1{2|\alpha|}+O(|\alpha|^{-2})\right)
+                      \|v\|_{L^2(\partial M)}^2,\\
+ &\left(\frac{\alpha^2}{2|\alpha|}+\alpha+O_k(1)\right)
+                      \|v\|_{L^2(\partial M)}^2 .
+\end{align*}
+Indeed the tangential energy is bounded by \(C|\alpha|^{-1}\|v\|_{H^1(\partial M)}^2\), and the derivatives of \(\chi\) give exponentially small terms. Min--max yields the upper bound in \eqref{neg}. Finally, for any smooth cutoff \(\eta\) supported in the interior, testing with \(\eta^2u_k\) gives
+\[
+ \int_M|\nabla(\eta u_k)|^2\dV-\lambda_k(\alpha)
+                   \int_M\eta^2u_k^2\dV
+      =\int_M|\nabla\eta|^2u_k^2\dV\le\|\nabla\eta\|_\infty^2 .
+\]
+Taking \(\eta=1\) on \(K\) proves the concentration assertion.
+\end{proof}
+
+For metrics in Theorem~\ref{simple}, any continuous choice of a Robin eigenvalue on a connected interval has constant index, by local simplicity. Thus no such branch approaches a finite level at the negative end. Nevertheless every fixed real energy is attained by infinitely many indices there. Indeed, for \(\lambda_k^D\) above the given energy there is exactly one parameter, and these parameters tend to \(-\infty\) as \(k\to\infty\) by monotonicity and compactness of the resolvent at every fixed parameter.
+
+\begin{proof}[Proof of Theorem~\ref{limits}]
+Near any finite parameter, a continuous eigenvalue choice is a selection from finitely many analytic functions. Two of these functions either coincide identically or meet at isolated points. After shrinking the interval the choice is therefore piecewise analytic and strictly increasing. In particular it is locally absolutely continuous. At almost every parameter, for a suitable normalized eigenfunction \(u\), \eqref{slopes} gives
+\begin{equation}\label{select}
+ \lambda'(\alpha)=\int_{\partial M}u^2\dS,\qquad
+ \|\nabla u\|_2^2+\alpha\lambda'(\alpha)=\lambda(\alpha).
+\end{equation}
+
+For the positive end we first rule out escape through infinitely many ordered indices. By \eqref{select}, for positive \(\alpha\),
+\[
+ \frac{\dd}{\dd\alpha}\frac{\lambda(\alpha)}{\alpha}
+       =-\frac{\|\nabla u\|_2^2}{\alpha^2}\le0 .
+\]
+Thus \(\lambda(\alpha)\le C\alpha\) for large \(\alpha\). With \(H=\tr_{\partial M}\mathrm{II}\) as above, Reilly's formula \cite{Reilly} and the boundary condition give
+\begin{align*}
+ \|\nabla^2u\|_2^2
+ &=\lambda(\alpha)^2-\int_M\operatorname{Ric}(\nabla u,\nabla u)\dV\\
+ &\quad-\int_{\partial M}\bigl(H(\dn u)^2
+      +2(\dn u)\Delta_{\partial M}u
+      +\mathrm{II}(\tgrad u,\tgrad u)\bigr)\dS,\\
+ \int_{\partial M}2(\dn u)\Delta_{\partial M}u\dS
+ &=2\alpha\int_{\partial M}|\tgrad u|^2\dS\ge0 .
+\end{align*}
+The divergence estimate \eqref{trace} applied to the length of the gradient gives
+\[
+ \int_{\partial M}|\nabla u|^2\dS
+  \le C\|\nabla u\|_2^2+2\|\nabla u\|_2\|\nabla^2u\|_2 .
+\]
+Since \(\|\nabla u\|_2^2\le\lambda(\alpha)\), we obtain
+\begin{align*}
+ \|\nabla^2u\|_2^2
+ &\le\lambda(\alpha)^2+C\lambda(\alpha)
+               +C\sqrt{\lambda(\alpha)}\,\|\nabla^2u\|_2\\
+ &\le\lambda(\alpha)^2+C'\lambda(\alpha)+\tfrac12\|\nabla^2u\|_2^2,\\
+ \alpha^2\lambda'(\alpha)
+ &=\int_{\partial M}|\dn u|^2\dS\\
+ &\le C\lambda(\alpha)+C\sqrt{\lambda(\alpha)}
+                    \bigl(\lambda(\alpha)+\sqrt{\lambda(\alpha)}\bigr)\\
+ &\le C'\lambda(\alpha)\bigl(1+\sqrt{\lambda(\alpha)}\bigr).
+\end{align*}
+As \(\lambda(\alpha)>0\) for \(\alpha>0\), this yields
+\[
+ 0<\frac{\lambda'(\alpha)}{\lambda(\alpha)}
+ \le\frac{C(1+\sqrt{\lambda(\alpha)})}{\alpha^2}
+ \le C'\alpha^{-3/2}
+\]
+almost everywhere for large \(\alpha\). Fix a sufficiently large \(A>0\). Local absolute continuity gives
+\[
+ \log\frac{\lambda(\alpha)}{\lambda(A)}
+ \le C'\int_A^\alpha t^{-3/2}\,\dd t\le\frac{2C'}{\sqrt A}
+ \qquad(\alpha\ge A).
+\]
+Thus \(\lambda\) is bounded above and has a finite limit by monotonicity. Since \(\lambda_k(\alpha)\ge\lambda_k(A)\) for \(\alpha\ge A\) and \(\lambda_k(A)\to\infty\), only finitely many indices can occur. Some index occurs along a sequence tending to \(+\infty\), so Proposition~\ref{motion} identifies the limit as a Dirichlet eigenvalue.
+
+At the negative end, monotonicity gives a finite limit or divergence to \(-\infty\). If the limit is finite and outside the Dirichlet spectrum, choose a closed interval about it disjoint from that spectrum. For all sufficiently negative \(\alpha\), solve
+\[
+ (-\Delta-\lambda(\alpha))w=u,\qquad w|_{\partial M}=0 .
+\]
+The Dirichlet resolvent and elliptic regularity give \(\|\dn w\|_{L^2(\partial M)}\le C\|w\|_{H^2(M)}\le C'\). By Green's formula and \eqref{select},
+\[
+ 1=\left|\int_Mu(-\Delta-\lambda(\alpha))w\dV\right|
+  =\left|\int_{\partial M}u\dn w\dS\right|
+  \le C'\sqrt{\lambda'(\alpha)} .
+\]
+Hence \(\lambda(A)-\lambda(t)\ge (A-t)/(C')^2\) for fixed sufficiently negative \(A\) and all \(t<A\), contradicting a finite limit.
+
+Finally, suppose that the limit is finite. At a fixed parameter on the half-line we have \(\lambda_k>\lambda\) for all sufficiently large \(k\). For each such \(k\), \eqref{neg} gives \(\lambda_{k+1}<\lambda\) far enough to the left. On the interval between these two parameters, the sets \(\{\lambda_k\ge\lambda\}\) and \(\{\lambda_{k+1}\le\lambda\}\) are closed and cover the interval because \(\lambda\) is an eigenvalue. They therefore intersect, giving \eqref{truecross}. If \(b\) is the fixed right endpoint and \(A<b\), then \(\lambda_k(A)>\lambda(b)\) for all large \(k\). No coincidence with the chosen branch can then occur in \([A,b]\), so \(\alpha_k\to-\infty\).
+\end{proof}
+
+\subsection*{An example with a finite return}
+On a Euclidean ball the second eigenvalue in the radial subspace tends to \(\lambda_1^D\) as \(\alpha\to-\infty\), cf.~\cite[Section~4.4]{BFK}. Indeed, the boundary trace of a radial function is constant. Every two-dimensional radial test space therefore contains a nonzero Dirichlet test function. This gives the lower bound \(\lambda_1^D\). For the upper bound take the span of \(1\) and the normalized first Dirichlet eigenfunction \(\phi\), which is radial by simplicity and positivity. For \(\alpha<0\),
+\begin{align*}
+ &q_\alpha(a\phi+b,a\phi+b)-\lambda_1^D\|a\phi+b\|_2^2\\
+ &\quad=\alpha|\partial M|b^2
+          -2ab\lambda_1^D\int_M\phi\dV-b^2\lambda_1^D|M|\\
+ &\quad\le\frac{a^2(\lambda_1^D)^2}{|\alpha|\,|\partial M|}
+                      \left(\int_M\phi\dV\right)^2
+      \le\frac{C}{|\alpha|}\|a\phi+b\|_2^2 .
+\end{align*}
+The last inequality uses linear independence in this fixed space. Min--max proves the limit. Rotational averaging of test functions shows that radial eigenfunctions also solve the full problem. Each radial eigenvalue is simple in the radial subspace by Cauchy uniqueness, since its trace is a single constant. The second radial branch is thus analytic and meets every sufficiently high consecutive pair in the full spectrum by Theorem~\ref{limits}. By Theorem~\ref{simple}(1), arbitrarily small smooth perturbations of the ball can eliminate all multiplicities simultaneously.
+
+\section{The small gaps and the motion of spectral projections}
+\label{projection}
+
+We prove Theorem~\ref{small}. Let \(\mu\) and \(\phi\) be as in that theorem. First, for each fixed \(k\), \eqref{neg} implies
+\begin{equation}\label{mass}
+ \lim_{\alpha\to-\infty}\|P_k(\alpha)\phi\|_2^2=0 .
+\end{equation}
+Indeed each of the first \(k\) normalized eigenfunctions tends weakly to zero in \(L^2(M)\), by testing first on compact subsets of the interior and then using density. At each fixed \(\alpha\), completeness gives \(\|P_k(\alpha)\phi\|_2^2\uparrow1\) as \(k\to\infty\). The convergence is uniform on compact parameter intervals by Dini's theorem since the projections are continuous. This proves existence in \eqref{half}. It also proves that all parameters in \eqref{window} tend uniformly to \(-\infty\) as \(k\to\infty\).
+
+\subsection*{An approximate eigenfunction satisfying the boundary condition}
+To apply Parseval's identity to the Robin operator, we need an approximate eigenfunction in its operator domain. We use the expansion of \cite[Section~3]{CCH} with the sign convention of \eqref{robin} and add one term to enforce the boundary condition exactly. Write \(\phi_0=\phi\). For \(j\ge1\) the coefficients are determined by
+\begin{equation}\label{rec}
+\begin{aligned}
+ a_j&=-\int_{\partial M}(\dn\phi_{j-1})(\dn\phi)\dS,\qquad
+ \int_M\phi_j\phi\dV=0,\\
+ (-\Delta-\mu)\phi_j&=\sum_{\ell=1}^j a_\ell\phi_{j-\ell},\qquad
+ \phi_j|_{\partial M}=-\dn\phi_{j-1}.
+\end{aligned}
+\end{equation}
+In fact, the inner product of the sum with \(\phi\) is \(a_j\). By Green's formula the inner product of the left side with \(\phi\) is \(\int_{\partial M}\phi_j\dn\phi\dS=a_j\). This is the Fredholm compatibility condition for the given trace. Simplicity of \(\mu\) and the last condition give uniqueness, and elliptic regularity gives smoothness.
+
+For \(N\ge1\), choose a smooth \(w_N\) with boundary value \(-\dn\phi_N\) and normal derivative zero, using constant normal extension near the boundary. The approximate eigenpair is
+\begin{equation}\label{approx}
+ \mu_N(\alpha)=\mu+\sum_{j=1}^N a_j\alpha^{-j},\qquad
+ \Phi_N(\alpha)=\sum_{j=0}^N\alpha^{-j}\phi_j+\alpha^{-N-1}w_N .
+\end{equation}
+On \(\partial M\),
+\begin{align*}
+ (\dn+\alpha)\Phi_N(\alpha)
+ &=\alpha\phi+\sum_{j=0}^{N-1}\alpha^{-j}
+       (\dn\phi_j+\phi_{j+1})+
+       \alpha^{-N}(\dn\phi_N+w_N)+\alpha^{-N-1}\dn w_N=0.
+\end{align*}
+In the interior, cancellation of the terms through order \(N\) gives
+\begin{align*}
+ (-\Delta-\mu_N(\alpha))\Phi_N(\alpha)
+ &=-\!\!\sum_{\substack{1\le\ell\le N,\ 0\le j\le N\\ \ell+j>N}}
+              a_\ell\alpha^{-\ell-j}\phi_j
+      +\alpha^{-N-1}(-\Delta-\mu_N(\alpha))w_N .
+\end{align*}
+In particular, for \(\alpha\le-1\),
+\begin{equation}\label{approxerr}
+ \|\Phi_N(\alpha)-\phi\|_2\le C_N|\alpha|^{-1},\qquad
+ \|(-\Delta-\mu_N(\alpha))\Phi_N(\alpha)\|_2
+                                      \le C_N|\alpha|^{-N-1}.
+\end{equation}
+
+\subsection*{Two prescribed indices}
+Fix \(\varepsilon\in(0,1/2)\) and use only parameters in \eqref{window}. Both \(P_k(\alpha)\phi\) and \((I-P_k(\alpha))\phi\) have norm at least \(\sqrt\varepsilon\). For each fixed \(N\), the first bound in \eqref{approxerr} is less than \(\sqrt\varepsilon/2\) throughout the window for large \(k\). Contractivity of both projections gives
+\[
+ \|P_k(\alpha)\Phi_N(\alpha)\|_2\ge\sqrt{\varepsilon}/2,\qquad
+ \|(I-P_k(\alpha))\Phi_N(\alpha)\|_2\ge\sqrt{\varepsilon}/2.
+\]
+Since \(\Phi_N(\alpha)\) satisfies the exact Robin condition, Parseval's identity gives
+\begin{equation}\label{parseval}
+ \sum_{\ell\ge1}(\lambda_\ell(\alpha)-\mu_N(\alpha))^2
+       \left|\int_M\Phi_N(\alpha)u_\ell(\alpha)\dV\right|^2
+              \le C_N^2|\alpha|^{-2N-2}.
+\end{equation}
+If \(\lambda_k(\alpha)<\mu_N(\alpha)\), the first \(k\) terms are at least \((\varepsilon/4)(\mu_N(\alpha)-\lambda_k(\alpha))^2\). If \(\lambda_{k+1}(\alpha)>\mu_N(\alpha)\), the remaining terms are at least \((\varepsilon/4)(\lambda_{k+1}(\alpha)-\mu_N(\alpha))^2\). Together with the ordering this proves
+\begin{equation}\label{twosided}
+ \mu_N(\alpha)-\frac{2C_N}{\sqrt{\varepsilon}|\alpha|^{N+1}}
+ \le\lambda_k(\alpha)<\lambda_{k+1}(\alpha)
+ \le\mu_N(\alpha)+\frac{2C_N}{\sqrt{\varepsilon}|\alpha|^{N+1}} .
+\end{equation}
+Thus both expansions hold on the whole set \eqref{window} for the same parameters at every order. The first coefficient in \eqref{rec} gives \eqref{leading}.
+
+\subsection*{Parameter scale}
+For fixed \(\Lambda\) outside the Dirichlet spectrum let \(\DtN_\Lambda\) send boundary values of solutions of \(-\Delta u=\Lambda u\) to their outward normal derivatives. Its ordered eigenvalues satisfy
+\begin{equation}\label{weyl}
+ \sigma_j(\Lambda)\sim 2\pi
+       \left(\frac{j}{\omega_{d-1}|\partial M|}\right)^{1/(d-1)} .
+\end{equation}
+Indeed, on a smooth boundary this is an elliptic self-adjoint pseudodifferential operator of order one with principal symbol \(|\xi|_{g_{\partial M}}\), so the usual Weyl law applies \cite[Sections~1 and~4]{GKLP}.
+
+At energy \(\Lambda\), the Robin condition is precisely the Dirichlet-to-Neumann eigenvalue problem with eigenvalue \(-\alpha\). The trace is an isomorphism of the two eigenspaces by uniqueness of the Dirichlet problem. By Proposition~\ref{motion}, exactly the indices \(k>\#\{i:\lambda_i^D\le\Lambda\}\) attain \(\Lambda\). The corresponding parameters strictly decrease with \(k\) by simplicity. Hence
+\begin{equation}\label{inverse}
+ \lambda_k(\alpha)=\Lambda
+ \quad\Longleftrightarrow\quad
+ -\alpha=\sigma_{k-\#\{i:\lambda_i^D\le\Lambda\}}(\Lambda)
+ \quad\text{for these indices}.
+\end{equation}
+Choose two fixed non-Dirichlet energies on opposite sides of \(\mu\). By \eqref{twosided} they bracket \(\lambda_k(\alpha)\) uniformly on \eqref{window} for large \(k\). Write these energies as \(\Lambda_-<\mu<\Lambda_+\) and let \(n_\pm=\#\{i:\lambda_i^D\le\Lambda_\pm\}\). Since \(\lambda_k\) is increasing, \eqref{inverse} gives
+\[
+ \sigma_{k-n_+}(\Lambda_+)\le -\alpha\le \sigma_{k-n_-}(\Lambda_-).
+\]
+Both bounds have the same leading term by \eqref{weyl}, since \(n_\pm\) are fixed. This proves \eqref{location} uniformly on \eqref{window}. For a prescribed exponent \(N\ge1\), use \eqref{twosided} at order \(m=N(d-1)\). Then \(|\alpha|^{-m-1}=O(k^{-N-1/(d-1)})\), which gives \eqref{gap}.
+
+\subsection*{Width of the transition}
+Choose a closed interval about \(\mu\) containing no other Dirichlet eigenvalue. For a normalized Robin eigenfunction \(u\) of energy \(\lambda\) in this interval, one has
+\begin{equation}\label{comp}
+ 1-\left|\int_M u\phi\dV\right|^2\le C\int_{\partial M}u^2\dS .
+\end{equation}
+Indeed, for any \(v\perp\phi\) of unit \(L^2\) norm the Dirichlet problem
+\[
+ (-\Delta-\lambda)w=v,\qquad w|_{\partial M}=0,\qquad w\perp\phi
+\]
+has a unique solution on the orthogonal complement. Spectral separation there gives a uniform \(L^2\) bound on \(w\), hence \(\|\dn w\|_{L^2(\partial M)}\le C\|w\|_{H^2(M)}\le C'\). Green's formula gives
+\[
+ \left|\int_M uv\dV\right|
+       =\left|\int_{\partial M}u\dn w\dS\right|
+       \le C'\|u\|_{L^2(\partial M)} .
+\]
+Taking the supremum and squaring proves \eqref{comp}.
+
+Let \(a<b\) be any two parameters in \eqref{window}. We only use \eqref{twosided} at \(a\) and \(b\). By monotonicity both eigenvalues stay in the chosen energy interval throughout \([a,b]\) for large \(k\), even if some intermediate parameters lie outside the window. Bessel's inequality and \eqref{derivatives} imply
+\begin{align*}
+ C(\lambda_k'(\alpha)+\lambda_{k+1}'(\alpha))
+ &\ge 2-\left|\int_M u_k(\alpha)\phi\dV\right|^2
+        -\left|\int_M u_{k+1}(\alpha)\phi\dV\right|^2\ge1 .
+\end{align*}
+For each fixed \(N\), \(|\mu_N'(\alpha)|\le C_N|\alpha|^{-2}\). Thus on \([a,b]\), for all sufficiently large \(k\),
+\[
+ \frac{\dd}{\dd\alpha}
+ \bigl(\lambda_k(\alpha)+\lambda_{k+1}(\alpha)-2\mu_N(\alpha)\bigr)
+ \ge\frac1{2C}.
+\]
+Integration and \eqref{twosided} at both endpoints give
+\[
+ b-a\le C_{\varepsilon,N}\bigl(|a|^{-N-1}+|b|^{-N-1}\bigr)
+               \le C'_{\varepsilon,N}k^{-(N+1)/(d-1)} .
+\]
+Since \(N\) is arbitrary, the diameter estimate follows. This argument does not require monotonicity of the mass of the projection. It completes the proof of Theorem~\ref{small}.
+
+\begin{corollary}\label{rapid}
+Under the hypotheses of Theorem~\ref{small}, for every \(N\ge1\) and all sufficiently large \(k\),
+\[
+ \sup_{\alpha<0}\|\partial_\alpha P_k(\alpha)\|_{L^2\to L^2}
+                           \ge c_N k^N .
+\]
+\end{corollary}
+\begin{proof}
+Write \(p(\alpha)=\langle P_k(\alpha)\phi,\phi\rangle\). For large \(k\) we have \(p(0)>3/4\). By continuity and \eqref{mass}, choose \(b<0\) with \(p(b)=3/4\), then \(a<b\) with \(p(a)=1/4\). Both parameters belong to \eqref{window} for \(\varepsilon=1/4\). The mean value theorem gives \(c\in(a,b)\) with
+\[
+ \|\partial_\alpha P_k(c)\|_{L^2\to L^2}\ge |p'(c)|
+ =\frac{1}{2(b-a)}\ge c_N k^N .
+\]
+\end{proof}
+
+\begin{corollary}\label{nonsimple}
+For an arbitrary smooth metric and a simple Dirichlet eigenvalue \(\mu\), there are parameters \(\alpha_k<0\) for all sufficiently large \(k\) satisfying \eqref{location} and, for every \(N\ge1\),
+\[
+ \max_{i=k,k+1}|\lambda_i(\alpha_k)-\mu_N(\alpha_k)|
+                      \le C_N|\alpha_k|^{-N-1}.
+\]
+In particular \(0\le\lambda_{k+1}(\alpha_k)-\lambda_k(\alpha_k) \le C_N k^{-N}\) for every \(N\). This applies on every \(M\) to the first Dirichlet eigenvalue, which is simple by connectedness.
+\end{corollary}
+\begin{proof}
+If the \(k\)-th level is multiple, allow all projections \(P_k\) containing the eigenspaces below that level and completed to rank \(k\) by a subspace of that eigenspace. The possible values of \(\|P_k\phi\|_2^2\) form a closed interval, since the Grassmannian of subspaces of a fixed dimension is compact and connected.
+
+For fixed \(k\) these intervals have closed graph. Indeed, near a parameter in question choose a spectral gap just above the entire cluster containing the \(k\)-th eigenvalue. The spectral space below the gap has a continuous finite orthonormal frame. In that frame a sequence of allowed projections has a convergent subsequence whenever the parameters approach the given one. The limit still contains all modes strictly below the limiting \(k\)-th eigenvalue, by continuity of the projection onto these lower clusters, and its range lies below the chosen gap. It is therefore allowed.
+
+For fixed \(k\) all the masses tend to zero at the negative end by the cutoff estimate in Proposition~\ref{motion}. For \(k\to\infty\) they tend to one uniformly on compact parameter intervals. Indeed, at each parameter choose a projection onto finitely many complete clusters capturing mass greater than \(1-\varepsilon\). It retains this property nearby. A finite subcover gives a common bound on the ranks, and every allowed projection of larger rank contains the corresponding ranges.
+
+In particular, at \(\alpha=0\) all allowed masses exceed \(1/2\) for large \(k\), and the same holds near zero. For such \(k\) some negative parameter admits mass \(1/2\). Otherwise the parameters with all masses below \(1/2\) and those with all masses above \(1/2\) would separate the negative half-line into two nonempty open sets, by the closed graph property and compactness of \([0,1]\). Choose an eigenbasis adapted to such a projection. Then \eqref{parseval} gives \eqref{twosided} with the middle inequality nonstrict. Formula \eqref{inverse} remains valid with repetitions, since the trace preserves multiplicities and the parameters are nonincreasing in \(k\). The same two fixed energies give \eqref{location} and the conclusion.
+\end{proof}
+
+\begin{proposition}\label{trueasymp}
+If a continuous Robin eigenvalue branch has a finite simple Dirichlet limit \(\mu\) at \(-\infty\), then for every \(N\ge1\)
+\[
+ \lambda(\alpha)=\mu_N(\alpha)+O_N(|\alpha|^{-N-1})
+ \qquad (\alpha\to-\infty).
+\]
+In particular the exact coincidences in \eqref{truecross} have this expansion and satisfy \eqref{location}.
+\end{proposition}
+\begin{proof}
+Fix \(N\). For a normalized eigenfunction on this branch, testing the residual in \eqref{approxerr} gives
+\[
+ |\lambda(\alpha)-\mu_N(\alpha)|\,
+       |\langle u,\Phi_N(\alpha)\rangle|
+ \le C_N|\alpha|^{-N-1}.
+\]
+Whenever \(|\lambda(\alpha)-\mu_N(\alpha)|>4C_N|\alpha|^{-N-1}\) and \(\alpha\) is sufficiently negative, it follows that \(|\langle u,\phi\rangle|\le 1/2\). By \eqref{comp} and \eqref{select}, \(\lambda'(\alpha)\ge c>0\) almost everywhere on this open set. Both curves \(\mu_N(\alpha)\pm4C_N|\alpha|^{-N-1}\) have derivatives tending to zero. On a sufficiently negative half-line the difference between the branch and either curve therefore has derivative at least \(c/2\) almost everywhere on that open set.
+
+If the branch lies below the lower curve at one point, it stays below it to the left by integration on the component of the strict inequality. This contradicts their common finite limit. If the branch lies above the upper curve at one point, it stays above it up to the fixed right endpoint of the half-line. Indeed, if the component ended earlier, integration would give a strictly positive difference at its endpoint, contrary to continuity. At the fixed right endpoint the difference is at least \(c/2\) times the distance from the starting point. Such points cannot occur arbitrarily far to the left. This proves the expansion. The bracketing argument after \eqref{inverse} applies at the coincidences in \eqref{truecross}.
+\end{proof}
+
+\section{Individual branches at a Dirichlet eigenvalue}\label{inversebranches}
+
+In this section suppose the simultaneous simplicity in Theorem~\ref{simple} holds. At \(\Lambda=0\) the resulting simplicity of the Steklov spectrum is related to the generic fixed-frequency result of Wang \cite{Wang}. In fact \eqref{inverse} yields simplicity at every non-Dirichlet frequency at once.
+
+\begin{proposition}\label{pole}
+For every \(k\ge1\) the inverse function \(\lambda_k^{-1}\) is real analytic on \((-\infty,\lambda_k^D)\). For every non-Dirichlet \(\Lambda\),
+\begin{equation}\label{list}
+ \spec(\DtN_\Lambda)
+    =\bigl\{-\lambda_k^{-1}(\Lambda):\lambda_k^D>\Lambda\bigr\}.
+\end{equation}
+The list on the right is strictly increasing in \(k\). As \(\Lambda\uparrow\lambda_j^D\), one branch tends to \(-\infty\). As \(\Lambda\downarrow\lambda_j^D\) from above, every continuous eigenvalue branch on a sufficiently short right-hand interval has a finite limit and extends real analytically through \(\lambda_j^D\) as an inverse Robin curve.
+\end{proposition}
+
+\begin{proof}
+The inverse is real analytic by \eqref{derivatives} and Proposition~\ref{motion}. The list and its ordering follow from \eqref{inverse}. For \(\Lambda<\lambda_j^D\) sufficiently close to \(\lambda_j^D\), the first index in \eqref{list} is \(j\). Since \(\lambda_j\) increases to \(\lambda_j^D\), its inverse tends to \(+\infty\), and the corresponding Dirichlet-to-Neumann eigenvalue tends to \(-\infty\). For every \(k>j\), simplicity of the Dirichlet spectrum gives \(\lambda_j^D<\lambda_k^D\), so \(-\lambda_k^{-1}\) is analytic at \(\lambda_j^D\). To check that the latter inverses exhaust the possible right-hand branches, let \(\sigma(\Lambda)\) be any continuous eigenvalue choice on \((\lambda_j^D,\lambda_{j+1}^D)\), or on a subinterval with the same left endpoint. If \(\lambda_k(-\sigma(\Lambda_0))=\Lambda_0\), then \(k>j\) and
+\[
+ \lambda_{k-1}(-\sigma(\Lambda_0))<\Lambda_0
+          <\lambda_{k+1}(-\sigma(\Lambda_0)).
+\]
+Both inequalities persist for \(\Lambda\) near \(\Lambda_0\). By \eqref{list} the energy \(\Lambda\) must therefore equal \(\lambda_k(-\sigma(\Lambda))\) there. Thus the index is locally constant and hence constant on the interval. The same argument applies on the left, omitting the lower inequality when \(k=1\).
+\end{proof}
+
+There are two distinctions relevant to earlier statements. First, the last clause of Bucur, Freitas and Kennedy \cite[Proposition~4.9(b), p.~91]{BFK} identifies accumulation at a Dirichlet level with convergence of one analytic Robin branch. On the domains in Theorem~\ref{simple}(1) every real number is attained along a sequence of indices tending to infinity, but no single continuous Robin branch has a finite limit at \(-\infty\).
+
+Second, for the smooth Euclidean domains in Theorem~\ref{simple}(1), Proposition~\ref{pole} rules out the right-hand divergence to \(+\infty\) asserted in Grebenkov, Levitin and Polterovich \cite[Theorem~4.2, pp.~17--18]{GLP}. We refer specifically to version~1 of that preprint. The proof on p.~22 appeals to \cite[Theorem~4.1]{GLP} for the count of divergent curves. The left-hand limit of the lowest ordered eigenvalues in that theorem does not determine the number of individual curves escaping upwards on the right. At a simple Dirichlet level the branch with index \(j\) ends on the left, and the first branch on the right has index \(j+1\). A pole of the operator does not force a single eigenvalue curve to diverge on the side where the spectrum is unbounded above.
+
+There is also a direct check independent of the exceptional variations in Section~\ref{domains}. For positive energies and \(\alpha<-\|H\|_\infty\) the maximum argument following \eqref{cross} already gives rank two. Lemma~\ref{avoid} therefore gives generic simplicity in this region alone. A continuous branch diverging to \(+\infty\) from the right of a Dirichlet level would lie in this region for all sufficiently close energies, with one fixed Robin index. This contradicts \eqref{neg}.
+
+We finish by distinguishing motion at fixed energy from the transition in Theorem~\ref{small}. The following fact does not require simplicity.
+
+\begin{proposition}\label{fixedenergy}
+Let \(\alpha_\ell\to-\infty\) and suppose \(u_\ell\) are normalized Robin eigenfunctions at one fixed real energy \(\Lambda\). Then \(u_\ell\rightharpoonup0\) in \(L^2(M)\) and \(u_\ell\to0\) smoothly on compact subsets of the interior, even if \(\Lambda\) is a Dirichlet eigenvalue.
+\end{proposition}
+\begin{proof}
+Take any weakly converging subsequence with limit \(u\). For every smooth boundary function \(f\), choose a smooth extension \(v\) with \(\dn v=0\). Green's formula gives
+\begin{equation}\label{testnormal}
+ \int_{\partial M} f\dn u_\ell\dS
+    =\int_M u_\ell(-\Delta-\Lambda)v\dV,\qquad
+ \int_{\partial M} f u_\ell\dS
+    =-\alpha_\ell^{-1}\int_Mu_\ell(-\Delta-\Lambda)v\dV\longrightarrow0 .
+\end{equation}
+For each Dirichlet eigenfunction \(\phi_j\),
+\[
+ (\Lambda-\lambda_j^D)\int_M u_\ell\phi_j\dV
+      =\int_{\partial M}u_\ell\dn\phi_j\dS\longrightarrow0 .
+\]
+Consequently \(u=0\) unless \(\Lambda\) is a Dirichlet eigenvalue, in which case \(u\) belongs to its smooth Dirichlet eigenspace. In that case Green's formula at the common energy gives
+\[
+ \int_{\partial M}u_\ell\dn u\dS=0,\qquad
+ \int_{\partial M}(\dn u_\ell)(\dn u)\dS=0 .
+\]
+Taking \(f=\dn u\) in \eqref{testnormal} and passing to the limit gives \(\int_{\partial M}|\dn u|^2\dS=0\). Cauchy uniqueness gives \(u=0\) again. Since the sequence is bounded in \(L^2(M)\), uniqueness of the weak subsequential limit gives weak convergence of the full sequence. On each compact subset of the interior, elliptic estimates at the fixed energy give precompactness in every \(C^r\) norm. Every such limit agrees with the weak limit, proving the asserted smooth convergence.
+\end{proof}
+
+\section*{Lean verification}
+The accompanying \href{https://github.com/kridomss/lean-playground/tree/main/yau-robin-spectrum}{Lean files} verify selected deductions in Sections~\ref{families}--\ref{inversebranches}. These include the coincidence argument for a finite return, the estimates for two consecutive indices from the spectral expansion of a quasimode, and the finite right limit of an inverse branch. The formal proofs take the geometric and analytic inputs as hypotheses. In particular, they do not construct the Robin operator or verify the domain perturbation estimates, elliptic regularity or the Weyl law. The Lean index \(k\) starts at zero and corresponds to the \((k+1)\)-st eigenvalue and the projection of rank \(k+1\) in the notation of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aronszajn}
+N. Aronszajn,
+\emph{A unique continuation theorem for solutions of elliptic partial
+differential equations or inequalities of second order},
+J. Math. Pures Appl. (9) \textbf{36} (1957), 235--249.
+
+\bibitem{BW}
+C. Bandle and A. Wagner,
+\emph{Second domain variation for problems with Robin boundary conditions},
+J. Optim. Theory Appl. \textbf{167} (2015), \href{https://doi.org/10.1007/s10957-015-0801-1}{430--463}.
+
+\bibitem{BKL}
+S. B\"ogli, J.~B. Kennedy and R. Lang,
+\emph{On the eigenvalues of the Robin Laplacian with a complex parameter},
+Anal. Math. Phys. \textbf{12} (2022), \href{https://doi.org/10.1007/s13324-022-00646-0}{Paper No.~39}.
+Preprint \href{https://arxiv.org/abs/1908.06041v2}{arXiv:1908.06041v2}.
+
+\bibitem{BFK}
+D. Bucur, P. Freitas and J. Kennedy,
+\emph{The Robin problem}, in \emph{Shape Optimization and Spectral Theory},
+De Gruyter Open, Warsaw, 2017, 78--119.
+
+\bibitem{CCH}
+F. Cakoni, N. Chaulet and H. Haddar,
+\emph{On the asymptotics of a Robin eigenvalue problem},
+C. R. Math. Acad. Sci. Paris \textbf{351} (2013), \href{https://doi.org/10.1016/j.crma.2013.07.022}{517--521}.
+
+\bibitem{GKLP}
+A. Girouard, M. Karpukhin, M. Levitin and I. Polterovich,
+\emph{The Dirichlet-to-Neumann map, the boundary Laplacian, and
+H\"ormander's rediscovered manuscript},
+J. Spectr. Theory \textbf{12} (2022), \href{https://doi.org/10.4171/JST/399}{195--225}.
+
+\bibitem{GLP}
+D.~S. Grebenkov, M. Levitin and I. Polterovich,
+\emph{Spectral properties of the Dirichlet-to-Neumann map for the
+Helmholtz equation},
+\href{https://arxiv.org/abs/2604.11526v1}{arXiv:2604.11526v1}, 13 April 2026.
+
+\bibitem{GK}
+J. Greilhuber and W. Kepplinger,
+\emph{On Arnold's transversality conjecture for the Laplace--Beltrami
+operator}, \href{https://arxiv.org/abs/2312.16939v4}{arXiv:2312.16939v4},
+25 May 2026.
+
+\bibitem{Kato}
+T. Kato, \emph{Perturbation Theory for Linear Operators},
+reprint of the 1980 edition, Classics in Mathematics, Springer, Berlin, 1995.
+
+\bibitem{Reilly}
+R.~C. Reilly,
+\emph{Applications of the Hessian operator in a Riemannian manifold},
+Indiana Univ. Math. J. \textbf{26} (1977), 459--472.
+
+\bibitem{Teytel}
+M. Teytel, \emph{How rare are multiple eigenvalues?},
+Comm. Pure Appl. Math. \textbf{52} (1999), 917--934.
+
+\bibitem{Wang}
+L. Wang, \emph{Generic properties of Steklov eigenfunctions},
+Trans. Amer. Math. Soc. \textbf{375} (2022), 8241--8255.
+
+\bibitem{Yau}
+S.-T. Yau, \href{https://intlpress.com/site/pub/files/_fulltext/journals/iccm/2019/0007/0002/ICCM-2019-0007-0002-a010.pdf}{\emph{Problem 2019005 (Differential Geometry)}},
+in \emph{Open Problems}, compiled by K. Liu and H. Xu,
+Notices of the ICCM \textbf{7} (2019), no.~2, 72--73, at p.~73.
+
+\end{thebibliography}
+\end{document}

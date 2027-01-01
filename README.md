@@ -14,6 +14,7 @@ The [shared proof library](shared/README.md) collects frequently reused analysis
 | [`real-k-polystability/`](real-k-polystability/) | `RealK` | Selected Lean 4 proofs and SymPy checks for *Real K-Polystability and Constant Scalar Curvature* (46 audited theorems). | [README](real-k-polystability/README.md) · [Paper (PDF)](real-k-polystability/paper/main.pdf) · [Lean guide](real-k-polystability/lean/README.md) · [Axioms](real-k-polystability/lean/axioms.txt) |
 | [`yau-spectral-gaps/`](yau-spectral-gaps/) | `YauSpectral` | Conditional proofs of spectral gap growth, eigenvalue insertion and one-sided curvature criteria for scalar curvature potentials, motivated by Yau's Problem 2016007. Geometry and PDE estimates are explicit hypotheses (56 audited theorems). | [README](yau-spectral-gaps/README.md) · [Lean guide](yau-spectral-gaps/lean/README.md) · [Axioms](yau-spectral-gaps/lean/axioms.txt) |
 | [`yau-positive-scal/`](yau-positive-scal/) | `YauPositiveScal` | Conditional proofs for stratified homotopy spheres, braid degree bounds and the equivariant projective embedding obstruction (33 audited theorems). | [Scope and assumptions](yau-positive-scal/README.md) · [Paper (PDF)](yau-positive-scal/paper/main.pdf) · [LaTeX source](yau-positive-scal/paper/main.tex) · [Axioms](yau-positive-scal/lean/axioms.txt) |
+| [`yau-robin-spectrum/`](yau-robin-spectrum/) | `RobinSpectrum` | Conditional proofs for simultaneous simplicity, continuous eigenvalue branches and small Robin gaps (Yau's Problem 2019005, 49 audited theorems). | [Scope and assumptions](yau-robin-spectrum/README.md) · [Paper (PDF)](yau-robin-spectrum/paper/Yau_2019005_Robin_Spectrum.pdf) · [LaTeX source](yau-robin-spectrum/paper/Yau_2019005_Robin_Spectrum.tex) · [Axioms](yau-robin-spectrum/lean/axioms.txt) |
 
 ## Quick Start (Shared Mathlib Cache)
 
@@ -46,11 +47,15 @@ lake env lean yau-spectral-gaps/lean/Audit.lean
 lake build YauPositiveScal
 lake env lean yau-positive-scal/lean/Audit.lean
 
+# Robin spectrum
+lake build RobinSpectrum
+lake env lean yau-robin-spectrum/lean/Audit.lean
+
 # Build and verify all checked-in theorem reports
 python shared/check.py
 ```
 
-The first three projects also retain standalone `lean/lakefile.toml`, `lean/lean-toolchain`, and `lean/lake-manifest.json` for archival reference. Build YauPositiveScal from the root to resolve the shared imports.
+The first three projects also retain standalone `lean/lakefile.toml`, `lean/lean-toolchain`, and `lean/lake-manifest.json` for archival reference. Build YauPositiveScal and RobinSpectrum from the root to resolve the shared imports.
 
 ## Adding a New Project
 

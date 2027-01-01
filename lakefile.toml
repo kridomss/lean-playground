@@ -1,7 +1,7 @@
 name = "lean_playground"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["YauEigenZero", "RealK", "YauSpectral", "Playground", "YauPositiveScal"]
+defaultTargets = ["YauEigenZero", "RealK", "YauSpectral", "Playground", "YauPositiveScal", "RobinSpectrum"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -35,3 +35,7 @@ srcDir = "shared/lean"
 [[lean_lib]]
 name = "YauPositiveScal"
 srcDir = "yau-positive-scal/lean"
+
+[[lean_lib]]
+name = "RobinSpectrum"
+srcDir = "yau-robin-spectrum/lean"
