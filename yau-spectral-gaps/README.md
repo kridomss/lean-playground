@@ -14,3 +14,5 @@ lake env lean yau-spectral-gaps/lean/Audit.lean
 ```
 
 See the [proof guide and assumptions](lean/README.md), [Lean entry point](lean/YauSpectral.lean) and [axiom report](lean/axioms.txt). The mathematical content is in the [source modules](lean/YauSpectral).
+
+[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
