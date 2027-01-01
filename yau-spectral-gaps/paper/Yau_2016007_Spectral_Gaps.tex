@@ -1,0 +1,929 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.75in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={On spectral gaps for scalar curvature potentials in a fixed K\"ahler class},
+ pdfsubject={Local perturbations of K\"ahler metrics and convergence of eigenvalues},
+ pdfkeywords={Kahler metric, scalar curvature, Schrodinger operator, fundamental gap}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\diver}{div}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\dv}[1]{\,\dd V_{#1}}
+\newcommand{\volratio}[1]{\frac{\dd V_{#1}}{\dd V_g}}
+\newcommand{\logratio}[1]{\log\frac{\dd V_{#1}}{\dd V_g}}
+\setlength{\parindent}{15pt}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{}\def\@evenfoot{}%
+\def\@oddhead{\normalfont\scriptsize\hfil
+  FUNDAMENTAL GAPS IN A FIXED K\"AHLER CLASS\hfil
+  \llap{\normalfont\small\thepage}}%
+\def\@evenhead{\normalfont\scriptsize\rlap{\normalfont\small\thepage}\hfil
+  FUNDAMENTAL GAPS IN A FIXED K\"AHLER CLASS\hfil}}
+\makeatother
+\pagestyle{paper}
+\title{On spectral gaps for scalar curvature potentials\\
+in a fixed K\"ahler class}
+\subjclass[2020]{58J50, 53C55, 35P15}
+\keywords{K\"ahler metric, scalar curvature, Schr\"odinger operator, fundamental gap}
+\date{}
+\begin{document}
+\begin{abstract}
+Let \(g\) be a K\"ahler metric on a compact connected complex manifold of complex dimension \(n\ge1\). For fixed \(c\in\mathbb R\setminus\{0\}\), write \(\lambda_k(h)\) for the eigenvalues of \(-\Delta_h+cR_h\), counted from the bottom with multiplicity. We construct metrics \(h_j\) in the class of \(g\) converging to \(g\) in every \(C^{0,\alpha}\), \(0<\alpha<1\), such that \(\lambda_1(h_j)\to-\infty\) and \(\lambda_{k+1}(h_j)\to\lambda_k(g)\) for each fixed \(k\ge1\). Thus the fundamental gap can grow without bound. Under uniform convergence of K\"ahler metrics, a uniform bound on the positive or negative part of the scalar curvature in \(L^n\) for \(n\ge2\), or in \(L\log L\) for \(n=1\), ensures convergence of each eigenvalue. We give examples showing how convergence can fail under weaker integral bounds.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+On a closed manifold, uniform convergence of metrics implies convergence of each Laplace eigenvalue. Indeed, the Dirichlet integrals and squared \(L^2\) norms change by factors tending uniformly to one. What happens to the gap between the two lowest eigenvalues if we add a multiple of the scalar curvature? The potential then depends on second derivatives of the metric.
+
+This question is motivated by Yau's Problem~2016007 \cite[p.~73]{Yau}. For the ordinary Laplacian on a projective manifold, Bourguignon, Li and Yau \cite{BLY} bounded the first positive eigenvalue in terms of the embedding and the K\"ahler class. Kokarev \cite[Theorem~1.2]{Kokarev} obtained bounds for the higher eigenvalues. Yau also asked whether a surface gap estimate in terms of area and Euler characteristic extends to K\"ahler manifolds and how such a bound might be related to stability.
+
+Let \(X\) be a compact connected complex manifold of complex dimension \(n\ge1\) with K\"ahler metric \(g\) and K\"ahler form \(\omega_g\). Fix \(c\in\mathbb R\setminus\{0\}\). For a smooth K\"ahler metric \(h\) on \(X\), let \(R_h\) be its real scalar curvature and \(\Delta_h=\diver_h\nabla_h\). We use the operator and real quadratic form
+\begin{equation}\label{operator}
+\begin{gathered}
+ L_h=-\Delta_h+cR_h,\qquad
+ \lambda_1(h)<\lambda_2(h)\le\lambda_3(h)\le\cdots,\\
+ Q_h(f)=\int_X\bigl(|\nabla_h f|_h^2+cR_h f^2\bigr)\dv{h}.
+\end{gathered}
+\end{equation}
+We count eigenvalues from the bottom with multiplicity, including negative eigenvalues. The fundamental gap is \(\lambda_2(h)-\lambda_1(h)\).
+
+We ask whether the gap is bounded above for \([\omega_h]=[\omega_g]\) without a common lower bound on \(L_h\). In the Hawking mass problem of Christodoulou and Yau \cite{CY}, stability of a constant mean curvature surface concerns the Jacobi form on mean-zero functions \cite[(2-5)--(2-8)]{Sun}. The variational characterization of \(\lambda_2(h)\) requires orthogonality to the first eigenfunction of \(L_h\). This is the mean-zero condition only when that eigenfunction is constant.
+
+\begin{theorem}\label{main}
+For every \(g\) and every point of \(X\), there are smooth K\"ahler metrics
+\(h_j\) in \([\omega_g]\), equal to \(g\) outside coordinate balls shrinking
+to that point, such that
+\begin{equation}\label{escape}
+ \lambda_1(h_j)\longrightarrow-\infty,\qquad
+ \lambda_{k+1}(h_j)\longrightarrow\lambda_k(g)
+ \quad\text{for every fixed }k\ge1 .
+\end{equation}
+One may require \(h_j\to g\) in \(C^{0,\alpha}\) for every \(0<\alpha<1\).
+If \(n\ge2\), one may instead require uniform convergence and
+\(\Rm(h_j)\to\Rm(g)\) in \(L^p(g)\) for every \(1\le p<n\).
+
+If \(n\ge2\) and \(\mu<\lambda_1(g)\), either choice of convergence is also
+possible with \(\lambda_1(h_j)=\mu\) for all \(j\) and
+\(\lambda_{k+1}(h_j)\to\lambda_k(g)\) for each \(k\ge1\).
+\end{theorem}
+
+In \eqref{escape} the gap tends to infinity because \(\lambda_1(h_j)\to-\infty\) while \(\lambda_2(h_j)\to\lambda_1(g)\). On a projective manifold we may keep the embedding and polarization fixed as well. For instance, if \(g\) is the Fubini--Study metric of holomorphic sectional curvature \(4\) on \(\CP^n\), then \(R_g=4n(n+1)\) and the constant functions are ground states. Thus \(\lambda_2(h_j)\to4cn(n+1)\).
+
+We perturb the K\"ahler potential in a small ball. Write \(w=\log(\dd V_h/\dd V_g)\). By the identity \(R_h=\tr_h\Ric(g)-\Delta_h w\), testing \(Q_h\) on \(\eta e^{-cw}\) produces the term \(-c^2\eta^2 e^{-2cw}|\nabla_h w|_h^2\) after integration by parts. We choose the amplitude and frequency of the oscillation so that this term dominates the energy of the cutoff \(\eta\) while \(w\) stays small. A local orthogonality condition and a Harnack estimate independent of the frequency then control the higher eigenvalues.
+
+Conversely, what curvature bound makes the contribution of \(\nabla_h w\) small? It suffices to control one of the functions \((R_h)_+=\max\{R_h,0\}\) and \((R_h)_-=\max\{-R_h,0\}\).
+
+\begin{theorem}\label{threshold}
+Suppose that \(h_j\to g\) uniformly on \(X\) and all the metrics are
+K\"ahler for the same complex structure. If for one fixed choice of sign
+\begin{equation}\label{endpoint}
+\begin{cases}
+\displaystyle \sup_j\int_X (R_{h_j})_\pm^n\dv{h_j}<\infty,
+   & n\ge2,\\[5pt]
+\displaystyle \sup_j\int_X (R_{h_j})_\pm
+               \log\bigl(2+(R_{h_j})_\pm\bigr)\dv{h_j}<\infty,
+   & n=1,
+\end{cases}
+\end{equation}
+then \(\lambda_k(h_j)\to\lambda_k(g)\) for every \(k\ge1\).
+
+Conversely, let \(W:[0,\infty)\to[1,\infty)\) be finite and nondecreasing.
+Suppose that
+\begin{equation}\label{weak}
+\liminf_{t\to\infty}\frac{W(t)}{t^{n-1}}=0\quad(n\ge2),
+\qquad\text{or}\qquad
+\liminf_{t\to\infty}\frac{W(t)}{\log(2+t)}=0\quad(n=1).
+\end{equation}
+For every \(g\) there are smooth K\"ahler metrics \(h_j\) in
+\([\omega_g]\) converging uniformly to \(g\) and satisfying
+\eqref{escape} together with
+\begin{equation}\label{weakintegral}
+\begin{split}
+ &\sup_j\int_X |R_{h_j}|\,W(|R_{h_j}|)\dv{h_j}<\infty,\\
+ &\lim_{j\to\infty}\int_X |R_{h_j}-R_g|\,W(|R_{h_j}-R_g|)\dv{g}=0.
+\end{split}
+\end{equation}
+\end{theorem}
+
+Thus for the weights in Theorem~\ref{threshold}, a bound on \(\int_X (R_h)_\pm W((R_h)_\pm)\dv{h}\) guarantees spectral convergence under uniform convergence of the metrics precisely when \(W(t)\) dominates a positive multiple of \(t^{n-1}\) for \(n\ge2\), or of \(\log(2+t)\) for \(n=1\), for all large \(t\).
+
+Sections~\ref{local} and~\ref{insert} prove Theorem~\ref{main}. Sections~\ref{curvature} and~\ref{surface} prove Theorem~\ref{threshold}, treating the surface examples separately. In Section~\ref{projective} we return to the gap under an additional stability assumption on \(Q_h\).
+
+\section{A local perturbation and the gap estimate}\label{local}
+
+We first obtain a gap of order \(r^{-2}\) by perturbing \(g\) in a ball of radius \(r\). The frequency \(N\) will control the uniform distance to \(g\).
+
+We use holomorphic coordinates \(z^\ell=x^\ell+\mathrm i y^\ell\)
+centered at the given point, with \(g_{k\bar l}(0)=\delta_{kl}\).
+Write \(B_r=\{|z|<r\}\) and take \(r<1\) so small that
+\(\overline B_{5r}\) lies in the chart. Our conventions are
+\[
+ \omega_h=\frac{\mathrm i}{2}h_{k\bar l}\,\dd z^k\wedge\dd\bar z^l,
+ \qquad \Delta_h f=4h^{k\bar l}\partial_k\partial_{\bar l}f,\qquad
+ R_h=-4h^{k\bar l}\partial_k\partial_{\bar l}\log\det(h_{a\bar b}).
+\]
+Since \(\dd V_h/\dd V_g=\det(h_{a\bar b})/\det(g_{a\bar b})\), the
+real trace of the Ricci tensor gives the global identity
+\begin{equation}\label{ric}
+ R_h=\tr_h\Ric(g)-\Delta_h\logratio{h}.
+\end{equation}
+Integration by parts gives
+\begin{equation}\label{parts}
+\begin{aligned}
+ Q_h(f)={}&\int_X \bigl(|\nabla_h f|_h^2+c\,\tr_h\Ric(g) f^2\bigr)\dv{h}\\
+ &+2c\int_X f\left\langle\nabla_h f,\nabla_h\logratio{h}\right\rangle_h\dv{h}.
+\end{aligned}
+\end{equation}
+To obtain a negative term for either sign of \(c\), take a Lipschitz cutoff \(\eta\) and differentiate the weighted test function. We have
+\[
+ \nabla_h\!\left[\eta\left(\volratio{h}\right)^{-c}\right]
+ =\left(\volratio{h}\right)^{-c}
+   \left(\nabla_h\eta-c\eta\nabla_h\logratio{h}\right).
+\]
+In \eqref{parts} the two mixed terms cancel and the two squared logarithmic
+derivatives have coefficients \(c^2\) and \(-2c^2\). Hence
+\begin{equation}\label{test}
+\begin{aligned}
+ Q_h\!\left(\eta\left(\volratio{h}\right)^{-c}\right)
+  =\int_X\left(\volratio{h}\right)^{-2c}
+ \bigg(&|\nabla_h\eta|_h^2+c\,\tr_h\Ric(g)\eta^2\\
+ &-c^2\eta^2\left|\nabla_h\logratio{h}\right|_h^2\bigg)\dv{h}.
+\end{aligned}
+\end{equation}
+
+\subsection*{The metrics}
+Choose \(0\le\chi\le1\) smooth on \([0,\infty)\), equal to \(1\) on
+\([0,1/4]\) and supported in \([0,1)\). For amplitude \(A\ge0\)
+and integer frequency \(N\ge1\), define a closed real \((1,1)\)-form by
+\begin{equation}\label{perturbation}
+ \omega_h=\omega_g-\frac{\mathrm i}{2}\partial\bar\partial
+ \left[\frac{4Ar^2}{N^3}\chi\!\left(\frac{|z|^2}{r^2}\right)
+                         \cos\!\left(\frac{Nx^1}{r}\right)\right].
+\end{equation}
+The function in brackets extends smoothly by zero, so \([\omega_h]=[\omega_g]\). We check positivity before using \(h\) as a metric. The constants in the following estimates are independent of \(r,N,A\) subject to the indicated lower bound on \(N\).
+
+For \(q=0,1,2\), the real coordinate derivatives satisfy
+\begin{equation}\label{derivative}
+ \left|D^q(h-g)\right|
+ \le C_q\frac{Ar^2}{N^3}\sum_{\ell=0}^{q+2}
+          r^{-(q+2-\ell)}(N/r)^\ell
+ \le C_q A N^{q-1}r^{-q}.
+\end{equation}
+Indeed, every derivative of the cutoff costs at most a factor \(C/r\).
+For \(N\ge C(1+A)\), we have \(\tfrac12g\le h\le2g\).
+The curvature tensor is a sum of terms linear in second derivatives
+and terms quadratic in first derivatives with coefficients depending
+smoothly on the metric and its inverse. Thus
+\begin{equation}\label{rm}
+ \begin{aligned}
+ |\Rm(h)-\Rm(g)|_g+|R_h-R_g|
+    &\le C\left(\frac{AN}{r^2}+\frac{A^2}{r^2}
+                                  +\frac A r+\frac A N\right)
+      \le \frac{CAN}{r^2}\quad\text{on }B_r,\\
+ \left|\nabla_h\logratio{h}\right|_h&\le CA/r\quad\text{on }B_r .
+ \end{aligned}
+\end{equation}
+The second estimate follows by differentiating the two log determinants
+and using \(|h^{-1}-g^{-1}|\le CA/N\). Both left sides vanish off \(B_r\).
+
+We next estimate the energy of the log volume ratio from below. On \(B_{r/2}\), only the \(1\bar1\) entry changes, since
+\(4\partial_1\partial_{\bar1}\cos(Nx^1/r)=-(N/r)^2\cos(Nx^1/r)\).
+Consequently
+\[
+\begin{aligned}
+ h_{1\bar1}&=g_{1\bar1}+\frac A N\cos(Nx^1/r),\\
+ \partial_{x^1}\logratio{h}
+   &=(h^{k\bar l}-g^{k\bar l})\,\partial_{x^1}g_{k\bar l}
+           -\frac A r h^{1\bar1}\sin(Nx^1/r).
+\end{aligned}
+\]
+Ellipticity and the bounded derivatives of \(g\) imply
+\[
+ \left|\nabla_h\logratio{h}\right|_h^2
+ \ge C_1\frac{A^2}{r^2}\sin^2(Nx^1/r)-C_2,\qquad C_1>0.
+\]
+In the cube \(|x^\ell|,|y^\ell|\le r/(4\sqrt{2n})\) contained in
+\(\overline B_{r/4}\), the integral in the first direction is
+\[
+ \int_{-r/(4\sqrt{2n})}^{r/(4\sqrt{2n})}\sin^2(Nx^1/r)\,\dd x^1
+ =\frac{r}{4\sqrt{2n}}-\frac r{2N}\sin\!\left(\frac N{2\sqrt{2n}}\right)
+ \ge\frac r{8\sqrt{2n}}
+\]
+for \(N\ge4\sqrt{2n}\). Integration in the other directions yields
+\begin{equation}\label{energy}
+ \int_{B_{r/4}}\left|\nabla_h\logratio{h}\right|_h^2\dv{h}
+ \ge C_3 A^2r^{2n-2}-C_4 r^{2n},\qquad C_3>0 .
+\end{equation}
+
+Use \(\eta=\chi(4|z|^2/r^2)\) in \eqref{test}. It equals one on
+\(B_{r/4}\), vanishes off \(B_{r/2}\) and satisfies
+\(|\nabla_h\eta|_h\le C/r\). The volume ratio and its reciprocal
+are bounded. By \eqref{energy},
+\begin{equation}\label{test-est}
+ \begin{aligned}
+ Q_h\!\left(\eta\left(\volratio{h}\right)^{-c}\right)
+   &\le (C_5-C_6 c^2 A^2+C_7r^2)r^{2n-2},\qquad C_6>0,\\
+ \int_X\eta^2\left(\volratio{h}\right)^{-2c}\dv{h}
+   &\le C_8 r^{2n}.
+ \end{aligned}
+\end{equation}
+Choose \(A_*>0\) with \(C_6 c^2 A_*^2>C_5+C_7+1\), and then
+\(N_0\) so that all the preceding bounds hold for \(0\le A\le A_*\)
+and \(N\ge N_0\). At \(A=A_*\) the Rayleigh principle gives
+\begin{equation}\label{negative}
+ \lambda_1(h)\le-\kappa r^{-2},\qquad \kappa>0 .
+\end{equation}
+From now on the constants may depend on \(A_*\). For every \(0\le A\le A_*\), \eqref{parts}, \eqref{rm} and Young's
+inequality give
+\begin{equation}\label{global}
+ Q_h(f)\ge \frac12\int_X|\nabla_h f|_h^2\dv{h}
+       -C\int_X f^2\dv{h}-\frac C{r^2}\int_{B_r}f^2\dv{h}.
+\end{equation}
+In particular, \(-C/r^2\le\lambda_1(h)\le C\), where the upper bound
+uses a fixed test function supported away from the point.
+
+\subsection*{Separation of the first two eigenvalues}
+Let \(u>0\) be the first eigenfunction of \(L_h\), normalized in
+\(L^2(h)\). The error in \eqref{global} involves the mass of \(f\) in \(B_r\). We control this mass by imposing a single linear condition on \(f\). The constant must be independent of \(N\), since later we choose the frequency after fixing the radius.
+
+\begin{lemma}\label{moment}
+For the metrics \eqref{perturbation} with \(0\le A\le A_*\) and \(N\ge N_0\),
+there is a constant \(\gamma>0\), independent of \(r,N,A\), such that
+\begin{equation}\label{localmass}
+ Q_h(f)-\lambda_1(h)\int_X f^2\dv{h}
+   \ge \frac{\gamma}{r^2}\int_{B_r} f^2\dv{h}
+ \quad\text{whenever }\ \int_{B_r}fu\dv{h}=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{ric} the ground state satisfies
+\begin{equation}\label{div}
+\begin{aligned}
+ -\diver_h\!\left(\nabla_h u+cu\nabla_h\logratio{h}\right)
+ &+c\left\langle\nabla_h\logratio{h},\nabla_h u\right\rangle_h\\
+ &+\bigl(c\,\tr_h\Ric(g)-\lambda_1(h)\bigr)u=0.
+\end{aligned}
+\end{equation}
+Multiplication by the coordinate volume density gives a Euclidean
+divergence form equation on \(B_{5r}\). Its leading matrix is uniformly
+elliptic. The coefficients of \(u\) inside the divergence and of
+\(\nabla u\) outside it are bounded by \(C/r\). The remaining coefficient is bounded by \(C/r^2\). Rescale by \(z=r\xi\) and multiply the equation by \(r^2\). The first-order coefficients acquire a factor \(r\) and the zeroth-order coefficient a factor \(r^2\), so all are uniformly bounded on \(B_5\). The divergence form Harnack inequality \cite[Theorem~8.20]{GT} on \(B_4\) now gives, in the original coordinates,
+\begin{equation}\label{harnack}
+ \sup_{B_r}u\le C\inf_{B_r}u .
+\end{equation}
+In particular, no derivative of the vector coefficient in
+\eqref{div} enters the Harnack constant.
+
+Testing \(L_hu=\lambda_1(h)u\) against \(f^2/u\) gives
+\begin{equation}\label{ground}
+\begin{aligned}
+ Q_h(f)-\lambda_1(h)\int_X f^2\dv{h}
+ &=\int_X\left(|\nabla_h f|_h^2
+  -\frac{2f}u\langle\nabla_h f,\nabla_h u\rangle_h
+  +\frac{f^2}{u^2}|\nabla_h u|_h^2\right)\dv{h}\\
+ &=\int_X u^2|\nabla_h(f/u)|_h^2\dv{h}.
+\end{aligned}
+\end{equation}
+By the local orthogonality in \eqref{localmass}, the \(u^2\dd V_h\)-mean of \(f/u\) on \(B_r\) is zero. Applying the Euclidean Poincar\'e inequality to \(f/u\) with its ordinary mean, then using uniform metric comparison and \eqref{harnack}, we obtain
+\[
+\begin{aligned}
+ \int_{B_r} f^2\dv{h}
+  &=\inf_{s\in\mathbb R}\int_{B_r}u^2|f/u-s|^2\dv{h}\\
+  &\le Cr^2(\sup_{B_r}u)^2\int_{B_r}|\nabla_h(f/u)|_h^2\dv{h}\\
+  &\le Cr^2\int_{B_r}u^2|\nabla_h(f/u)|_h^2\dv{h}.
+\end{aligned}
+\]
+Together with \eqref{ground} this proves \eqref{localmass}.
+\end{proof}
+
+\begin{proposition}\label{rate}
+At \(A=A_*\) there are constants \(b,B>0\) independent of \(N\ge N_0\)
+and of all sufficiently small \(r\) such that
+\[
+ br^{-2}\le\lambda_2(h)-\lambda_1(h)\le Br^{-2}.
+\]
+\end{proposition}
+\begin{proof}
+For small \(r\), \eqref{global} and \eqref{negative} imply
+\[
+ Q_h(f)-\lambda_1(h)\int_X f^2\dv{h}
+ \ge \frac{\kappa}{2r^2}\int_X f^2\dv{h}
+      -\frac C{r^2}\int_{B_r}f^2\dv{h}.
+\]
+For \(f\) satisfying the moment condition, add \(C/\gamma\) times
+\eqref{localmass} to obtain
+\[
+ (1+C/\gamma)\left(Q_h(f)-\lambda_1(h)\int_X f^2\dv{h}\right)
+ \ge\frac{\kappa}{2r^2}\int_X f^2\dv{h}.
+\]
+The span of the first two eigenfunctions contains a nonzero such \(f\).
+This proves the lower bound. Two fixed disjointly supported test
+functions away from the point give \(\lambda_2(h)\le C\).
+The upper bound follows from \eqref{global}.
+\end{proof}
+
+For fixed \(N\ge N_0\), \eqref{derivative} and \eqref{rm} give
+\[
+ \sup_r\|h-g\|_\infty\le C/N,\qquad
+ \sup_r\int_X|\Rm(h)|_h^n\dv{h}<\infty.
+\]
+The integral bound may depend on \(N\). Thus we can keep the metrics in any prescribed uniform neighborhood of \(g\) while the gap tends to infinity. To obtain convergence to \(g\) and locate the higher eigenvalues, we next vary both the amplitude and the frequency.
+
+\section{Control of the remaining eigenvalues}\label{insert}
+
+To bound \(\lambda_{k+1}(h)\) from above, we cut off the first \(k\) eigenfunctions of \(g\) near the point and project away from the ground state of \(h\). For the lower bound we first keep \(\lambda_1(h)\) fixed and use Lemma~\ref{moment} to obtain compactness. Unless otherwise indicated, norms and weak limits refer to \(g\).
+
+\begin{lemma}\label{upper}
+Suppose \(h_j\to g\) uniformly and \(h_j=a_jg\) outside balls shrinking to a point, where each \(a_j>0\) is constant. If \(\lambda_1(h_j)\to-\infty\), then
+\begin{equation}\label{limsup}
+ \limsup_{j\to\infty}\lambda_{k+1}(h_j)\le\lambda_k(g)
+ \quad(k\ge1).
+\end{equation}
+The same estimate holds if \(n\ge2\) and \(\lambda_1(h_j)=\mu<\lambda_1(g)\).
+\end{lemma}
+\begin{proof}
+Let \(u_j\) be the normalized positive first eigenfunction for \(h_j\).
+For every smooth \(f\) supported away from the point, the eigenfunction
+equation gives
+\begin{equation}\label{proj}
+ \lambda_1(h_j)\int_X f u_j\dv{h_j}
+    =\int_X(L_{h_j}f)u_j\dv{h_j},\qquad
+ L_{h_j}f\longrightarrow L_g f\quad\text{in }L^2(g).
+\end{equation}
+Indeed the constant metric factors tend to one. If
+\(\lambda_1(h_j)\to-\infty\), then
+\[
+ |\lambda_1(h_j)|\left|\int_X f u_j\dv{h_j}\right|^2
+ \le \frac{\|L_{h_j}f\|_{L^2(h_j)}^2}{|\lambda_1(h_j)|}\longrightarrow0 .
+\]
+
+For the fixed value \(\mu\), any weak \(L^2(g)\) limit \(u\) along a
+subsequence solves \((L_g-\mu)u=0\) off the point by \eqref{proj}.
+For any smooth \(f\), use \(f(1-\chi(|z|^2/\varepsilon^2))\) away
+from the point. The discarded term satisfies
+\[
+ \left|\int_X u(L_g-\mu)\bigl(f\chi(|z|^2/\varepsilon^2)\bigr)\dv{g}\right|
+ \le C_f\|u\|_{L^2(B_\varepsilon,g)}
+       \bigl(\varepsilon^n+\varepsilon^{n-1}+\varepsilon^{n-2}\bigr)
+ \longrightarrow0 .
+\]
+This includes \(n=2\) by absolute continuity of the integral. Thus \(u\)
+solves the equation on \(X\), and elliptic regularity and
+\(\mu<\lambda_1(g)\) give \(u=0\). In particular \(u_j\rightharpoonup0\).
+
+Smooth functions vanishing near the point are dense in \(H^1(X,g)\).
+Indeed, cut a smooth function off to zero on \(B_{\varepsilon^2}\)
+and multiply it on \(B_\varepsilon\setminus B_{\varepsilon^2}\) by
+\(\log(|z|/\varepsilon^2)/\log(1/\varepsilon)\). The cutoff energy is at most
+\[
+ \frac{C}{\log^2(1/\varepsilon)}
+ \int_{\varepsilon^2}^{\varepsilon}\rho^{2n-3}\,\dd\rho
+ \le \frac{C}{\log(1/\varepsilon)} .
+\]
+Smoothing the two corners preserves the approximation. Hence for each
+\(\delta>0\) there is a \(k\)-dimensional space of smooth functions
+supported away from the point on which \(Q_g(f)\le
+(\lambda_k(g)+\delta)\|f\|_2^2\).
+
+On this space the preceding convergence is uniform on the unit sphere.
+Orthogonal projection away from \(u_j\) gives
+\[
+\begin{aligned}
+ \left\|f-u_j\int_X f u_j\dv{h_j}\right\|_{L^2(h_j)}^2
+   &=\|f\|_{L^2(h_j)}^2-\left|\int_X f u_j\dv{h_j}\right|^2,\\
+ Q_{h_j}\!\left(f-u_j\int_X f u_j\dv{h_j}\right)
+   &= Q_{h_j}(f)-\lambda_1(h_j)\left|\int_X f u_j\dv{h_j}\right|^2 .
+\end{aligned}
+\]
+The right sides tend to \(\|f\|_2^2\) and \(Q_g(f)\), respectively.
+The projected space has dimension \(k\) for large \(j\).
+Min--max on \(u_j^\perp\) and then \(\delta\downarrow0\) give
+\eqref{limsup}.
+\end{proof}
+
+We now return to \eqref{perturbation}. The lower bound below is uniform in \(N\), even when \(N\) stays bounded and the metrics need not converge uniformly.
+
+\begin{lemma}\label{fixed}
+Fix \(\mu<\lambda_1(g)\). For every sufficiently small \(r\) and every
+\(N\ge N_0\) there is \(0\le A\le A_*\) in \eqref{perturbation}
+with \(\lambda_1(h)=\mu\). For any such choices,
+\begin{equation}\label{liminf}
+ \liminf_{r\downarrow0}\lambda_{k+1}(h)\ge\lambda_k(g)
+ \quad(k\ge1),
+\end{equation}
+uniformly in \(N\ge N_0\).
+\end{lemma}
+\begin{proof}
+For fixed \(r,N\), the metric depends smoothly on \(A\).
+The first eigenvalue is continuous by min--max and uniform comparison
+of the forms after a fixed positive shift on the compact amplitude
+interval. At \(A=0\) it equals \(\lambda_1(g)\), and at \(A=A_*\)
+it is below \(\mu\) for small \(r\) by \eqref{negative}. Thus the intermediate value theorem gives the required amplitude.
+
+Consider any sequence \(h_j\) of these metrics with radii \(r_j\downarrow0\)
+and first eigenvalue \(\mu\). Pass to a subsequence realizing the lower
+limit in \eqref{liminf}. Fixed test functions away from the point give
+\(\mu\le\lambda_{k+1}(h_j)\le C_k\).
+In the span of the first \(k+1\) eigenfunctions choose \(k\)
+orthonormal functions \(f_{j,1},\ldots,f_{j,k}\) in \(L^2(h_j)\) with
+\[
+ \int_{B_{r_j}} f_{j,\ell}u_j\dv{h_j}=0,\qquad 1\le\ell\le k .
+\]
+There is only one linear constraint. For every \(f\) in their span,
+\eqref{localmass} and \eqref{global} yield
+\begin{equation}\label{compact}
+\begin{aligned}
+ r_j^{-2}\int_{B_{r_j}}f^2\dv{h_j}
+   &\le \gamma^{-1}(C_k-\mu)\int_X f^2\dv{h_j},\\
+ \tfrac12\int_X|\nabla_{h_j}f|_{h_j}^2\dv{h_j}
+   &\le \bigl(C_k+C+C\gamma^{-1}(C_k-\mu)\bigr)\int_X f^2\dv{h_j},\\
+ \|L_{h_j}f\|_{L^2(h_j)}
+   &\le\max\{|\mu|,|C_k|\}\|f\|_{L^2(h_j)} .
+\end{aligned}
+\end{equation}
+The last inequality uses the entire spectral subspace before imposing
+the constraint.
+
+By uniform metric comparison, \eqref{compact} gives a uniform \(H^1(g)\) bound for each \(f_{j,\ell}\). By Rellich compactness, after passing to a subsequence, \(f_{j,\ell}\rightharpoonup f_\ell\) in \(H^1(g)\)
+and \(f_{j,\ell}\to f_\ell\) in \(L^2(g)\).
+The limits are orthonormal in \(L^2(g)\) by the first line of
+\eqref{compact} and \(h_j=g\) off \(B_{r_j}\).
+For every fixed linear combination \(f_j=\sum_{\ell=1}^k a_\ell f_{j,\ell}\)
+with limit \(f=\sum_{\ell=1}^k a_\ell f_\ell\), take the weak
+\(L^2(g)\) limit of \((\dd V_{h_j}/\dd V_g)L_{h_j}f_j\), passing to a
+common subsequence for the \(k\) basis functions. For every smooth
+\(\psi\) supported away from the point,
+\[
+ \lim_j\int_X\psi L_{h_j}f_j\dv{h_j}
+   =\lim_j\int_X f_j L_g\psi\dv{g}
+   =\int_X\bigl(\langle\nabla_g f,\nabla_g\psi\rangle_g+cR_g f\psi\bigr)\dv{g}.
+\]
+Both sides extend continuously to \(H^1(g)\) as functions of \(\psi\).
+The density proved in Lemma~\ref{upper} identifies the weak limit with
+\(L_g f\) on \(X\). Strong \(L^2\) convergence of \(f_j\) now gives
+\[
+ Q_g(f)=\lim_j\int_X f_j L_{h_j}f_j\dv{h_j}
+       \le\left(\liminf_j\lambda_{k+1}(h_j)\right)\|f\|_2^2 .
+\]
+Min--max on the \(k\)-dimensional limit space proves \eqref{liminf}.
+The sequence of frequencies was arbitrary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The lower estimate in Lemma~\ref{fixed} may depend on \(\mu\). We therefore choose the radii separately for each prescribed eigenvalue. For each sufficiently large integer \(j\), apply Lemma~\ref{fixed} with
+\(\mu=-j\). Choose \(r_j<1/j\) small enough that, for all \(N\ge N_0\),
+a choice of amplitude gives
+\begin{equation}\label{diagonal}
+ \lambda_1(h_j)=-j,\qquad
+ \lambda_{k+1}(h_j)\ge\lambda_k(g)-1/j\quad (1\le k\le j).
+\end{equation}
+By \eqref{derivative} and interpolation,
+\[
+ \|h_j-g\|_{C^{0,\alpha}}\le C_\alpha
+       \bigl(N^{-1}+N^{\alpha-1}r_j^{-\alpha}\bigr).
+\]
+Frequencies \(N=\lceil\exp(1/r_j)\rceil\) give convergence for every
+\(0<\alpha<1\). Alternatively, by \eqref{rm},
+\[
+ \|h_j-g\|_\infty\le C/N,\qquad
+ \|\Rm(h_j)-\Rm(g)\|_{L^p(g)}\le C_p N r_j^{2n/p-2}.
+\]
+Frequencies \(N=\lceil\log(1/r_j)\rceil\) give the asserted curvature
+convergence for \(p<n\). Both choices tend to infinity.
+Lemma~\ref{upper} and \eqref{diagonal} prove \eqref{escape}.
+For \(n\ge2\) and a fixed \(\mu<\lambda_1(g)\), apply
+Lemmas~\ref{fixed} and~\ref{upper} directly with the same frequency
+choices.
+\end{proof}
+
+\begin{corollary}\label{finite}
+If \(n\ge2\), any finite list \(\mu_1\le\cdots\le\mu_m<\lambda_1(g)\)
+can occur as the first \(m\) limiting eigenvalues of a sequence converging
+uniformly to \(g\) in its K\"ahler class, with
+\(\lambda_{m+k}(h_j)\to\lambda_k(g)\) for every fixed \(k\ge1\).
+\end{corollary}
+\begin{proof}
+For a strictly increasing list apply the last assertion of
+Theorem~\ref{main} successively, starting with \(\mu_m\) and ending
+with \(\mu_1\). At each step the first eigenvalue is prescribed exactly.
+For the \(j\)-th metric choose each of the \(m\) perturbations with
+uniform norm below \(1/(jm)\) relative to the original \(g\), and with
+errors below \(1/(jm)\) for the first \(j+m\) shifted eigenvalues.
+The errors add to at most \(1/j\). Approximation by strictly increasing
+lists gives the assertion with repetitions.
+\end{proof}
+
+\section{The curvature condition for spectral convergence}\label{curvature}
+
+\subsection*{A bound on one sign}
+Suppose \eqref{endpoint} holds for one fixed sign. We first bound the corresponding part of the potential as a quadratic form. We then use \eqref{ric} twice to control the mixed term in \eqref{parts}. Throughout this argument \(h\) ranges over the sequence \(h_j\).
+
+For the chosen sign we claim that
+\begin{equation}\label{onesign}
+ \int_X (R_h)_\pm f^2\dv{h}\le C\|f\|_{H^1(g)}^2 .
+\end{equation}
+For \(n\ge2\), H\"older's inequality and Sobolev embedding give
+\[
+ \int_X (R_h)_\pm f^2\dv{h}
+ \le \|(R_h)_\pm\|_{L^n(h)}
+        \|f\|_{L^{2n/(n-1)}(h)}^2
+ \le C\|f\|_{H^1(g)}^2 .
+\]
+For \(n=1\), the Moser--Trudinger inequality on a compact surface
+\cite[Theorem~1.7 with \(m=1\)]{Fontana} gives, for some \(\sigma>0\) and \(f\ne0\),
+\[
+ \int_X\exp\!\left(\frac{\sigma f^2}{\|f\|_{H^1(g)}^2}\right)\dv{h}
+ \le C .
+\]
+Here one may subtract the \(g\)-mean in the mean-zero inequality and
+use the \(L^2\) norm to bound the squared mean. Uniform equivalence of
+the volume densities suffices. The elementary inequality
+\(st\le s\log(2+s)+e^t\) for \(s,t\ge0\) gives
+\[
+ \frac{\sigma\int_X(R_h)_\pm f^2\dv{h}}{\|f\|_{H^1(g)}^2}
+ \le\int_X(R_h)_\pm\log(2+(R_h)_\pm)\dv{h}
+ +\int_X\exp\!\left(\frac{\sigma f^2}{\|f\|_{H^1(g)}^2}\right)\dv{h}.
+\]
+This proves \eqref{onesign} for every \(n\ge1\).
+
+We next estimate the opposite sign without assuming a bound on its integral in \eqref{endpoint}. Using \(|R_h|=2(R_h)_\pm\mp R_h\) and integrating \eqref{ric},
+we obtain
+\begin{equation}\label{absolute}
+ \int_X |R_h|f^2\dv{h}
+ \le C\|f\|_{H^1(g)}^2+
+ 2\int_X |f|\,|\nabla_h f|_h
+                  \left|\nabla_h\logratio{h}\right|_h\dv{h}.
+\end{equation}
+Another integration by parts gives
+\begin{align*}
+ \int_X f^2\left|\nabla_h\logratio{h}\right|_h^2\dv{h}
+ &=\int_X f^2\left(\logratio{h}\right)
+                        (R_h-\tr_h\Ric(g))\dv{h}\\
+ &\quad-2\int_X f\left(\logratio{h}\right)
+    \left\langle\nabla_h f,\nabla_h\logratio{h}\right\rangle_h\dv{h}.
+\end{align*}
+By \eqref{absolute} and \(4ab\le2a^2+2b^2\), the right side is at most
+\[
+ \left\|\logratio{h}\right\|_\infty
+ \left(C\|f\|_{H^1(g)}^2
+       +2\int_X f^2\left|\nabla_h\logratio{h}\right|_h^2\dv{h}\right).
+\]
+Uniform convergence gives \(\|\logratio{h}\|_\infty\to0\).
+Absorbing the last term yields
+\begin{equation}\label{absorb}
+ \int_X f^2\left|\nabla_h\logratio{h}\right|_h^2\dv{h}
+ \le C\left\|\logratio{h}\right\|_\infty\|f\|_{H^1(g)}^2 .
+\end{equation}
+The trace \(\tr_h\Ric(g)\) tends uniformly to \(R_g\). By
+\eqref{parts}, \eqref{absorb} and Cauchy--Schwarz,
+\[
+ \bigl|Q_h(f)-Q_g(f)\bigr|
+ \le C\left(\|h-g\|_\infty+
+       \left\|\logratio{h}\right\|_\infty^{1/2}\right)\|f\|_{H^1(g)}^2 .
+\]
+The form \(Q_g(f)+(1+|c|\|R_g\|_\infty)\|f\|_2^2\) dominates
+\(\|f\|_{H^1(g)}^2\). After the same constant shift, the Rayleigh
+quotients for \(h\) and \(g\) therefore differ by a factor \(1+o(1)\),
+uniformly over nonzero \(f\). Min--max proves spectral convergence.
+
+\subsection*{Weights below the threshold in complex dimension at least two}
+Assume \(n\ge2\) and \eqref{weak}. Our aim is to make the integrals over the perturbed ball tend to zero while retaining the eigenvalue bounds in \eqref{diagonal}. In \eqref{diagonal} use \(N=j\)
+for large \(j\). For this fixed frequency the radii may be arbitrarily
+small. By \eqref{rm}, on \(B_{r_j}\) both \(|R_{h_j}|\) and
+\(|R_{h_j}-R_g|\) are bounded above by \(Cj/r_j^2\). The contribution
+of the ball to either integral in \eqref{weakintegral} is at most
+\[
+ C j r_j^{2n-2} W(Cj/r_j^2)
+  =(Cj)^n\frac{W(Cj/r_j^2)}{(Cj/r_j^2)^{n-1}},
+\]
+with \(C\) enlarged once to control the volume. For each \(j\) the
+lower limit of this expression as \(r_j\downarrow0\) is zero. Choose
+\(r_j\) satisfying \eqref{diagonal} and making this bound less than
+\(1/j\). Outside \(B_{r_j}\) the metric equals \(g\).
+Now \(\|h_j-g\|_\infty\le C/j\), and Lemma~\ref{upper} completes
+\eqref{escape} and \eqref{weakintegral}.
+
+\section{The logarithmic threshold on a surface}\label{surface}
+
+Suppose \(n=1\) and \(\liminf_{t\to\infty}W(t)/\log(2+t)=0\).
+Since \(r_j^{2n-2}=1\), shrinking the ball no longer improves the preceding curvature bound. We use an annulus whose logarithmic width controls the curvature integral and whose outer radius determines the cutoff energy.
+Choose a local holomorphic coordinate \(z=x+\mathrm i y\) centered
+at the point. Let \(\zeta\) be a nonzero smooth function with compact
+support in \((0,1)\). For each large integer \(j\), choose a length
+\(T_j\ge j\) so large that
+\begin{equation}\label{choice}
+ W\bigl(\exp(3(j^3+1)T_j)\bigr)\le T_j .
+\end{equation}
+This is possible because the lower limit of
+\(W(\exp(3(j^3+1)T))/T\) as \(T\to\infty\) is zero for fixed \(j\).
+Take \(h_j\) to be the constant multiple of
+\begin{equation}\label{annmetric}
+ \exp\!\left[\frac1j\zeta\!\left(\frac{\log(1/|z|)}{T_j}-j^3\right)\right]g
+\end{equation}
+having the same area as \(g\). The exponent is zero off the annulus
+\begin{equation}\label{ann}
+ e^{-(j^3+1)T_j}<|z|<r_j,\qquad r_j=e^{-j^3T_j},
+\end{equation}
+so it extends smoothly by zero across the center and outside the chart.
+The constant factor is \(1+O(1/j)\). Thus \(h_j\to g\) uniformly, and
+equality of areas gives equality of K\"ahler classes.
+
+\subsection*{Curvature integrals}
+In the coordinate disk the Dirichlet integral is the Euclidean one,
+and \eqref{ric} reads
+\begin{equation}\label{tworic}
+ R_{h_j}\dd V_{h_j}=R_g\dd V_g-
+   \left(\Delta_{\mathbb R^2}\logratio{h_j}\right)\dd x\,\dd y .
+\end{equation}
+At radius \(\rho=|z|\), direct differentiation gives
+\begin{align}
+ \partial_\rho\logratio{h_j}
+ &=-\frac{1}{jT_j\rho}\,
+       \zeta'\!\left(\frac{\log(1/\rho)}{T_j}-j^3\right),\notag\\
+ \Delta_{\mathbb R^2}\logratio{h_j}
+ &=\frac1\rho\partial_\rho\!\left(\rho\,\partial_\rho\logratio{h_j}\right)
+   =\frac{1}{jT_j^2\rho^2}\,
+       \zeta''\!\left(\frac{\log(1/\rho)}{T_j}-j^3\right).
+ \label{twoderiv}
+\end{align}
+On \eqref{ann} the sum of \(|R_{h_j}|\) and \(|R_{h_j}-R_g|\) is
+at most \(C+C/(jT_j^2\rho^2)\), hence at most
+\(\exp(3(j^3+1)T_j)\) for large \(j\). By \eqref{choice} the contribution
+of this annulus to either integral in \eqref{weakintegral} is at most
+\[
+ CT_j\left(r_j^2+\frac1{jT_j^2}
+   \int_{e^{-(j^3+1)T_j}}^{r_j}\frac{\dd\rho}\rho\right)
+ =CT_j r_j^2+C/j\longrightarrow0 .
+\]
+Off the annulus \(R_{h_j}\) is uniformly bounded and
+\(|R_{h_j}-R_g|\le C/j\), proving \eqref{weakintegral}.
+
+\subsection*{The lowest eigenvalue}
+On some interval \([a,b]\subset(0,1)\), \(|\zeta'|\ge d>0\).
+By \eqref{twoderiv} and conformal invariance,
+\begin{equation}\label{surfen}
+ \int_{B_{r_j}}\left|\nabla_{h_j}\logratio{h_j}\right|_{h_j}^2\dv{h_j}
+ \ge\frac{2\pi d^2}{j^2T_j^2}
+   \int_{e^{-(j^3+b)T_j}}^{e^{-(j^3+a)T_j}}\frac{\dd\rho}{\rho}
+ =\frac{2\pi d^2(b-a)}{j^2T_j}.
+\end{equation}
+Take a cutoff \(\eta\) equal to one on \(B_{r_j}\), zero off
+\(B_{\sqrt{r_j}}\), and equal to
+\(\log(\sqrt{r_j}/|z|)/\log(1/\sqrt{r_j})\) in between. Its energy is
+\[
+ \int_X|\nabla_{h_j}\eta|_{h_j}^2\dv{h_j}
+ =\frac{2\pi}{\log^2(1/\sqrt{r_j})}
+     \int_{r_j}^{\sqrt{r_j}}\frac{\dd\rho}{\rho}
+ =\frac{4\pi}{j^3T_j}.
+\]
+The volume of the support is at most \(Cr_j\).
+By \eqref{test} and \eqref{surfen}, with positive constants independent of \(j\),
+\[
+\begin{aligned}
+ Q_{h_j}\!\left(\eta\left(\volratio{h_j}\right)^{-c}\right)
+ &\le\frac C{j^3T_j}+Cr_j-\frac{C_1c^2}{j^2T_j}
+ \le-\frac{C_2}{j^2T_j},\\
+ \int_X\eta^2\left(\volratio{h_j}\right)^{-2c}\dv{h_j}&\le Cr_j .
+\end{aligned}
+\]
+It follows that \(\lambda_1(h_j)\le-C_3/(r_jj^2T_j)\to-\infty\).
+
+\subsection*{All higher eigenvalues}
+We replace the orthogonality condition of Lemma~\ref{moment} by a zero Euclidean mean on the disk. On this subspace we will show that the change in the potential energy is bounded by \(C/j\) times the Dirichlet energy.
+
+For every smooth \(f\) with \(\int_{B_{r_j}}f\,\dd x\,\dd y=0\),
+the trace inequality and the disk Poincar\'e inequality give
+\[
+ \int_0^{2\pi}|f(r_j e^{\mathrm i\theta})|^2\,\dd\theta
+ \le C\left(r_j^{-2}\int_{B_{r_j}}f^2\,\dd x\,\dd y+
+                   \int_{B_{r_j}}|\nabla_g f|_g^2\dv{g}\right)
+ \le C\int_{B_{r_j}}|\nabla_g f|_g^2\dv{g}.
+\]
+For \(0<\rho<r_j\), radial integration and Cauchy--Schwarz give
+\[
+ |f(\rho e^{\mathrm i\theta})-f(r_j e^{\mathrm i\theta})|^2
+ \le\log(r_j/\rho)\int_\rho^{r_j}
+                |\partial_s f(s e^{\mathrm i\theta})|^2s\,\dd s.
+\]
+Thus the circle integral at radius \(\rho\) is at most
+\(C(1+\log(r_j/\rho))\int_{B_{r_j}}|\nabla_g f|_g^2\dv{g}\).
+Combining this with \eqref{twoderiv}, we obtain
+\begin{align*}
+ \int_{B_{r_j}} f^2\left|\Delta_{\mathbb R^2}\logratio{h_j}\right|
+                   \dd x\,\dd y
+ &\le \frac C{jT_j^2}\int_{B_{r_j}}|\nabla_g f|_g^2\dv{g}
+    \int_{e^{-(j^3+1)T_j}}^{r_j}\frac{1+\log(r_j/\rho)}\rho\,\dd\rho\\
+ &=\frac{C(T_j+T_j^2/2)}{jT_j^2}
+           \int_{B_{r_j}}|\nabla_g f|_g^2\dv{g}
+ \le \frac{C'}j\int_X|\nabla_g f|_g^2\dv{g}.
+\end{align*}
+Equation \eqref{tworic} implies, on this codimension-one space,
+\[
+ Q_{h_j}(f)\ge Q_g(f)-\frac Cj\int_X|\nabla_g f|_g^2\dv{g}
+ \ge (1-C/j)Q_g(f)-\frac{C'}j\|f\|_2^2 .
+\]
+The first \(k+1\) eigenfunctions for \(h_j\) span a space containing
+a \(k\)-dimensional subspace with the required disk mean zero.
+On that subspace some nonzero \(f\) satisfies
+\(Q_g(f)\ge\lambda_k(g)\|f\|_2^2\).
+Since \(\|f\|_{L^2(h_j)}^2=(1+O(1/j))\|f\|_2^2\), we obtain
+\(\liminf_j\lambda_{k+1}(h_j)\ge\lambda_k(g)\).
+Lemma~\ref{upper} supplies the opposite inequality. This proves
+Theorem~\ref{threshold}.
+
+\section{The second eigenvalue in a projective class}\label{projective}
+
+Colbois, El Soufi and Savo \cite[Theorem~4.1]{CES} bound eigenvalue gaps for operators of Laplace type in terms of norms of a first eigensection. El Soufi and Ilias \cite{EI} bound the second eigenvalue of a Schr\"odinger operator using conformal volume and the average potential. Here we estimate \(\lambda_2(h)\) by centering the projective test functions of Bourguignon, Li and Yau \cite{BLY} against the ground state as in \cite{EI}.
+
+\begin{proposition}\label{projectivebound}
+Let \(\phi:X\to\CP^m\) be a holomorphic embedding whose image lies
+in no hyperplane. Normalize the Fubini--Study form \(\omega_{\FS}\) to
+have holomorphic sectional curvature \(4\). Every K\"ahler metric \(h\)
+on \(X\) satisfies
+\begin{equation}\label{second}
+ \lambda_2(h)\le
+ c\,\frac{\int_X R_h\dv{h}}{\Vol_h(X)}
+ +\frac{4n(m+1)}m
+ \frac{\int_X\phi^*\omega_{\FS}\wedge\omega_h^{n-1}}
+      {\int_X\omega_h^n}.
+\end{equation}
+In particular, on a fixed K\"ahler class the same right side plus
+\(B\) bounds the gap whenever \(Q_h(f)\ge-B\|f\|_{L^2(h)}^2\) for all \(f\).
+\end{proposition}
+
+\begin{proof}
+Let \(u>0\) be the first eigenfunction and
+\(P([Z])=ZZ^*/|Z|^2\) the Hermitian rank-one projector.
+After a projective automorphism of the target we may arrange
+\begin{equation}\label{center}
+ \int_X (P\circ\phi)\,u\dv{h}
+      =\frac{I}{m+1}\int_X u\dv{h}.
+\end{equation}
+Indeed, minimize
+\[
+ \int_X\log\frac{|AZ|^2}{|Z|^2}\,u\dv{h},
+ \qquad [Z]=\phi(x),\quad A\in\mathrm{SL}(m+1,\mathbb C).
+\]
+For a sequence with largest singular value \(s\to\infty\), pass to
+a subsequence for which the corresponding right singular unit vectors
+converge. Outside the hyperplane orthogonal to the limiting vector,
+\(\log(|AZ|^2/|Z|^2)/(2\log s)\to1\).
+The smallest singular value is at least \(s^{-m}\), so this quotient
+lies in \([-m,1]\). The hyperplane section has zero measure since
+\(\phi\) is full. Dominated convergence gives coercivity.
+A minimum exists by compactness of bounded closed subsets of
+\(\mathrm{SL}(m+1,\mathbb C)\). Differentiating at a minimum along
+\(e^{tH}A\) for traceless Hermitian \(H\) gives
+\(\int_X\tr(H P([AZ]))u\dv{h}=0\), which gives \eqref{center}
+after composing \(\phi\) with \([A]\). This preserves the pullback class.
+
+Use the real Hilbert--Schmidt inner product on Hermitian matrices.
+Since \(P^2=P\) and \(\tr P=1\),
+\[
+ |P-I/(m+1)|^2=1-\frac2{m+1}+\frac1{m+1}=\frac{m}{m+1}.
+\]
+At \([1:0:\cdots:0]\) the differential of \(P\) in direction
+\(v\in\mathbb C^m\) has off-diagonal blocks \(v^*,v\) and zero
+diagonal blocks. Its squared norm is \(2|v|^2\). By unitary invariance,
+\[
+ |\dd(P\circ\phi)|_h^2\omega_h^n
+ =2\,\tr_h(\phi^*g_{\FS})\,\omega_h^n
+ =4n\,\phi^*\omega_{\FS}\wedge\omega_h^{n-1}.
+\]
+Each real orthonormal component of \(P\circ\phi-I/(m+1)\) is
+orthogonal to \(u\) by \eqref{center}. Summing the Rayleigh inequalities
+for these components gives
+\[
+ \lambda_2(h)\frac m{m+1}\Vol_h(X)
+ \le \frac{4n}{n!}\int_X\phi^*\omega_{\FS}\wedge\omega_h^{n-1}
+       +\frac{cm}{m+1}\int_X R_h\dv{h}.
+\]
+This is \eqref{second}. The total scalar curvature equals
+\[
+ \int_X R_h\dv{h}
+ =\frac{4\pi}{(n-1)!}\,
+       \bigl\langle c_1(X)\smile[\omega_h]^{n-1},[X]\bigr\rangle
+\]
+by the Ricci form formula. All terms on the right of \eqref{second}
+are thus fixed in the class. The form lower bound gives
+\(\lambda_1(h)\ge-B\), as claimed.
+\end{proof}
+
+To control \(\lambda_1(h)\) from below, we impose a mean-zero condition on \(Q_h\). The key point is that concentration of the ground state would make its mean small.
+
+\begin{proposition}\label{meanzero}
+Fix \(D\ge1\). In the class \([\omega_g]\), assume that
+\begin{equation}\label{weakstable}
+ D^{-1}g\le h\le Dg,\qquad
+ Q_h(f)\ge0\quad\text{for all smooth } f
+                 \text{ with }\int_X f\dv{h}=0.
+\end{equation}
+Then \(\lambda_1(h)\) has a uniform lower bound depending only on
+\(g,c,D\). If \(X\) is projective, the fundamental gap is uniformly
+bounded above.
+\end{proposition}
+\begin{proof}
+Suppose \(\lambda_1(h_j)\to-\infty\). The mean-zero constraint has
+codimension one, so \(\lambda_2(h_j)\ge0\). For the positive normalized
+ground states \(u_j\), \eqref{ground} and min--max applied after
+projection off \(u_j\) give, for every smooth \(\psi\),
+\begin{align*}
+ &\bigl(\lambda_2(h_j)-\lambda_1(h_j)\bigr)
+ \left(\int_X\psi^2 u_j^2\dv{h_j}
+       -\left(\int_X\psi u_j^2\dv{h_j}\right)^2\right)\\
+ &\hspace{30mm}\le\int_X u_j^2|\nabla_{h_j}\psi|_{h_j}^2\dv{h_j}
+             \le D\|\nabla_g\psi\|_\infty^2 .
+\end{align*}
+Pass to a weakly convergent subsequence of the probability measures
+\(u_j^2\dd V_{h_j}\). Every smooth function has zero variance in the
+limit. Since smooth functions separate points, the limit is a point
+mass. On any fixed ball about that point, Cauchy--Schwarz gives
+\[
+ \int_X u_j\dv{h_j}
+ \le D^{n/2}\Vol_g(B_r)^{1/2}
+    +\Vol_g(X)^{1/2}
+       \left(\int_{X\setminus B_r}u_j^2\dv{h_j}\right)^{1/2}.
+\]
+First let \(j\to\infty\), then \(r\downarrow0\).
+The integral on the left tends to zero. On the other hand, testing
+\eqref{weakstable} on the ground state minus its mean gives
+\begin{align*}
+ 0&\le Q_{h_j}\!\left(u_j-\frac{\int_Xu_j\dv{h_j}}{\Vol_g(X)}\right)\\
+  &=\lambda_1(h_j)
+       \left(1-\frac{2(\int_Xu_j\dv{h_j})^2}{\Vol_g(X)}\right)
+   +c\,\frac{(\int_Xu_j\dv{h_j})^2}{\Vol_g(X)^2}\int_X R_g\dv{g}.
+\end{align*}
+Here the volume and total scalar curvature are fixed. The last
+expression tends to \(-\infty\), a contradiction. Proposition~\ref{projectivebound}
+now gives the gap bound on a projective manifold.
+\end{proof}
+
+\section*{Partial Lean formalization}
+
+The Lean~4 formalization uses Mathlib and takes the geometric constructions, PDE estimates and variational principles as hypotheses. Under these hypotheses it verifies the spectral comparison and diagonal argument in Theorem~\ref{main}, the growth criteria in Theorem~\ref{threshold} and the finite insertion argument in Corollary~\ref{finite}. The \texttt{YauSpectral} source files and the precise hypotheses are available at \href{https://github.com/kridomss/lean-playground/tree/d4a6a9a6b65ae2f47650d5759639ed518f7df185/yau-spectral-gaps/lean}{\nolinkurl{github.com/kridomss/lean-playground} (commit \texttt{d4a6a9a})}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BLY}
+J.-P. Bourguignon, P. Li and S.-T. Yau,
+\emph{Upper bound for the first eigenvalue of algebraic submanifolds},
+Comment. Math. Helv. \textbf{69} (1994), 199--207.
+
+\bibitem{CY}
+D. Christodoulou and S.-T. Yau,
+\emph{Some remarks on the quasi-local mass},
+in \emph{Mathematics and General Relativity} (Santa Cruz, CA, 1986),
+Contemp. Math. \textbf{71}, Amer. Math. Soc., Providence, RI, 1988, 9--14.
+
+\bibitem{CES}
+B. Colbois, A. El Soufi and A. Savo,
+\emph{Eigenvalues of the Laplacian on a compact manifold with density},
+Comm. Anal. Geom. \textbf{23} (2015), 639--670.
+
+\bibitem{EI}
+A. El Soufi and S. Ilias,
+\emph{Majoration de la seconde valeur propre d'un op\'erateur de
+Schr\"odinger sur une vari\'et\'e compacte et applications},
+J. Funct. Anal. \textbf{103} (1992), 294--316.
+
+\bibitem{Fontana}
+L. Fontana,
+\emph{Sharp borderline Sobolev inequalities on compact Riemannian manifolds},
+Comment. Math. Helv. \textbf{68} (1993), 415--454.
+
+\bibitem{GT}
+D. Gilbarg and N.~S. Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{Kokarev}
+G. Kokarev,
+\emph{Bounds for Laplace eigenvalues of K\"ahler metrics},
+Adv. Math. \textbf{365} (2020), Paper No.~107061.
+
+\bibitem{Sun}
+J. Sun, \emph{Rigidity of Hawking mass for surfaces in three manifolds},
+Pacific J. Math. \textbf{292} (2018), 479--504.
+
+\bibitem{Yau}
+S.-T. Yau, \emph{Problem 2016007 (Spectral Geometry)},
+in \emph{Open Problems}, compiled by K. Liu and H. Xu,
+Notices of the ICCM \textbf{4} (2016), no.~2, 73--74, at p.~73.
+
+\end{thebibliography}
+\end{document}
