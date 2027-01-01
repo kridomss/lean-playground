@@ -1,0 +1,35 @@
+import YauPositiveScal
+
+#print axioms YauPositiveScal.quaternion_term
+#print axioms YauPositiveScal.cap_denominator
+#print axioms YauPositiveScal.reference_bounds
+#print axioms YauPositiveScal.round_curvature
+#print axioms YauPositiveScal.leaf_comparison
+#print axioms YauPositiveScal.uniform_pinching
+#print axioms YauPositiveScal.no_psc
+#print axioms YauPositiveScal.stratified_sphere
+#print axioms YauPositiveScal.dimension_nine
+#print axioms YauPositiveScal.line_apply
+#print axioms YauPositiveScal.line_square
+#print axioms YauPositiveScal.sandwich
+#print axioms YauPositiveScal.line_product_zero
+#print axioms YauPositiveScal.far_pair
+#print axioms YauPositiveScal.adjacent_pair
+#print axioms YauPositiveScal.line_chain
+#print axioms YauPositiveScal.eigen_power
+#print axioms YauPositiveScal.plane_power
+#print axioms YauPositiveScal.split_plane
+#print axioms YauPositiveScal.regular
+#print axioms YauPositiveScal.rank_one
+#print axioms YauPositiveScal.separated_dimension
+#print axioms YauPositiveScal.from_lines
+#print axioms YauPositiveScal.pairing_eq
+#print axioms YauPositiveScal.pairing_nondegenerate
+#print axioms YauPositiveScal.anti_orthogonal
+#print axioms YauPositiveScal.no_anti_planes
+#print axioms YauPositiveScal.six_rank
+#print axioms YauPositiveScal.six_strands
+#print axioms YauPositiveScal.braid_degree
+#print axioms YauPositiveScal.sphere_degree
+#print axioms YauPositiveScal.restricted_finite
+#print axioms YauPositiveScal.no_equivariant_injection
